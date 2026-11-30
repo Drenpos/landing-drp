@@ -1,0 +1,266 @@
+---
+export const prerender = true;
+import { decimal, valor } from "@/lib/precios";
+import Base from "@/layouts/Base.astro";
+import LandingModulo from "@/partials/LandingModulo.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { abs, AUTOR } from "@/lib/site";
+import { breadcrumb, faqPage, softwareApp } from "@/lib/schema";
+
+// ════════════════════════════════════════════════════════════════════════
+//  Software para comerciales: cartera y comisiones · landing (30/11/2026)
+//  Intención: "software gestión comerciales", "programa comisiones
+//  comerciales", "cartera de clientes por comercial", "comisiones por
+//  tramos". Módulo Comerciales ([[p:comerciales]]/mes por empresa).
+//  El cálculo con números está en /blog/comisiones-comerciales-por-tramos-como-calcular.
+// ════════════════════════════════════════════════════════════════════════
+
+const PATH = "/software-gestion-comerciales";
+const PUBLISHED = "2026-11-30";
+const UPDATED = "2026-11-30";
+
+const faqs = [
+  {
+    q: "¿Un comercial puede ver los clientes de otro?",
+    a: "No. Cada comercial ve y opera solo con los clientes que tiene asignados. Un documento de otro comercial no le aparece ni buscándolo por número, y al crear un presupuesto, un pedido o un cobro solo puede elegir un cliente de su cartera. Los informes, los cuadros de mando y el seguimiento comercial también cuentan solo lo suyo.",
+  },
+  {
+    q: "¿Y el gerente que también vende?",
+    a: "El administrador lo ve todo aunque además tenga ficha de comercial. Sus ventas cuentan para sus comisiones y no pierde la visión del resto de la empresa.",
+  },
+  {
+    q: "¿Cómo se calculan las comisiones por tramos?",
+    a: "De dos formas, a elegir en el plan. En «tramo mayor», cuando las ventas del mes llegan a un tramo, el porcentaje de ese tramo se aplica a todo lo vendido en el mes. En «por tramos», cada parte de la venta comisiona al porcentaje de su tramo, como el IRPF. El tramo se calcula con lo vendido en el mes natural, desde el día 1.",
+  },
+  {
+    q: "¿Las devoluciones restan comisión?",
+    a: "Sí. Las facturas rectificativas, es decir, abonos y devoluciones, bajan el volumen y la comisión. Los documentos anulados no cuentan.",
+  },
+  {
+    q: "Si cambio el plan de comisiones, ¿se recalcula lo ya vendido?",
+    a: "No. Cada documento guarda el plan del comercial en el momento de crearlo. Si después cambias el plan, las ventas ya hechas mantienen las condiciones con las que se hicieron.",
+  },
+  {
+    q: "¿Se puede comisionar sobre lo cobrado en vez de sobre lo vendido?",
+    a: "Hoy no. Se comisiona sobre los documentos de venta, no sobre lo que el cliente ha pagado. Si tu empresa paga comisiones solo de lo cobrado, hay que cruzar el informe con los cobros a mano. Tampoco se registra el pago de la comisión: el informe da la cifra y se paga por nómina o por factura del agente.",
+  },
+  {
+    q: "¿Dos comerciales pueden compartir un cliente?",
+    a: "No. Cada cliente tiene un solo comercial asignado y la comisión de una venta no se reparte entre dos. Tampoco hay todavía sustituciones automáticas en vacaciones: se resuelve cambiando el comercial asignado o con un usuario que no sea comercial.",
+  },
+  {
+    q: "¿Cuánto cuesta el módulo de comerciales?",
+    a: "[[p:comerciales]] al mes por empresa, sin IVA, sobre cualquier plan de Drenpos. Incluye la cartera cerrada por comercial y el informe de comisiones por tramos. Cada comercial necesita su usuario: el plan trae varios y cada usuario de más son [[p:usuario]] al mes.",
+  },
+];
+
+const jsonLd = [
+  breadcrumb([
+    { name: "Funcionalidades", path: "/funcionalidades" },
+    { name: "Software para comerciales", path: PATH },
+  ]),
+  {
+    ...softwareApp({
+      name: "Drenpos · Comerciales, cartera y comisiones",
+      path: PATH,
+      description:
+        "Módulo de comerciales de Drenpos: cada comercial trabaja solo con su cartera de clientes (documentos de venta, cobros, informes, cuadros de mando y seguimiento comercial acotados), planes de comisión fija o por tramos, informe de comisiones por comercial con acumulado mensual y rectificativas que restan, y pedidos desde el catálogo digital a nombre del comercial. Un comercial por cliente; se comisiona sobre lo vendido, no sobre lo cobrado.",
+      featureList: [
+        "Un comercial asignado por cliente y cartera cerrada",
+        "Documentos de venta y cobros solo de sus clientes",
+        "Informes y cuadros de mando acotados a su cartera",
+        "Planes de comisión fija, por tramo mayor o por tramos",
+        "Informe de comisiones por comercial y rango de fechas",
+        "Acumulado del mes natural para calcular el tramo",
+        "Las rectificativas restan y los anulados no cuentan",
+        "Pedidos desde el catálogo digital a nombre del comercial",
+      ],
+    }),
+    offers: {
+      "@type": "Offer",
+      price: decimal(valor("comerciales")),
+      priceCurrency: "EUR",
+      valueAddedTaxIncluded: false,
+      description: "Módulo de Comerciales, [[p:comerciales]] al mes por empresa sin IVA, sobre cualquier plan.",
+      url: abs("/pricing"),
+    },
+  },
+  faqPage(faqs),
+];
+---
+
+<Base
+  title="Software para comerciales · Drenpos"
+  meta_title="Software para comerciales: cartera y comisiones | Drenpos"
+  description="Software para equipos comerciales: cada comercial con su cartera de clientes, comisiones por tramos calculadas solas y pedidos desde el catálogo en la visita."
+  canonical={abs(PATH)}
+  published_date={PUBLISHED}
+  modified_date={UPDATED}
+  author={AUTOR}
+>
+  <JsonLd data={jsonLd} />
+  <LandingModulo
+    migas={[{ name: "Funcionalidades", path: "/funcionalidades" }, { name: "Software para comerciales" }]}
+    etiqueta="Módulo de comerciales"
+    h1Destacado="Software para comerciales:"
+    h1Resto="cada uno con su cartera y las comisiones calculadas sin Excel"
+    lead="Asignas un comercial a cada cliente y Drenpos recorta todo lo que ve a su cartera: documentos, cobros, informes y seguimiento. Las comisiones salen del plan de cada uno, fijas o por tramos, con las devoluciones ya restadas."
+    estado="Novedad de finales de noviembre de 2026: la cartera cerrada reforzada y el nuevo cálculo de comisiones ya están disponibles."
+    published={PUBLISHED}
+    updated={UPDATED}
+    checks={["Cartera cerrada por comercial", "Comisiones por tramos", "Pedidos en la visita"]}
+    mock={{
+      titulo: "Comisiones de noviembre",
+      subtitulo: "Ejemplo con un plan por tramos",
+      lineas: [
+        { l: "Vendido en el mes", r: "18.400 €", nota: "Rectificativas ya restadas" },
+        { l: "Hasta 10.000 € al 3 %", r: "300 €" },
+        { l: "8.400 € restantes al 5 %", r: "420 €" },
+        { l: "Comisión del mes", r: "720 €" },
+      ],
+      pie: "Ejemplo ilustrativo con datos inventados.",
+    }}
+    definicion={{
+      h2: "¿Qué es un software de gestión de comerciales?",
+      capsula:
+        "Un software de gestión de comerciales reparte los clientes entre los vendedores, limita lo que ve cada uno a su cartera y calcula sus comisiones a partir de las ventas. En Drenpos es un módulo del mismo programa donde se factura: el comercial hace presupuestos y pedidos en su cartera, la oficina los prepara y factura, y el informe de comisiones sale de esos mismos documentos.",
+      tarjetas: [
+        { title: "Su cartera, y nada más", body: "Clientes, documentos, cobros e informes acotados a lo suyo." },
+        { title: "Comisiones por plan", body: "Porcentaje fijo o por tramos, asignado en la ficha de cada comercial." },
+        { title: "Informe por comercial", body: "Documentos, importe y comisión de cada uno, por fechas." },
+        { title: "Pedidos en la visita", body: "Con el catálogo digital, el pedido se toma en la tablet." },
+      ],
+    }}
+    pasos={{
+      h2: "¿Cómo se organiza un equipo comercial en Drenpos?",
+      capsula:
+        "En cuatro pasos. Das de alta a cada comercial con su usuario. Creas los planes de comisión y le asignas el suyo. Pones el comercial en la ficha de cada cliente. Desde ese momento cada documento de venta queda a nombre de su comercial y guarda el plan vigente ese día, de modo que el informe de comisiones se puede pedir en cualquier momento del mes.",
+      items: [
+        {
+          title: "Da de alta a los comerciales",
+          body: "Cada comercial es un usuario de Drenpos con su ficha de comercial. Al darle o quitarle la ficha, sus sesiones abiertas se cierran y vuelve a entrar ya con lo que le toca ver.",
+        },
+        {
+          title: "Crea los planes de comisión",
+          body: "Los planes se crean una vez y se asignan en la ficha. Cada comercial puede tener además un porcentaje base. El programa no deja guardar un plan con tramos que se solapan.",
+        },
+        {
+          title: "Asigna cada cliente a su comercial",
+          body: "Un comercial por cliente. A partir de ahí, ese cliente solo le aparece a él y al administrador.",
+        },
+        {
+          title: "Pide el informe cuando quieras",
+          body: "Por comercial y rango de fechas. El tramo se calcula con lo vendido en el mes natural, aunque pidas el informe desde mitad de mes.",
+        },
+      ],
+    }}
+    bloques={{
+      h2: "¿Qué hace el módulo de comerciales?",
+      capsula:
+        "Hace tres cosas: cierra la cartera de cada comercial, calcula las comisiones y deja que el comercial tome pedidos. La cartera cerrada alcanza a documentos, cobros, informes, cuadros de mando, seguimiento comercial y envíos. Las comisiones salen de un plan fijo o por tramos. Y con el módulo de catálogos digitales, el comercial enseña el catálogo en la tablet con los precios de cada cliente.",
+      items: [
+        {
+          tag: "Cartera",
+          title: "Cada comercial ve solo a sus clientes",
+          body: "Trabaja en el mismo programa que la oficina, pero recortado a su cartera.",
+          bullets: [
+            "Presupuestos, pedidos, albaranes, facturas y cobros de sus clientes",
+            "Ventas, márgenes, rankings y partidas abiertas solo de su cartera",
+            "No ve compras ni pagos a proveedores",
+            "El asistente de IA y la API pública, si los usa, también acotados",
+            "El administrador lo ve todo",
+          ],
+        },
+        {
+          tag: "Comisiones",
+          title: "Fijas, por tramo mayor o por tramos",
+          body: "Lo que queda por debajo del primer tramo comisiona al porcentaje base del comercial, o a cero si no tiene.",
+          bullets: [
+            "Comisión fija: un porcentaje sobre lo vendido",
+            "Tramo mayor: el porcentaje del tramo alcanzado se aplica a todo el mes",
+            "Por tramos: cada parte de la venta, al porcentaje de su tramo",
+            "Las rectificativas restan y los documentos anulados no cuentan",
+            "El documento guarda el plan del día: cambiarlo no recalcula lo vendido",
+          ],
+        },
+        {
+          tag: "Informes",
+          title: "El ranking del mes sin hacer cuentas",
+          body: "El administrador ve los números de todos; cada comercial, solo los suyos.",
+          bullets: [
+            "Documentos generados, importe y comisión de cada comercial",
+            "Filtro por tipo de documento y por fechas",
+            "Exportación a Excel",
+            "No se puede borrar un comercial con documentos o clientes: su histórico se conserva",
+          ],
+        },
+        {
+          tag: "Pedidos",
+          title: "El pedido se toma en la visita",
+          body: "Con el módulo de catálogos digitales, el comercial entra con su usuario, elige un cliente y le enseña sus precios.",
+          bullets: [
+            "Solo los catálogos que la empresa le asigna",
+            "El pedido entra pendiente de aceptar y a su nombre",
+            "Si lo pide un administrador, se mantiene el comercial del cliente",
+            "Aviso cuando la oficina lo acepta o lo rechaza",
+          ],
+        },
+      ],
+    }}
+    tabla={{
+      h2: "¿Qué diferencia hay entre comisión por tramo mayor y por tramos?",
+      capsula:
+        "En el tramo mayor, al alcanzar un tramo su porcentaje se aplica a todo lo vendido en el mes. En la comisión por tramos, cada parte de la venta comisiona al porcentaje de su propio tramo, como el IRPF. Con 18.400 euros vendidos y un plan del 3 % hasta 10.000 y del 5 % a partir de ahí, el tramo mayor da 920 euros y el cálculo por tramos da 720.",
+      cabecera: ["Vendido en el mes", "Tramo mayor", "Por tramos"],
+      filas: [
+        ["8.000 €", "8.000 × 3 % = 240 €", "8.000 × 3 % = 240 €"],
+        ["10.000 €", "10.000 × 3 % = 300 €", "10.000 × 3 % = 300 €"],
+        ["18.400 €", "18.400 × 5 % = 920 €", "300 + 8.400 × 5 % = 720 €"],
+        ["30.000 €", "30.000 × 5 % = 1.500 €", "300 + 20.000 × 5 % = 1.300 €"],
+      ],
+      nota: "Ejemplo con un plan inventado: 3 % hasta 10.000 € y 5 % desde ahí.",
+    }}
+    noHace={{
+      h2: "¿Qué no hace el módulo de comerciales?",
+      capsula:
+        "No liquida ni paga comisiones, y no comisiona sobre lo cobrado. El informe da la cifra de cada comercial y el pago se hace fuera, por nómina o por factura del agente. Se comisiona sobre los documentos de venta, no sobre lo que el cliente ha pagado. Cada cliente tiene un solo comercial: una venta no se reparte entre dos.",
+      items: [
+        "Las sustituciones en vacaciones se pueden anotar en la ficha, pero todavía no dan acceso a la cartera del otro.",
+        "No planifica rutas ni visitas con mapa.",
+        "No es una app nativa: se usa desde el navegador del móvil o de la tablet.",
+      ],
+    }}
+    paraQuien={{
+      h2: "¿Para qué empresas sirve?",
+      capsula:
+        "Sirve a empresas con dos o más personas vendiendo, cada una con sus clientes: distribuidoras con comerciales por zona, fabricantes con agentes a comisión y mayoristas con preventa. Tiene sentido desde el momento en que la comisión de cada mes se calcula en una hoja de cálculo o en que un comercial puede ver, sin querer o queriendo, los clientes y los precios de otro.",
+      items: [
+        { icon: "🗺️", title: "Distribuidoras por zona", body: "Cada comercial con su territorio y su cartera." },
+        { icon: "🤝", title: "Agentes a comisión", body: "El informe da la cifra para su factura de cada mes." },
+        { icon: "📦", title: "Mayoristas con preventa", body: "El pedido se toma en la visita y pasa al almacén." },
+        { icon: "🏭", title: "Fabricantes", body: "Comerciales que enseñan el catálogo con el precio de cada tienda." },
+      ],
+    }}
+    precio={{
+      h2: "¿Cuánto cuesta el software para comerciales?",
+      capsula:
+        "El módulo de Comerciales cuesta [[p:comerciales]] al mes por empresa, sin IVA, y se añade a cualquier plan de Drenpos, desde Facturación a [[p:facturacion]] al mes. Incluye la cartera cerrada y el informe de comisiones por tramos. Cada comercial necesita su usuario; los que no entren en el plan son [[p:usuario]] al mes cada uno. Para tomar pedidos desde el catálogo hace falta además el módulo de catálogos digitales.",
+    }}
+    faqTitulo="Comerciales y comisiones: lo que más nos preguntan"
+    faqs={faqs}
+    hermanasTitulo="Las ventas del comercial siguen en el mismo programa"
+    hermanas={[
+      { url: "/software-portal-b2b-pedidos", title: "Portal B2B de pedidos", body: "El catálogo con el precio de cada cliente, para ellos y para tus comerciales." },
+      { url: "/software-verifactu", title: "Facturación Verifactu", body: "El pedido del comercial acaba en factura sin volver a teclearlo." },
+      { url: "/software-control-stock", title: "Control de stock", body: "Lo que vende el comercial descuenta del almacén." },
+      { url: "/conector-mcp-ia", title: "Conector con ChatGPT o Claude", body: "Preguntas por las ventas, también acotadas a la cartera." },
+    ]}
+    articulos={[
+      { t: "Cómo calcular las comisiones de los comerciales por tramos", s: "comisiones-comerciales-por-tramos-como-calcular" },
+      { t: "Portal B2B para distribuidores: qué es y qué debe tener", s: "portal-b2b-pedidos-distribuidores" },
+      { t: "Enviar facturas por WhatsApp automáticamente", s: "enviar-facturas-por-whatsapp-automaticamente" },
+      { t: "Remesas SEPA: cobros domiciliados en la pyme", s: "remesas-sepa-cobros-domiciliados-pyme" },
+    ]}
+    interes="comerciales"
+  />
+</Base>

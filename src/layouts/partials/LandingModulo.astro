@@ -1,0 +1,388 @@
+---
+// Plantilla de landing de módulo: la página pasa los datos y aquí está el
+// marcado. Cada H2 es una pregunta y debajo va su cápsula citable (50 a 80
+// palabras, sin enlaces). La usan /software-portal-b2b-pedidos,
+// /software-carta-digital-qr y /software-gestion-comerciales.
+import ClientLogosStrip from "@/partials/ClientLogosStrip.astro";
+import DemoForm from "@/partials/DemoForm.astro";
+import LandingMeta from "@/partials/LandingMeta.astro";
+import CallToAction from "@/partials/CallToAction.astro";
+import type { Interes } from "@/config/intereses";
+
+interface Enlace {
+  url: string;
+  title: string;
+  body: string;
+}
+
+interface Props {
+  migas: { name: string; path?: string }[];
+  etiqueta: string;
+  h1Destacado: string;
+  h1Resto: string;
+  lead: string;
+  estado?: string;
+  published: string;
+  updated: string;
+  checks: string[];
+  mock: { titulo: string; subtitulo: string; lineas: { l: string; r: string; nota?: string }[]; pie: string };
+  definicion: { h2: string; capsula: string; tarjetas: { title: string; body: string }[] };
+  pasos: { h2: string; capsula: string; items: { title: string; body: string }[] };
+  bloques: { h2: string; capsula: string; items: { tag: string; title: string; body: string; bullets: string[] }[] };
+  tabla?: { h2: string; capsula: string; cabecera: string[]; filas: string[][]; nota?: string };
+  noHace: { h2: string; capsula: string; items: string[] };
+  paraQuien: { h2: string; capsula: string; items: { icon: string; title: string; body: string }[] };
+  precio: { h2: string; capsula: string };
+  faqTitulo: string;
+  faqs: { q: string; a: string }[];
+  hermanasTitulo: string;
+  hermanas: Enlace[];
+  articulos: { t: string; s: string }[];
+  interes: Interes;
+}
+
+const p = Astro.props;
+---
+
+<section class="section-sm pb-0 relative z-10 overflow-hidden">
+  <div class="absolute inset-0 z-0 pointer-events-none">
+    <img src="/images/grainy.svg" alt="" width="1440" height="900" class="w-full h-full object-cover opacity-[.08]" />
+  </div>
+
+  <div class="container relative z-10">
+    <nav aria-label="Migas de pan" class="mb-6 text-sm text-dark/55">
+      <a href="/" class="hover:text-primary">Inicio</a>
+      {
+        p.migas.map((m) => (
+          <>
+            <span class="mx-2" aria-hidden="true">/</span>
+            {m.path ? (
+              <a href={m.path} class="hover:text-primary">{m.name}</a>
+            ) : (
+              <span class="text-primary font-medium">{m.name}</span>
+            )}
+          </>
+        ))
+      }
+    </nav>
+
+    <div class="row gx-0 gy-12 lg:gy-0 items-center">
+      <div class="lg:col-6" data-aos="fade-up-sm">
+        <span class="text-primary bg-primary/10 px-4 py-1.5 inline-flex items-center gap-2 rounded-full uppercase text-sm font-medium mb-6">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          {p.etiqueta}
+        </span>
+
+        <h1 class="mb-5 text-h3 lg:text-h1 font-bold leading-tight">
+          <span class="text-primary">{p.h1Destacado}</span>{" "}{p.h1Resto}
+        </h1>
+        <p class="text-lg mb-6 max-w-xl text-dark/72">{p.lead}</p>
+        {p.estado && (
+          <p class="text-sm mb-6 max-w-xl rounded-2xl border border-warning/40 bg-warning-light px-4 py-3 text-dark/80">
+            {p.estado}
+          </p>
+        )}
+
+        <LandingMeta updated={p.updated} published={p.published} />
+
+        <ul class="flex flex-wrap gap-4 mb-10">
+          <li>
+            <a href="#demo-form" class="btn btn-dark">Pedir demo gratuita</a>
+          </li>
+          <li>
+            <a href="#como-funciona" class="btn btn-light">Ver cómo funciona</a>
+          </li>
+        </ul>
+
+        <div class="flex flex-wrap gap-x-8 gap-y-3 text-sm text-dark/62">
+          {
+            p.checks.map((c) => (
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-white text-[10px] font-bold bg-success">✓</span>
+                {c}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="lg:col-6" data-aos="fade-up-sm" data-aos-delay="200">
+        <div class="relative px-4 lg:px-10 pt-10 pb-10">
+          <div class="absolute -top-10 -right-10 w-80 h-80 rounded-full blur-3xl -z-10 pointer-events-none bg-primary/10"></div>
+          <div class="absolute bottom-0 left-0 w-56 h-56 rounded-full blur-2xl -z-10 pointer-events-none bg-secondary/12"></div>
+
+          <figure class="relative z-10 mx-auto max-w-sm rounded-[28px] border border-dark/10 bg-white p-5 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <p class="text-sm font-bold text-dark mb-0">{p.mock.titulo}</p>
+                <p class="text-xs text-muted mb-0">{p.mock.subtitulo}</p>
+              </div>
+              <span class="w-9 h-9 rounded-full bg-primary/10" aria-hidden="true"></span>
+            </div>
+            <ul class="list-none p-0 m-0 space-y-2">
+              {
+                p.mock.lineas.map((l) => (
+                  <li class="rounded-2xl border border-dark/8 bg-body px-4 py-3">
+                    <div class="flex items-center justify-between gap-3">
+                      <span class="text-sm font-medium text-dark">{l.l}</span>
+                      <span class="text-sm font-bold text-primary whitespace-nowrap">{l.r}</span>
+                    </div>
+                    {l.nota && <p class="text-xs text-muted mb-0 mt-1">{l.nota}</p>}
+                  </li>
+                ))
+              }
+            </ul>
+            <figcaption class="text-xs text-dark/55 mt-4 text-center">{p.mock.pie}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<ClientLogosStrip />
+
+<section class="section-sm">
+  <div class="container">
+    <div class="row justify-center">
+      <div class="lg:col-9 text-center mb-12" data-aos="fade-up-sm">
+        <h2 class="h4 font-bold mb-4">{p.definicion.h2}</h2>
+        <p class="text-lg leading-relaxed text-dark/72">{p.definicion.capsula}</p>
+      </div>
+    </div>
+    <div class="row g-4 justify-center">
+      {
+        p.definicion.tarjetas.map((t, i) => (
+          <div class="md:col-6 lg:col-3" data-aos="fade-up-sm" data-aos-delay={i * 100}>
+            <div class="h-full rounded-3xl border border-dark/10 bg-body p-6">
+              <h3 class="h6 font-bold mb-2 text-primary">{t.title}</h3>
+              <p class="text-sm text-dark/68 mb-0">{t.body}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona" class="section pt-0 overflow-hidden scroll-mt-24">
+  <div class="container">
+    <div class="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up-sm">
+      <h2 class="h3 font-bold mb-4">{p.pasos.h2}</h2>
+      <p class="text-lg leading-relaxed mb-0 text-dark/72">{p.pasos.capsula}</p>
+    </div>
+    <div class="row justify-center">
+      <div class="lg:col-9">
+        <ol class="space-y-4 list-none p-0">
+          {
+            p.pasos.items.map((s, i) => (
+              <li class="flex items-start gap-4 rounded-[20px] border p-6 border-dark/10 bg-white" data-aos="fade-up-sm">
+                <span class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-white bg-primary">{i + 1}</span>
+                <div>
+                  <h3 class="h6 font-semibold mb-2">{s.title}</h3>
+                  <p class="text-sm leading-relaxed mb-0 text-dark/65">{s.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="funciones" class="section pt-0 overflow-hidden scroll-mt-24">
+  <div class="container">
+    <div class="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up-sm">
+      <h2 class="h3 font-bold mb-4">{p.bloques.h2}</h2>
+      <p class="text-lg leading-relaxed mb-0 text-dark/72">{p.bloques.capsula}</p>
+    </div>
+    <div class="row g-4">
+      {
+        p.bloques.items.map((b, i) => (
+          <div class="md:col-6" data-aos="fade-up-sm" data-aos-delay={(i % 2) * 100}>
+            <div class="h-full rounded-3xl border border-dark/10 bg-body p-7">
+              <span class="text-primary bg-primary/10 px-3 py-1 inline-block rounded-full uppercase text-xs font-medium mb-4">{b.tag}</span>
+              <h3 class="h5 font-bold mb-3">{b.title}</h3>
+              <p class="text-sm leading-relaxed text-dark/70 mb-4">{b.body}</p>
+              <ul class="text-sm text-dark/75 space-y-1.5 list-none p-0 mb-0">
+                {b.bullets.map((x) => (
+                  <li class="flex items-start gap-2">
+                    <span class="text-success font-bold" aria-hidden="true">✓</span>
+                    <span>{x}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+{
+  p.tabla && (
+    <section id="comparativa" class="section pt-0 overflow-hidden scroll-mt-24">
+      <div class="container">
+        <div class="text-center max-w-3xl mx-auto mb-10" data-aos="fade-up-sm">
+          <h2 class="h3 font-bold mb-4">{p.tabla.h2}</h2>
+          <p class="text-lg leading-relaxed mb-0 text-dark/72">{p.tabla.capsula}</p>
+        </div>
+        <div class="row justify-center">
+          <div class="lg:col-10" data-aos="fade-up-sm">
+            <div class="overflow-x-auto rounded-2xl border border-dark/10 bg-white">
+              <table class="w-full text-sm border-collapse min-w-[560px]">
+                <thead>
+                  <tr>
+                    {p.tabla.cabecera.map((c) => (
+                      <th scope="col" class="text-left px-4 py-3 font-semibold border-b border-dark/10">{c}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {p.tabla.filas.map((f) => (
+                    <tr class="border-b border-dark/6 last:border-0">
+                      {f.map((c, j) =>
+                        j === 0 ? (
+                          <th scope="row" class="text-left px-4 py-3 font-medium">{c}</th>
+                        ) : (
+                          <td class="px-4 py-3 text-dark/75">{c}</td>
+                        ),
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {p.tabla.nota && <p class="text-xs px-4 py-3 mb-0 text-dark/60">{p.tabla.nota}</p>}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<section id="lo-que-no-hace" class="section pt-0 overflow-hidden scroll-mt-24">
+  <div class="container">
+    <div class="row justify-center">
+      <div class="lg:col-10">
+        <div class="rounded-3xl p-8 lg:p-12 text-white bg-dark" data-aos="fade-up-sm">
+          <h2 class="h3 font-bold mb-4 text-white">{p.noHace.h2}</h2>
+          <p class="text-lg leading-relaxed mb-6 text-white/82">{p.noHace.capsula}</p>
+          <ul class="text-sm text-white/80 space-y-2 list-none p-0 mb-0">
+            {p.noHace.items.map((x) => (
+              <li class="flex items-start gap-2">
+                <span aria-hidden="true">·</span>
+                <span>{x}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0 overflow-hidden">
+  <div class="container">
+    <div class="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up-sm">
+      <h2 class="h3 font-bold mb-4">{p.paraQuien.h2}</h2>
+      <p class="text-lg leading-relaxed mb-0 text-dark/72">{p.paraQuien.capsula}</p>
+    </div>
+    <div class="row g-4 justify-center">
+      {
+        p.paraQuien.items.map((c, i) => (
+          <div class="md:col-6 lg:col-3" data-aos="fade-up-sm" data-aos-delay={i * 100}>
+            <div class="h-full rounded-3xl border border-dark/10 bg-body p-6">
+              <div class="text-3xl mb-4" aria-hidden="true">{c.icon}</div>
+              <h3 class="h6 font-bold mb-2">{c.title}</h3>
+              <p class="text-sm text-dark/68 mb-0">{c.body}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section id="precio" class="section pt-0 scroll-mt-24">
+  <div class="container">
+    <div class="row justify-center">
+      <div class="lg:col-8">
+        <div class="rounded-3xl p-8 lg:p-12 text-center text-white bg-dark" data-aos="fade-up-sm">
+          <h2 class="h3 font-bold mb-3 text-white">{p.precio.h2}</h2>
+          <p class="mb-6 max-w-xl mx-auto text-white/75">{p.precio.capsula}</p>
+          <ul class="flex flex-wrap gap-4 justify-center">
+            <li><a href="/pricing" class="btn btn-light">Ver planes y precios</a></li>
+            <li><a href="#demo-form" class="btn btn-dark border-white/35">Pedir demo de 20 minutos</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<slot />
+
+<DemoForm interes={p.interes} />
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="row justify-center">
+      <div class="lg:col-9">
+        <h2 class="h3 font-bold mb-10 text-center" data-aos="fade-up-sm">{p.faqTitulo}</h2>
+        <div class="space-y-4">
+          {
+            p.faqs.map((f) => (
+              <details class="group rounded-2xl border border-dark/10 bg-body p-5">
+                <summary class="cursor-pointer list-none flex items-start justify-between gap-4">
+                  <h3 class="h6 font-bold leading-snug">{f.q}</h3>
+                  <span class="text-primary text-xl leading-none mt-0.5 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-4 text-sm leading-relaxed text-dark/70">{f.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="text-center mb-10" data-aos="fade-up-sm">
+      <h2 class="h3 font-bold mb-3">{p.hermanasTitulo}</h2>
+    </div>
+    <div class="row g-4 justify-center mb-14">
+      {
+        p.hermanas.map((h, i) => (
+          <div class="md:col-6 lg:col-3" data-aos="fade-up-sm" data-aos-delay={i * 100}>
+            <a href={h.url} class="block h-full rounded-3xl border border-dark/10 bg-body p-6 hover:shadow-xl hover:border-primary/30 transition-all duration-300">
+              <h3 class="h6 font-bold mb-2 leading-snug text-primary">{h.title}</h3>
+              <p class="text-sm mb-3 text-dark/68">{h.body}</p>
+              <span class="text-primary text-sm font-medium">Ver solución →</span>
+            </a>
+          </div>
+        ))
+      }
+    </div>
+    <div class="row justify-center gy-6">
+      <div class="lg:col-10" data-aos="fade-up-sm">
+        <h2 class="h5 font-bold mb-3">Sigue leyendo</h2>
+        <ul class="row g-2 text-sm mb-6">
+          {
+            p.articulos.map((a) => (
+              <li class="md:col-6">
+                <a href={`/blog/${a.s}`} class="text-primary hover:underline">{a.t}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<CallToAction />

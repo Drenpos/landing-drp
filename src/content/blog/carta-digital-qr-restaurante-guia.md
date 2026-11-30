@@ -3,7 +3,7 @@ title: "Carta digital con QR para restaurantes: qué debe tener y cómo montarla
 meta_title: "Carta digital con QR para restaurantes: guía 2026"
 description: "Qué necesita una carta digital con QR en un bar o restaurante: alérgenos, grupos con fotos, varias cartas por horario, un QR fijo y analítica de escaneos."
 date: 2026-09-10
-updated: 2026-11-25
+updated: 2026-11-30
 image: "/images/blog/carta-digital-qr-restaurante-guia/cover.jpg"
 author:
   name: "Alonso Bermejo Pérez"
@@ -89,7 +89,7 @@ Porque el QR es un objeto físico. Está impreso en un vinilo pegado a la mesa, 
 
 La solución técnica es sencilla y conviene preguntarla antes de contratar nada: el QR debe apuntar a una dirección estable del negocio (y, si quieres, de cada mesa), y el contenido de esa dirección se cambia desde el sistema. Cambias la carta, publicas y el mismo código sirve la nueva.
 
-En Drenpos el QR ya funciona así. Se genera un QR estándar por local o uno por mesa, se imprime desde el propio sistema y al escanearlo se abre la carta pública del negocio en carta.drenpos.com. Cuando la carta digital editable se active, dentro de las próximas semanas, ese mismo código seguirá funcionando sin reimprimir nada.
+En Drenpos el QR ya funciona así. Se genera un QR estándar por local o uno por mesa, se imprime desde el propio sistema y al escanearlo se abre la carta pública del negocio en carta.drenpos.com. La carta digital editable, disponible desde noviembre de 2026, usa ese mismo código: no hay que reimprimir nada.
 
 ## ¿Qué te dice la analítica de un QR de mesa?
 
@@ -131,7 +131,7 @@ Con las cartas pasa lo mismo que con el resto del sistema: preferimos contar el 
 
 **Disponible ahora.** El QR de mesa, con código estándar único por local o por mesa, imprimible desde el sistema y con el panel de analítica de escaneos completo. También el TPV de restaurante con [mapa de sala y mesas](/blog/gestion-mesas-restaurante-mapa-sala), las [pantallas de cocina y barra](/blog/pantalla-cocina-kds-bares-comandas-perdidas), el flujo guiado de combinados y extras, el stock descontado en cada venta y Verifactu en cada ticket.
 
-**En las próximas semanas.** El editor de carta digital: grupos y productos con sus alérgenos, varias cartas por horario, personalización del tema y bloques HTML libres. El QR ya impreso no cambiará cuando esta parte se active.
+**Disponible desde noviembre de 2026.** El diseñador de la [carta digital](/software-carta-digital-qr): seis plantillas, grupos y productos con sus alérgenos, horario de cartas por días y franjas y [menú del día](/blog/menu-del-dia-qr-carta-digital) que se cambia desde el TPV. El diseño va por bloques cerrados, sin HTML libre. El QR ya impreso no cambia cuando esta parte se activa.
 
 **Próximamente.** Pedidos desde la mesa y pago desde el móvil del cliente. Están en desarrollo y no damos fecha, porque preferimos no darla a darla mal. Cómo encajará ese flujo en la sala lo contamos en [pedidos y pago desde la mesa con QR](/blog/pedidos-pago-desde-la-mesa-qr-restaurante).
 

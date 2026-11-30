@@ -1,0 +1,259 @@
+---
+export const prerender = true;
+import Base from "@/layouts/Base.astro";
+import LandingModulo from "@/partials/LandingModulo.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { abs, AUTOR } from "@/lib/site";
+import { breadcrumb, faqPage, softwareApp } from "@/lib/schema";
+
+// ════════════════════════════════════════════════════════════════════════
+//  Portal B2B de pedidos y catálogo digital · landing (30/11/2026)
+//  Intención: "portal B2B pedidos", "catálogo online para clientes",
+//  "catálogo mayorista con precios por cliente", "app de pedidos para
+//  distribuidores". Módulo Catálogos digitales: precio sin decidir, no se
+//  publica cifra. La carta de bar va en /software-carta-digital-qr.
+// ════════════════════════════════════════════════════════════════════════
+
+const PATH = "/software-portal-b2b-pedidos";
+const PUBLISHED = "2026-11-30";
+const UPDATED = "2026-11-30";
+
+const faqs = [
+  {
+    q: "¿Qué es un portal B2B de pedidos?",
+    a: "Es una página privada donde los clientes de una empresa, que son otras empresas, entran con su usuario, ven el catálogo con sus propios precios y envían el pedido sin llamar ni escribir. En Drenpos el portal sale del mismo programa de gestión: los artículos, las tarifas y los descuentos son los de la ficha de cada cliente, y el pedido entra como pedido de venta pendiente de aceptar.",
+  },
+  {
+    q: "¿Cada cliente ve sus precios?",
+    a: "Sí. Ve su tarifa, su descuento (con el precio de tarifa tachado y el suyo al lado) y sus precios por cantidad. Los catálogos para empresas se enseñan sin IVA, con la indicación «+ IVA». Los precios son orientativos hasta que la empresa acepta el pedido.",
+  },
+  {
+    q: "¿Los clientes ven mi stock?",
+    a: "No ven cantidades. Cada artículo dice «Disponible» o «Consultar disponibilidad», calculado con el stock libre menos lo reservado en ese momento. Para enseñar ese dato hace falta llevar el stock con el módulo de Inventario; sin él, el catálogo y los pedidos funcionan igual, sin la disponibilidad.",
+  },
+  {
+    q: "¿Tengo que mantener el catálogo aparte del programa?",
+    a: "No. Los artículos, las fotos, las unidades de venta, las variantes y los precios salen de Drenpos. Si cambias un precio en la tarifa, el catálogo lo enseña en unos minutos sin volver a publicar. Lo que diseñas es el aspecto: portada, secciones, colores y qué grupos de artículos se ven.",
+  },
+  {
+    q: "¿Se puede pagar online desde el portal?",
+    a: "No. No hay pasarela de pago. El pedido se cobra como siempre: factura, recibo domiciliado o transferencia. El portal sirve para recibir el pedido bien hecho y con los precios de cada cliente.",
+  },
+  {
+    q: "¿Puedo cambiar un pedido antes de aceptarlo?",
+    a: "Sí. Mientras está pendiente puedes ajustar cantidades, precios, líneas y fecha. Al aceptarlo, el cliente recibe un correo con el pedido final y en «Mis pedidos» ve qué línea se modificó, se añadió o se quitó, junto a lo que pidió él. Si lo rechazas, puedes indicar el motivo y el cliente lo ve.",
+  },
+  {
+    q: "¿Mis comerciales pueden hacer el pedido por el cliente?",
+    a: "Sí. El comercial entra en el mismo enlace con su usuario de Drenpos, elige un cliente de su cartera y el catálogo se pinta con los precios de ese cliente. El pedido queda a su nombre, así que cuenta para sus comisiones. Hace falta el módulo de Comerciales y que la empresa le asigne los catálogos que puede usar.",
+  },
+  {
+    q: "¿Cuánto cuesta el portal B2B de Drenpos?",
+    a: "El módulo Catálogos digitales se contrata por empresa, no por usuario, y su precio se cierra con el equipo en la demo: todavía no tiene tarifa publicada. Se añade a cualquier plan de Drenpos; para enseñar la disponibilidad hace falta el plan Almacén, de [[p:almacen]] al mes sin IVA.",
+  },
+];
+
+const jsonLd = [
+  breadcrumb([
+    { name: "Funcionalidades", path: "/funcionalidades" },
+    { name: "Portal B2B de pedidos", path: PATH },
+  ]),
+  softwareApp({
+    name: "Drenpos · Portal B2B de pedidos y catálogos digitales",
+    path: PATH,
+    description:
+      "Catálogo digital por enlace y portal B2B de pedidos dentro de Drenpos. Los artículos, fotos, variantes y precios salen del programa de gestión; cada cliente entra con su email, ve su tarifa, su descuento y sus precios por cantidad y pide desde el móvil. El pedido entra pendiente de aceptar, con el riesgo del cliente a la vista. Los comerciales piden por sus clientes con su usuario. Sin pago online y sin cantidades de stock a la vista.",
+    featureList: [
+      "Diseñador de catálogos con seis plantillas y bloques",
+      "Catálogo público por enlace o privado para clientes invitados",
+      "Precios por cliente: tarifa, descuento y tramos por cantidad",
+      "Disponible o Consultar disponibilidad, sin enseñar cantidades",
+      "Pedido de venta pendiente de aceptar, con el riesgo del cliente",
+      "Ajuste del pedido antes de aceptar y rechazo con motivo",
+      "Mis pedidos con estados y Repetir pedido",
+      "Entrada del comercial con su cartera y sus catálogos asignados",
+      "Correos automáticos al recibir, aceptar y rechazar",
+    ],
+  }),
+  faqPage(faqs),
+];
+---
+
+<Base
+  title="Portal B2B de pedidos · Drenpos"
+  meta_title="Portal B2B de pedidos y catálogo digital | Drenpos"
+  description="Portal B2B de pedidos: catálogo online con el precio de cada cliente, pedidos desde el móvil y aceptación viendo su riesgo. Sale de tu programa de gestión."
+  canonical={abs(PATH)}
+  published_date={PUBLISHED}
+  modified_date={UPDATED}
+  author={AUTOR}
+>
+  <JsonLd data={jsonLd} />
+  <LandingModulo
+    migas={[{ name: "Funcionalidades", path: "/funcionalidades" }, { name: "Portal B2B de pedidos" }]}
+    etiqueta="Catálogos digitales"
+    h1Destacado="Portal B2B de pedidos:"
+    h1Resto="tu catálogo con el precio de cada cliente y los pedidos entrando solos"
+    lead="Diseñas el catálogo con los artículos que ya tienes en Drenpos y lo compartes por enlace. Si lo haces privado, cada cliente entra con su email, ve sus precios y pide desde el móvil. Tú aceptas el pedido viendo lo que te debe."
+    estado="Novedad de noviembre de 2026: ya está disponible. Te lo enseñamos con tus artículos en una demo de 20 minutos."
+    published={PUBLISHED}
+    updated={UPDATED}
+    checks={["Precios por cliente", "Sin mantener otro catálogo", "Pedido revisado antes de servir"]}
+    mock={{
+      titulo: "Tarifa 2027",
+      subtitulo: "Ejemplo de catálogo para un bar",
+      lineas: [
+        { l: "Cerveza barril 30 l", r: "62,40 € + IVA", nota: "Tu precio · Disponible" },
+        { l: "Refresco cola 24 ud", r: "13,90 € + IVA", nota: "Desde 10 cajas: 13,20 €" },
+        { l: "Agua mineral 1,5 l (6 ud)", r: "2,35 € + IVA", nota: "Consultar disponibilidad" },
+      ],
+      pie: "Ejemplo ilustrativo con datos inventados.",
+    }}
+    definicion={{
+      h2: "¿Qué es un portal B2B de pedidos?",
+      capsula:
+        "Un portal B2B de pedidos es una página privada donde los clientes de una empresa, que son otras empresas, ven el catálogo con sus propios precios y envían el pedido sin llamar ni escribir. En Drenpos sale del mismo programa de gestión: artículos, tarifas y descuentos son los de la ficha de cada cliente, y el pedido entra como pedido de venta pendiente de aceptar.",
+      tarjetas: [
+        { title: "Catálogo por enlace", body: "Público, para enseñar el género, o solo para clientes con acceso." },
+        { title: "Precio de cada cliente", body: "Tarifa, descuento y precios por cantidad, sin IVA y con «+ IVA»." },
+        { title: "Pedido desde el móvil", body: "Carrito, fecha de entrega deseada, observaciones y «Repetir pedido»." },
+        { title: "Tú decides", body: "Entra pendiente de aceptar: lo revisas, lo ajustas o lo rechazas con motivo." },
+      ],
+    }}
+    pasos={{
+      h2: "¿Cómo funciona el portal B2B en Drenpos?",
+      capsula:
+        "En cuatro pasos. Diseñas el catálogo con una plantilla y eliges qué grupos de artículos se ven. Lo marcas como «solo para clientes con acceso» e invitas a las personas de cada cliente desde su ficha. El cliente entra, ve sus precios y envía el pedido. A la oficina le llega pendiente de aceptar, con el riesgo del cliente, y al aceptarlo sigue el camino de cualquier pedido: preparación, albarán y factura.",
+      items: [
+        {
+          title: "Diseña el catálogo",
+          body: "Seis plantillas de partida y bloques de portada, secciones de productos, destacados e información. Al crearlo sale una sección por cada grupo de artículos. Se trabaja en borrador y se publica cuando está listo.",
+        },
+        {
+          title: "Invita a tus clientes",
+          body: "Desde la ficha del cliente, pestaña «Acceso al catálogo». A cada persona le llega un correo para crear su contraseña, con un enlace que dura 7 días, o copias el enlace y lo mandas por WhatsApp.",
+        },
+        {
+          title: "El cliente pide desde el móvil",
+          body: "Entra con email y contraseña, sin instalar nada. Ve sus precios, llena el carrito y lo envía a la dirección de su ficha. El carrito se queda guardado aunque cierre la página.",
+        },
+        {
+          title: "Aceptas viendo su riesgo",
+          body: "El aviso trae el catálogo, quién lo pidió, la entrega deseada y lo que el cliente tiene pendiente de cobro, con lo vencido en rojo. Aceptas, ajustas o rechazas.",
+        },
+      ],
+    }}
+    bloques={{
+      h2: "¿Qué incluye el módulo de catálogos digitales?",
+      capsula:
+        "Incluye el diseñador de catálogos, el portal para los clientes, la entrada para los comerciales y la bandeja de pedidos pendientes de aceptar. Los artículos, las fotos, las variantes y los precios salen de Drenpos, así que no hay un catálogo aparte que mantener: cuando cambias un precio en la tarifa, el catálogo lo enseña en unos minutos sin volver a publicarlo.",
+      items: [
+        {
+          tag: "Para la empresa",
+          title: "Ningún pedido entra sin revisar",
+          body: "El pedido del portal queda como pedido de venta «Pendiente de aceptar». Mientras está pendiente no sale en preparación ni se puede pasar a albarán.",
+          bullets: [
+            "Filtro «Pendientes de aceptar (catálogo)» en el listado de pedidos",
+            "Riesgo del cliente a la vista: pendiente de cobro y vencido",
+            "Cambias cantidades, precios, líneas o fecha antes de aceptar",
+            "Rechazo con motivo, que el cliente ve en el correo y en su portal",
+            "Un pedido enviado dos veces por un doble toque se registra una sola vez",
+          ],
+        },
+        {
+          tag: "Para tu cliente",
+          title: "Sus precios y sus pedidos, a cualquier hora",
+          body: "El encargado del bar o de la tienda pide el domingo por la noche sin esperar a que abra la oficina.",
+          bullets: [
+            "Su tarifa, su descuento y sus precios por cantidad",
+            "«Disponible» o «Consultar disponibilidad», nunca cantidades",
+            "«Mis pedidos» con el estado: aceptado, en preparación, servido",
+            "Ve qué líneas cambió la empresa y lo que pidió él",
+            "«Repetir pedido» con los precios de hoy",
+          ],
+        },
+        {
+          tag: "Para el comercial",
+          title: "El catálogo en la tablet, con el precio del cliente",
+          body: "Entra con su usuario de Drenpos desde el mismo enlace, elige un cliente de su cartera y toma el pedido en la visita.",
+          bullets: [
+            "Solo ve clientes de su cartera y los catálogos que se le asignan",
+            "El cliente no necesita tener acceso al portal",
+            "El pedido queda a su nombre y cuenta para sus comisiones",
+            "Aviso cuando la oficina lo acepta o lo rechaza",
+          ],
+        },
+        {
+          tag: "Diseñador",
+          title: "Un catálogo presentable sin saber de diseño",
+          body: "Bloques cerrados, colores, tipografías y logo. Lo que cambia el género lo cambia Drenpos.",
+          bullets: [
+            "Productos en lista, tarjetas, rejilla, mosaico o revista",
+            "Formatos de venta: caja y unidad, cada uno con su precio",
+            "Variantes: el modelo sale una vez con «desde» y sus opciones",
+            "Etiquetas «Nuevo» y «Oferta», buscador e índice fijo",
+            "Al compartir el enlace por WhatsApp sale una tarjeta con la portada",
+          ],
+        },
+      ],
+    }}
+    tabla={{
+      h2: "¿En qué se diferencia de un PDF de tarifas o de una tienda online?",
+      capsula:
+        "Un PDF de tarifas enseña el mismo precio a todos y se queda viejo el día que cambia una referencia. Una tienda online está pensada para cobrar al momento a quien no conoces. El portal B2B enseña a cada cliente su precio, recoge el pedido y lo deja pendiente de que la empresa lo acepte, porque en la venta entre empresas se sirve a crédito y hay que mirar el riesgo antes.",
+      cabecera: ["", "PDF o Excel de tarifas", "Tienda online", "Portal B2B de Drenpos"],
+      filas: [
+        ["Precio por cliente", "No", "Con grupos de clientes, a mano", "Sí, el de su ficha"],
+        ["Se actualiza solo", "No, hay que reenviarlo", "Si está conectada al programa", "Sí, sale de la tarifa"],
+        ["Recoge el pedido", "No: llega por teléfono o WhatsApp", "Sí", "Sí, como pedido de venta"],
+        ["Revisión antes de servir", "A mano", "Normalmente no", "Sí, con el riesgo del cliente"],
+        ["Cobro online", "No", "Sí", "No"],
+      ],
+      nota: "Comparación general de cada tipo de herramienta, no de un producto concreto.",
+    }}
+    noHace={{
+      h2: "¿Qué no hace el portal B2B de Drenpos?",
+      capsula:
+        "No cobra online ni promete stock. No hay pasarela de pago: el pedido se factura y se cobra como siempre. La disponibilidad es aproximada, «Disponible» o «Consultar», sin cantidades ni plazos de reposición. Los precios son orientativos hasta que la empresa acepta. Tampoco es una app nativa: es una web que funciona en el móvil sin instalar nada.",
+      items: [
+        "El cliente no puede indicar su número de pedido de compra en un campo propio: lo pone en observaciones.",
+        "El envío va a la dirección de la ficha; no se eligen otras direcciones desde el portal.",
+        "Si el cliente olvida la contraseña, se la restablece la empresa.",
+        "Está en español; para otros idiomas, el traductor del navegador.",
+        "Un cliente sin comercial asignado no le aparece a ningún comercial.",
+      ],
+    }}
+    paraQuien={{
+      h2: "¿Para qué empresas sirve un portal B2B de pedidos?",
+      capsula:
+        "Sirve a quien vende de forma repetida a otras empresas con precios pactados: distribuidores de bebidas y alimentación, mayoristas de suministro industrial o droguería, fabricantes que venden a tiendas y empresas con comerciales en ruta. Cuantos más clientes piden lo mismo cada semana, más horas de teléfono y de teclear pedidos quita.",
+      items: [
+        { icon: "🍺", title: "Distribución de bebidas", body: "Los bares repiten el pedido de la semana y cambian dos cantidades." },
+        { icon: "🏭", title: "Fabricantes", body: "Las tiendas ven la colección con sus precios y piden por formato." },
+        { icon: "🔩", title: "Suministro industrial", body: "Talleres y mantenimiento piden por referencia, con su descuento." },
+        { icon: "🚗", title: "Comerciales en ruta", body: "El pedido se toma en la visita y llega a la oficina con su nombre." },
+      ],
+    }}
+    precio={{
+      h2: "¿Cuánto cuesta el portal B2B de pedidos?",
+      capsula:
+        "El módulo Catálogos digitales se contrata por empresa, no por usuario ni por cliente invitado, y su precio se cierra con el equipo en la demo: todavía no tiene tarifa publicada. Se añade a cualquier plan. Para enseñar la disponibilidad hace falta el plan Almacén, de [[p:almacen]] al mes sin IVA, y para que pidan los comerciales, el módulo de Comerciales, de [[p:comerciales]] al mes.",
+    }}
+    faqTitulo="Portal B2B de pedidos: lo que más nos preguntan"
+    faqs={faqs}
+    hermanasTitulo="El pedido del portal sigue en el mismo programa"
+    hermanas={[
+      { url: "/software-gestion-comerciales", title: "Comerciales y comisiones", body: "Cartera cerrada por comercial y comisiones por tramos." },
+      { url: "/software-preparacion-pedidos-picking", title: "Preparación de pedidos", body: "El pedido aceptado pasa al picking con pistola." },
+      { url: "/software-control-stock", title: "Control de stock", body: "El stock libre que decide «Disponible» o «Consultar»." },
+      { url: "/software-carta-digital-qr", title: "Carta digital con QR", body: "El mismo diseñador, para la carta del bar." },
+    ]}
+    articulos={[
+      { t: "Portal B2B para distribuidores: qué es y qué debe tener", s: "portal-b2b-pedidos-distribuidores" },
+      { t: "Cómo calcular las comisiones de los comerciales por tramos", s: "comisiones-comerciales-por-tramos-como-calcular" },
+      { t: "Preparación de pedidos: qué es, sistemas y tipos de picking", s: "preparacion-de-pedidos-picking-almacen" },
+      { t: "Stock mínimo y punto de pedido", s: "stock-minimo-punto-de-pedido" },
+    ]}
+    interes="catalogo"
+  />
+</Base>

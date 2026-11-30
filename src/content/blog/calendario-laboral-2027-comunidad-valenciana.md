@@ -1,6 +1,6 @@
 ---
 title: "Calendario laboral 2027 en la Comunitat Valenciana: festivos y puentes"
-meta_title: "Calendario laboral 2027 Comunidad Valenciana: festivos"
+meta_title: "Calendario laboral Valencia 2027: festivos de la Comunitat"
 description: "Festivos de la Comunitat Valenciana en 2027 según el DOGV nº 10329: San José, Lunes de Pascua, el 9 d'Octubre en sábado, puentes y días laborables del año."
 date: 2026-10-17
 updated: 2026-10-22

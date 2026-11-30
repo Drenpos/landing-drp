@@ -3,7 +3,7 @@ title: "Pedidos y pago desde la mesa con QR: cómo funciona y qué cambia en sal
 meta_title: "Pedidos y pago desde la mesa con QR en restaurantes"
 description: "Cómo funciona pedir y pagar desde la mesa con QR, qué cambia para camareros y cocina, cuándo compensa y qué requisitos técnicos hacen falta en un restaurante."
 date: 2026-09-10
-updated: 2026-10-23
+updated: 2026-11-30
 image: "/images/blog/pedidos-pago-desde-la-mesa-qr-restaurante/cover.jpg"
 author:
   name: "Alonso Bermejo Pérez"
@@ -33,7 +33,7 @@ faq:
   - question: "¿Qué requisitos técnicos hace falta cumplir?"
     answer: "Cuatro: una carta digital con precios y alérgenos actualizados, un QR estable por mesa que identifique dónde está el cliente, una cocina conectada que reciba las comandas sin depender de una conexión permanente, y un TPV que acepte el pedido en la cuenta de la mesa como cualquier otra línea. Si falta alguno, el flujo se rompe por ahí."
   - question: "¿Está disponible el pedido desde la mesa en Drenpos?"
-    answer: "Todavía no. Los pedidos desde la mesa y el pago desde el móvil están en desarrollo y no damos fecha. Lo que sí está disponible hoy es el QR de mesa con analítica de escaneos, el TPV de restaurante con mapa de sala y las pantallas de cocina y barra. La carta digital editable llega en las próximas semanas."
+    answer: "Todavía no. Los pedidos desde la mesa y el pago desde el móvil están en desarrollo y no damos fecha. Lo que sí está disponible hoy es el QR de mesa con analítica de escaneos, el TPV de restaurante con mapa de sala y las pantallas de cocina y barra. La carta digital con alérgenos y menú del día está disponible desde noviembre de 2026."
   - question: "¿Qué pasa con las propinas y con partir la cuenta?"
     answer: "Son las dos preguntas que más aparecen y conviene resolverlas antes de activar nada, porque afectan a la sala más que al software. Partir la cuenta entre varios móviles y dejar propina desde el pago digital cambian la forma de cerrar una mesa, así que merece la pena decidir cómo quieres que funcione en tu local y contárselo al equipo."
 ---
@@ -124,7 +124,7 @@ El estado real, a septiembre de 2026:
 
 **Ya funciona.** El QR de mesa, único por local o por mesa, imprimible desde el sistema, con panel de analítica de escaneos (totales y únicos por día, hora, día de la semana, mesa, dispositivo, país y carta servida). El TPV de restaurante con [mapa de sala, mesas virtuales y cobro mixto](/blog/gestion-mesas-restaurante-mapa-sala). Las pantallas de cocina y barra con reparto por familias y código de mesa. El stock descontado en cada venta, el cierre de caja con desglose por método de pago y Verifactu en cada ticket.
 
-**En las próximas semanas.** La carta digital editable: grupos y productos con alérgenos, varias cartas por horario, personalización del tema y bloques libres. El QR que imprimas hoy seguirá siendo válido cuando se active.
+**Disponible desde noviembre de 2026.** La [carta digital](/software-carta-digital-qr): plantillas, grupos y productos con alérgenos, horario de cartas y menú del día desde el TPV. El QR que ya tengas impreso sigue valiendo.
 
 **En desarrollo, sin fecha.** Los pedidos desde la mesa y el pago desde el móvil del cliente. Están en el plan y los estamos construyendo, pero no ponemos fecha porque preferimos no darla a darla mal.
 
@@ -162,7 +162,7 @@ Cuatro: una carta digital con precios y alérgenos actualizados, un QR estable p
 
 ### ¿Está disponible el pedido desde la mesa en Drenpos?
 
-Todavía no. Los pedidos desde la mesa y el pago desde el móvil están en desarrollo y no damos fecha. Lo que sí está disponible hoy es el QR de mesa con analítica de escaneos, el TPV de restaurante con mapa de sala y las pantallas de cocina y barra. La carta digital editable llega en las próximas semanas.
+Todavía no. Los pedidos desde la mesa y el pago desde el móvil están en desarrollo y no damos fecha. Lo que sí está disponible hoy es el QR de mesa con analítica de escaneos, el TPV de restaurante con mapa de sala y las pantallas de cocina y barra. La carta digital con alérgenos y menú del día está disponible desde noviembre de 2026.
 
 ### ¿Qué pasa con las propinas y con partir la cuenta?
 

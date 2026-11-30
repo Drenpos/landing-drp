@@ -10,6 +10,8 @@ export const INTERESES = [
   { value: "mcp", label: "Conector MCP para ChatGPT o Claude" },
   { value: "deca", label: "Documento de control del transporte (DeCA)" },
   { value: "sat", label: "Partes de trabajo y órdenes de servicio (SAT)" },
+  { value: "catalogo", label: "Catálogo digital y portal B2B de pedidos" },
+  { value: "comerciales", label: "Comerciales, cartera y comisiones" },
   { value: "ropa", label: "Tienda de ropa y calzado (tallas y colores)" },
   { value: "todo", label: "Todo el sistema" },
 ] as const;

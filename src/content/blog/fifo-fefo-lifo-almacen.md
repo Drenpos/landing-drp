@@ -3,7 +3,7 @@ title: "FIFO, FEFO y LIFO en el almacén: diferencias, cuál usar en tu sector y
 meta_title: "FIFO, FEFO y LIFO: qué es cada uno, con ejemplos"
 description: "FIFO saca primero lo que entró antes, FEFO lo que caduca antes y LIFO lo último. Ejemplos, cuál usar en tu sector y por qué el PGC no admite LIFO."
 date: 2026-10-17
-updated: 2026-10-22
+updated: 2026-11-30
 image: "/images/blog/trazabilidad-alimentaria-lotes-recall/section-1.jpg"
 author:
   name: "Alonso Bermejo Pérez"
@@ -57,6 +57,10 @@ Son tres reglas para decidir qué unidad sale primero del almacén cuando hay va
 | FIFO | Lo que entró antes | Fecha de entrada de cada partida | Producto sin caducidad que envejece o cambia de versión |
 | FEFO | Lo que caduca antes | Lote y fecha de caducidad | Alimentación, farmacia, cosmética con fecha |
 | LIFO | Lo último que entró | Nada en especial | Mercancía que no caduca y se apila: áridos, leña, materiales a granel |
+
+## ¿Qué es FEFO y cuándo se usa?
+
+FEFO son las siglas de *first expired, first out*: lo primero que caduca es lo primero que sale. Es la regla de salida para cualquier producto con fecha de caducidad o de consumo preferente, como alimentación, bebidas, farmacia y cosmética. Para aplicarla hay que registrar el lote y la caducidad de cada partida al recibirla; sin ese dato, el almacén solo puede trabajar por fecha de entrada, que es FIFO.
 
 ## ¿Por qué FEFO no es lo mismo que FIFO?
 

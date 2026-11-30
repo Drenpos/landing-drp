@@ -3,7 +3,7 @@ title: "Stock mínimo, stock de seguridad y punto de pedido: fórmulas y ejemplo
 meta_title: "Stock de seguridad y punto de pedido: fórmula y ejemplo"
 description: "Cómo calcular el stock de seguridad y el punto de pedido con fórmulas y un ejemplo resuelto paso a paso, qué nivel de servicio elegir y cuándo recalcular."
 date: 2026-10-17
-updated: 2026-11-06
+updated: 2026-11-30
 image: "/images/blog/control-de-stock-sin-roturas/cover.jpg"
 author:
   name: "Alonso Bermejo Pérez"
@@ -62,6 +62,14 @@ El stock de seguridad es el colchón para imprevistos: más ventas de las previs
 | Stock máximo | Tope razonable al recibir | SS + Q | Detectar compras de más y stock parado |
 
 En la tabla, D es la demanda media diaria, L el plazo de entrega en días, σD la desviación típica de la demanda diaria y Z el factor del nivel de servicio.
+
+## ¿Qué es el punto de pedido?
+
+El punto de pedido es la cantidad de stock a la que hay que lanzar la compra para que la mercancía llegue antes de quedarse sin género. Se calcula sumando lo que se vende mientras el proveedor sirve (demanda media diaria por plazo de entrega) y el stock de seguridad. Si un artículo vende 10 unidades al día, el proveedor tarda 5 días y el colchón es de 20, el punto de pedido es 70.
+
+## ¿Qué es el stock mínimo y cuál es su fórmula?
+
+El stock mínimo es el nivel por debajo del cual un artículo no debería bajar. En la práctica se usa con dos sentidos: como stock de seguridad (Z × σD × √L) o como punto de pedido (D × L + SS). Antes de aplicar una fórmula conviene saber cuál de los dos te están pidiendo. Para que el aviso de compra llegue a tiempo, el mínimo que se configura en el programa debe ser el punto de pedido.
 
 ## ¿Cómo se calcula el punto de pedido?
 

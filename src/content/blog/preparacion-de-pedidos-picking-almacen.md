@@ -3,7 +3,7 @@ title: "Preparación de pedidos y picking: qué es, métodos y ruta en el almac�
 meta_title: "Preparación de pedidos: qué es, sistemas y tipos de picking"
 description: "Qué es la preparación de pedidos, qué sistemas hay (papel, PDA, luz, voz), cómo organizar la zona de preparación y qué método de picking usar en tu almacén."
 date: 2026-08-12
-updated: 2026-11-20
+updated: 2026-11-30
 image: "/images/blog/preparacion-de-pedidos-picking-almacen/cover.jpg"
 author:
   name: "Alonso Bermejo Pérez"
@@ -170,6 +170,12 @@ Con un semáforo de preparabilidad: una vista que cruza cada pedido con el stock
 ![Semáforo de preparabilidad de pedidos: servible completo, con faltas pero con mercancía de camino, y con faltas sin cobertura de compra](/images/blog/preparacion-de-pedidos-picking-almacen/figura-2.png)
 
 Lo que importa es distinguir stock físico de stock disponible. Drenpos reserva el stock al confirmar el pedido, y el disponible es el físico menos lo comprometido. Los traslados, las salidas manuales y los inventarios respetan esas reservas y avisan si una operación deja el stock por debajo de lo comprometido. Es el mismo principio que aplicamos para [evitar roturas de stock](/blog/control-de-stock-sin-roturas).
+
+## ¿Cómo se preparan los pedidos B2B?
+
+Un pedido B2B, el que hace otra empresa, se prepara igual que cualquier otro, con dos diferencias: suele ser más grande y repetido, y se sirve a crédito. Por eso el paso que cambia es el anterior al picking: alguien revisa el pedido, mira lo que ese cliente debe y lo acepta. A partir de ahí entra en la lista de preparación con su ruta, sus lotes y su albarán.
+
+Cuando los pedidos llegan por teléfono o WhatsApp, esa revisión se mezcla con teclearlos. Con un [portal B2B de pedidos](/software-portal-b2b-pedidos), el cliente pide con sus precios y el pedido entra ya escrito, pendiente de aceptar; mientras está pendiente no aparece en preparación. Lo explicamos en [portal B2B para distribuidores](/blog/portal-b2b-pedidos-distribuidores).
 
 ## ¿Cómo funciona la preparación de pedidos en Drenpos?
 

@@ -3,7 +3,7 @@ title: "Qué es el SSCC: el código y la etiqueta del palé, cómo se genera y p
 meta_title: "Qué es el SSCC: código y etiqueta del palé, 18 dígitos"
 description: "El SSCC es el código GS1 de 18 dígitos que identifica cada palé. Qué es, cómo se calcula el dígito de control, qué lleva la etiqueta y cómo se genera."
 date: 2026-08-12
-updated: 2026-10-22
+updated: 2026-11-30
 image: "/images/blog/etiqueta-sscc-gs1-palets/cover.jpg"
 author:
   name: "Alonso Bermejo Pérez"
@@ -53,6 +53,20 @@ faq:
     Ver la gestión de palets de Drenpos
   </a>
 </div>
+
+## ¿Qué es el código SSCC y qué significa?
+
+SSCC significa *Serial Shipping Container Code*, en español código seriado de contenedor de envío. Es un número de 18 dígitos del sistema GS1 que identifica un bulto concreto, casi siempre un palet, y no se repite en otro. No dice qué producto es: dice qué bulto es. El contenido, el lote y el destino se consultan en el sistema a partir de ese número.
+
+Se compone de un dígito de extensión, el prefijo de compañía GS1, un número de serie que asigna quien monta el palet y un dígito de control. En la etiqueta va en un código de barras GS1-128, precedido del identificador de aplicación 00.
+
+| Pregunta | Respuesta corta |
+| --- | --- |
+| ¿Qué significa SSCC? | Serial Shipping Container Code |
+| ¿Cuántos dígitos tiene? | 18 |
+| ¿Qué identifica? | Una unidad logística: un palet, una caja de envío |
+| ¿Quién lo asigna? | La empresa que monta el bulto, con su prefijo GS1 |
+| ¿Cómo se imprime? | En un código de barras GS1-128, con el identificador 00 |
 
 ## ¿Qué es la etiqueta SSCC y para qué sirve?
 

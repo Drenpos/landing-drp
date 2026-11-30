@@ -1,0 +1,256 @@
+---
+export const prerender = true;
+import Base from "@/layouts/Base.astro";
+import LandingModulo from "@/partials/LandingModulo.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { abs, AUTOR } from "@/lib/site";
+import { breadcrumb, faqPage, softwareApp } from "@/lib/schema";
+
+// ════════════════════════════════════════════════════════════════════════
+//  Carta digital con QR y menú del día · landing (30/11/2026)
+//  Intención: "carta digital QR restaurante", "carta digital bar",
+//  "menú del día QR", "carta QR con alérgenos". Va incluida en el TPV.
+//  El post /blog/carta-digital-qr-restaurante-guia explica qué debe tener
+//  una carta; esta landing vende la función. El catálogo para empresas va
+//  en /software-portal-b2b-pedidos.
+// ════════════════════════════════════════════════════════════════════════
+
+const PATH = "/software-carta-digital-qr";
+const PUBLISHED = "2026-11-30";
+const UPDATED = "2026-11-30";
+const REGLAMENTO_URL = "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32011R1169";
+const RD_URL = "https://www.boe.es/buscar/act.php?id=BOE-A-2015-2293";
+
+const faqs = [
+  {
+    q: "¿Cómo cambio el menú del día en la carta QR?",
+    a: "Desde el TPV, en Configuración › Menú del día, sin entrar en el diseñador. Escribes los primeros, los segundos y los postres, el precio y las notas («Bebida y pan incluidos»), pulsas «Guardar y publicar ya» y el QR lo enseña al momento. La pantalla dice en cuántos QR y en qué franjas se ve.",
+  },
+  {
+    q: "¿Puedo tener una carta de mediodía y otra de noche con el mismo QR?",
+    a: "Sí. Diseñas las cartas que necesites y programas cuál se ve por días y franjas horarias, con la zona horaria del local (Península, Canarias o Portugal). El QR de la mesa es siempre el mismo y enseña la carta que toca a esa hora. Fuera del horario programado, cada QR enseña su carta habitual.",
+  },
+  {
+    q: "¿Hay que reimprimir el QR cuando cambio la carta?",
+    a: "No. El QR apunta a una dirección fija del local o de la mesa, y lo que cambia detrás es el contenido. Puedes cambiar platos, precios o la carta entera y los adhesivos que ya tienes impresos siguen valiendo.",
+  },
+  {
+    q: "¿La carta digital enseña los alérgenos?",
+    a: "Sí. Los 14 alérgenos se marcan una vez en la ficha del artículo y la carta los enseña, con un filtro para el cliente. Un plato sin alérgenos rellenos dice «Información de alérgenos no disponible: consulte al personal». Que los datos sean correctos es responsabilidad del establecimiento: si cambia una receta, hay que cambiar la ficha.",
+  },
+  {
+    q: "¿El cliente puede pedir o pagar desde la carta?",
+    a: "No. La carta es de consulta: el cliente ve los platos, los precios y los alérgenos, y puede llamar o escribir por WhatsApp desde ella. Pedir y pagar desde la mesa todavía no existe en Drenpos.",
+  },
+  {
+    q: "¿Está en otros idiomas?",
+    a: "La carta está en español. Para turistas, el traductor del propio navegador del móvil la traduce. No hay versiones por idioma que mantener, y tampoco una traducción revisada por nosotros.",
+  },
+  {
+    q: "¿Cuánto cuesta la carta digital con QR de Drenpos?",
+    a: "Nada aparte: va incluida en el TPV. Un bar o un restaurante contrata el plan Almacén con el TPV, [[p:almacen_tpv]] al mes sin IVA, y ahí van la carta digital, los QR de mesa, el menú del día, el mapa de sala, las pantallas de cocina y el stock. No hace falta el módulo de Catálogos digitales.",
+  },
+];
+
+const jsonLd = [
+  breadcrumb([
+    { name: "Funcionalidades", path: "/funcionalidades" },
+    { name: "Bares y restaurantes", path: "/software-bares-restaurantes" },
+    { name: "Carta digital con QR", path: PATH },
+  ]),
+  softwareApp({
+    name: "Drenpos · Carta digital con QR y menú del día",
+    path: PATH,
+    description:
+      "Carta digital para bares y restaurantes incluida en el TPV de Drenpos. QR fijo por mesa o por local con estadísticas de escaneos, varias cartas programadas por días y franjas horarias, menú del día que se cambia desde el TPV y se publica al momento, alérgenos de la ficha del artículo con filtro y precios que salen de la tarifa. Solo consulta: no se pide ni se paga desde la carta.",
+    plan: "almacen_tpv",
+    offerDescription:
+      "Carta digital incluida en el TPV. Plan Almacén con TPV, [[p:almacen_tpv]] al mes sin IVA.",
+    featureList: [
+      "QR fijo por mesa o por local, imprimible, con estadísticas de escaneos",
+      "Seis plantillas y bloques de portada, secciones, destacados e información",
+      "Horario de cartas por días y franjas, con zona horaria",
+      "Menú del día desde el TPV con publicación inmediata",
+      "Los 14 alérgenos de la ficha del artículo, con filtro",
+      "Formatos tapa, media y ración, cada uno con su precio",
+      "Combinados con sus pasos y suplementos",
+      "Precios y artículos tomados de la tarifa de Drenpos",
+    ],
+  }),
+  faqPage(faqs),
+];
+---
+
+<Base
+  title="Carta digital con QR · Drenpos"
+  meta_title="Carta digital QR con menú del día para bares | Drenpos"
+  description="Carta digital con QR para bares y restaurantes: menú del día desde el TPV, cartas según la hora, alérgenos y un QR que no se reimprime. Incluida en el TPV."
+  canonical={abs(PATH)}
+  published_date={PUBLISHED}
+  modified_date={UPDATED}
+  author={AUTOR}
+>
+  <JsonLd data={jsonLd} />
+  <LandingModulo
+    migas={[
+      { name: "Funcionalidades", path: "/funcionalidades" },
+      { name: "Bares y restaurantes", path: "/software-bares-restaurantes" },
+      { name: "Carta digital con QR" },
+    ]}
+    etiqueta="Incluida en el TPV"
+    h1Destacado="Carta digital con QR"
+    h1Resto="y menú del día que se cambia desde el TPV, sin reimprimir nada"
+    lead="El QR de la mesa es siempre el mismo. Detrás pones la carta de mediodía, la de noche o el menú del día, con los precios y los alérgenos que ya tienes en Drenpos. Si subes el precio de la caña en la tarifa, la carta lo enseña sola."
+    estado="Novedad de noviembre de 2026: el diseñador, el horario de cartas y el menú del día ya están disponibles. Los QR que tengas impresos siguen valiendo."
+    published={PUBLISHED}
+    updated={UPDATED}
+    checks={["Menú del día al momento", "Cartas según la hora", "Alérgenos con filtro"]}
+    mock={{
+      titulo: "Menú del día",
+      subtitulo: "Ejemplo de carta de mediodía",
+      lineas: [
+        { l: "Primeros", r: "3 opciones", nota: "Lentejas · Ensalada templada · Crema de calabaza" },
+        { l: "Segundos", r: "3 opciones", nota: "Secreto a la plancha · Merluza · Arroz de verduras" },
+        { l: "Menú completo", r: "13,50 €", nota: "Bebida y pan incluidos. Solo a mediodía" },
+      ],
+      pie: "Ejemplo ilustrativo con datos inventados.",
+    }}
+    definicion={{
+      h2: "¿Qué es una carta digital con QR?",
+      capsula:
+        "Una carta digital con QR es la carta del local publicada en una página web a la que el cliente llega escaneando un código con la cámara del móvil, sin instalar nada. En Drenpos va dentro del TPV: los platos, los precios y los alérgenos salen de los artículos que ya vendes en caja, y el QR de cada mesa no cambia aunque cambies la carta entera.",
+      tarjetas: [
+        { title: "Un QR que no caduca", body: "Por mesa o por local, imprimible desde el programa y con estadísticas de escaneos." },
+        { title: "Menú del día", body: "Se escribe en la tablet del TPV y se publica al momento." },
+        { title: "Cartas según la hora", body: "Desayunos, mediodía y noche programados por días y franjas." },
+        { title: "Alérgenos", body: "Los 14, marcados en la ficha del artículo, con filtro para el cliente." },
+      ],
+    }}
+    pasos={{
+      h2: "¿Cómo se monta la carta digital en Drenpos?",
+      capsula:
+        "Se monta en cuatro pasos. Eliges una de las seis plantillas y el diseñador crea una sección por cada grupo de artículos. Ajustas la portada, los colores y qué platos se ven. Publicas y asignas la carta a los QR, a todos o a una sala. Después programas el horario si tienes varias cartas, y cada mañana cambias el menú del día desde el TPV.",
+      items: [
+        {
+          title: "Elige una plantilla",
+          body: "Bistró, Taberna, Minimal, Nocturno, Industrial o Escaparate. Sale una sección por cada grupo de artículos, con las fotos y los precios que ya tienes.",
+        },
+        {
+          title: "Ajusta el diseño y publica",
+          body: "Portada con foto y logo, colores, tipografías y bloques. Trabajas en borrador y publicas cuando está lista. El que diseña no tiene por qué ser el que publica: son permisos separados.",
+        },
+        {
+          title: "Asigna la carta a los QR",
+          body: "Cada QR muestra la carta que elijas. Asignarla a todos o a una sala es un clic. Si tienes varias, programas cuál se ve por días y franjas.",
+        },
+        {
+          title: "Cambia el menú del día desde el TPV",
+          body: "Primeros, segundos y postres con sus opciones, precio y notas. «Guardar y publicar ya» y el QR lo enseña. Si la carta está sin publicar o desactivada, la pantalla te avisa.",
+        },
+      ],
+    }}
+    bloques={{
+      h2: "¿Qué tiene la carta digital de Drenpos?",
+      capsula:
+        "Tiene un diseñador con plantillas, QR fijos con estadísticas, horario de cartas, menú del día y alérgenos. Lo que la distingue de una app de carta suelta es de dónde salen los datos: los artículos, las fotos, los formatos y los precios son los del TPV. Cambias el precio en la tarifa y la carta lo enseña en unos minutos, sin volver a publicar.",
+      items: [
+        {
+          tag: "Menú del día",
+          title: "El encargado lo cambia cada mañana en dos minutos",
+          body: "No hace falta abrir el diseñador ni tocar la carta. Se hace en Configuración › Menú del día, en la misma tablet donde se cobra.",
+          bullets: [
+            "Primeros, segundos y postres con sus opciones",
+            "Precio y notas: «Bebida y pan incluidos», «Solo a mediodía»",
+            "Dice en cuántos QR y en qué franjas se está viendo",
+            "Si dos tablets lo cambian a la vez, la segunda recibe aviso y no se pierde lo escrito",
+          ],
+        },
+        {
+          tag: "Horario de cartas",
+          title: "La carta que toca, a la hora que toca",
+          body: "Un bar con desayunos, menú y copas tiene tres cartas y un solo QR en la mesa.",
+          bullets: [
+            "Programación por días de la semana y franjas horarias",
+            "Zona horaria del local: Península, Canarias o Portugal",
+            "Fuera del horario, cada QR enseña su carta habitual",
+          ],
+        },
+        {
+          tag: "Alérgenos",
+          title: "La información que te piden, en la carta",
+          body: "Los alérgenos se marcan una vez en la ficha del artículo y aparecen solos en todas las cartas donde salga ese plato.",
+          bullets: [
+            "Filtro para el cliente, por ejemplo «Sin gluten»",
+            "Un plato sin datos dice «consulte al personal», nunca «sin alérgenos»",
+            "Si los ocultas, el diseñador te recuerda que debe informar el personal",
+          ],
+        },
+        {
+          tag: "Precios y formatos",
+          title: "Tapa, media y ración, con el precio del TPV",
+          body: "La carta lee la tarifa. No hay dos sitios donde cambiar un precio ni cartas con el precio de la temporada pasada.",
+          bullets: [
+            "Formatos de venta, cada uno con su precio",
+            "Combinados y menús con sus pasos y suplementos",
+            "Etiquetas «Nuevo» y «Oferta» y carrusel de destacados",
+            "Al compartir el enlace por WhatsApp sale una tarjeta con la portada",
+          ],
+        },
+      ],
+    }}
+    noHace={{
+      h2: "¿Qué no hace la carta digital de Drenpos?",
+      capsula:
+        "No toma pedidos ni cobra. Es una carta de consulta: el cliente ve los platos, los precios y los alérgenos, y puede llamar o escribir por WhatsApp desde ella, pero pedir y pagar desde la mesa todavía no existe. Tampoco tiene traducción propia: está en español y el turista usa el traductor de su navegador. Y los alérgenos son tan buenos como las fichas que rellenes.",
+      items: [
+        "El menú del día no se filtra por alérgenos: la carta lo avisa.",
+        "El diseño va por bloques cerrados, sin HTML libre.",
+        "No es una app nativa: es una web que se abre al escanear.",
+      ],
+    }}
+    paraQuien={{
+      h2: "¿Para qué locales sirve?",
+      capsula:
+        "Sirve a cualquier local que cambia la carta más a menudo de lo que le gustaría imprimirla: bares de menú diario, restaurantes con carta de temporada, cafeterías con desayunos y meriendas, y locales de copas con carta de noche. También a quien quiere dejar de explicar alérgenos de memoria en hora punta y tenerlos por escrito a la vista del cliente.",
+      items: [
+        { icon: "🍽️", title: "Bar de menú", body: "El menú cambia cada día y el QR de la mesa es el mismo." },
+        { icon: "☕", title: "Cafetería", body: "Desayunos por la mañana y meriendas por la tarde, programados." },
+        { icon: "🍷", title: "Restaurante", body: "Carta de temporada con fotos, formatos y alérgenos." },
+        { icon: "🌙", title: "Local de noche", body: "La carta de copas entra sola a su hora." },
+      ],
+    }}
+    precio={{
+      h2: "¿Cuánto cuesta la carta digital con QR?",
+      capsula:
+        "No se paga aparte: va incluida en el TPV de Drenpos. Un bar o un restaurante contrata el plan Almacén con el TPV, que son [[p:almacen_tpv]] al mes sin IVA, y dentro van la carta digital, los QR de mesa, el menú del día, el mapa de sala, las pantallas de cocina y barra, el stock y la facturación con Verifactu. Sin permanencia y sin coste por escaneo.",
+    }}
+    faqTitulo="Carta digital y menú del día: lo que más nos preguntan"
+    faqs={faqs}
+    hermanasTitulo="La carta, conectada con la sala y la caja"
+    hermanas={[
+      { url: "/software-bares-restaurantes", title: "TPV para bares y restaurantes", body: "Mapa de sala, comanderos y pantallas de cocina y barra." },
+      { url: "/software-portal-b2b-pedidos", title: "Catálogo para empresas", body: "El mismo diseñador, para vender a otros negocios." },
+      { url: "/software-control-stock", title: "Control de stock", body: "Lo que vendes en caja descuenta del almacén." },
+      { url: "/control-horario", title: "Fichaje del equipo", body: "Turnos partidos y horas extra de la plantilla." },
+    ]}
+    articulos={[
+      { t: "Menú del día con QR: cómo publicarlo cada mañana", s: "menu-del-dia-qr-carta-digital" },
+      { t: "Carta digital con QR para restaurantes: qué debe tener", s: "carta-digital-qr-restaurante-guia" },
+      { t: "Gestión de mesas y mapa de sala", s: "gestion-mesas-restaurante-mapa-sala" },
+      { t: "Cuánto cuesta un TPV para un bar o restaurante", s: "cuanto-cuesta-tpv-bar-restaurante-2026" },
+    ]}
+    interes="hosteleria"
+  >
+    <section class="section pt-0">
+      <div class="container">
+        <p class="text-sm text-dark/60 max-w-3xl mx-auto text-center">
+          Sobre los alérgenos: el
+          <a href={REGLAMENTO_URL} class="text-primary underline" rel="noopener" target="_blank">Reglamento (UE) 1169/2011</a>
+          obliga a informar de los 14 alérgenos también en la comida que se sirve sin envasar, y el
+          <a href={RD_URL} class="text-primary underline" rel="noopener" target="_blank">Real Decreto 126/2015</a>
+          concreta cómo hacerlo en España. La forma exacta para tu local, confírmala con tu asesor o con la autoridad sanitaria.
+        </p>
+      </div>
+    </section>
+  </LandingModulo>
+</Base>

@@ -139,6 +139,27 @@
       "llms": "TPV con mapa de sala y mesas, combinados y extras, pantallas de cocina y barra, QR de mesa con analítica, qué incluye frente a otros TPV, Verifactu en el ticket y fichaje del equipo"
     },
     {
+      "ruta": "/software-carta-digital-qr",
+      "titulo": "Carta digital con QR y menú del día",
+      "menu": "Carta digital y menú del día",
+      "grupo": "ventas",
+      "llms": "Carta digital para bares y restaurantes incluida en el TPV: QR fijo por mesa con estadísticas, cartas programadas por días y franjas, menú del día que se cambia desde el TPV y alérgenos de la ficha del artículo; solo consulta, no se pide ni se paga desde la carta"
+    },
+    {
+      "ruta": "/software-portal-b2b-pedidos",
+      "titulo": "Portal B2B de pedidos y catálogo digital",
+      "menu": "Portal B2B de pedidos",
+      "grupo": "ventas",
+      "llms": "Catálogo digital por enlace y portal B2B: cada cliente ve su tarifa, su descuento y sus precios por cantidad y pide desde el móvil; el pedido entra pendiente de aceptar con el riesgo del cliente; los comerciales piden por su cartera; sin pago online ni cantidades de stock; precio a consultar"
+    },
+    {
+      "ruta": "/software-gestion-comerciales",
+      "titulo": "Software para comerciales: cartera y comisiones",
+      "menu": "Comerciales y comisiones",
+      "grupo": "ventas",
+      "llms": "Módulo de Comerciales ([[p:comerciales]]/mes por empresa sin IVA): cartera cerrada por comercial en documentos, cobros e informes, comisiones fijas, por tramo mayor o por tramos con acumulado mensual y rectificativas que restan; un comercial por cliente, sin comisión sobre cobrado ni liquidación"
+    },
+    {
       "ruta": "/software-produccion-fabricacion",
       "titulo": "Producción y fabricación",
       "grupo": "ventas",

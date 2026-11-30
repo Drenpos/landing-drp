@@ -125,8 +125,21 @@ modules:
     included_in: []
     features:
       - "Cada comercial ve y vende solo a sus clientes"
-      - "Cálculo de comisiones"
-      - "Ventas por comercial"
+      - "Documentos, cobros e informes acotados a su cartera"
+      - "Comisiones fijas, por tramo mayor o por tramos"
+      - "Informe de comisiones por comercial; las rectificativas restan"
+
+  - name: "Catálogos digitales y portal B2B"
+    description: "Opcional. Catálogo por enlace con el precio de cada cliente y portal para que tus clientes y comerciales te hagan pedidos desde el móvil. La carta del bar no es este módulo: va incluida en el TPV."
+    price_monthly: "A consultar"
+    price_yearly: "A consultar"
+    included_in: []
+    features:
+      - "Diseñador con plantillas; artículos y precios salen de Drenpos"
+      - "Cada cliente ve su tarifa, su descuento y sus tramos"
+      - "El pedido entra pendiente de aceptar, con el riesgo del cliente"
+      - "Los comerciales piden por los clientes de su cartera"
+      - "Sin pago online; una contratación por empresa"
 
   - name: "Agencias de transporte"
     description: "Opcional y sin coste. MRW, UPS, DHL y CTT Express, y tu propio reparto con hoja de ruta. Los portes los cobra cada agencia."

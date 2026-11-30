@@ -100,11 +100,12 @@ const capacidades = [
   {
     icon: "🍽️",
     tag: "Carta digital",
-    title: "Grupos, productos y alérgenos, en las próximas semanas",
-    body: "La carta digital con grupos y productos, alérgenos, varias cartas a la vez, personalización del tema y bloques HTML estará disponible en las próximas semanas. El QR ya está funcionando hoy y no cambiará cuando se active: los adhesivos que imprimas ahora te seguirán valiendo.",
+    title: "Carta con plantillas, horario y menú del día desde el TPV",
+    body: "La carta digital se diseña con plantillas y toma los platos, los precios y los alérgenos de los artículos del TPV. Programas qué carta se ve por días y franjas, y el menú del día se cambia cada mañana desde la tablet. Está disponible desde noviembre de 2026, y el QR que ya tienes impreso sigue valiendo.",
     bullets: [
-      "Varias cartas para desayunos, menú del día y noche",
-      "Alérgenos por producto dentro de la propia carta",
+      "Cartas de desayunos, mediodía y noche programadas por horario",
+      "Menú del día desde el TPV, publicado al momento",
+      "Los 14 alérgenos de la ficha del artículo, con filtro",
       "El QR impreso sigue siendo el mismo, no hay que reimprimir nada",
     ],
   },
@@ -165,15 +166,15 @@ const hojaRuta = [
     ],
   },
   {
-    estado: "En las próximas semanas",
+    estado: "Disponible desde noviembre de 2026",
     color: "warning",
     icon: "◷",
-    intro: "Está en camino y el QR que imprimas hoy ya apunta a ello.",
+    intro: "Novedad de noviembre de 2026. El QR que ya tengas impreso sigue valiendo.",
     items: [
-      "Carta digital con grupos y productos",
-      "Alérgenos por producto",
-      "Varias cartas a la vez (desayunos, menú, noche)",
-      "Personalización del tema y bloques HTML propios",
+      "Carta digital con seis plantillas y bloques",
+      "Los 14 alérgenos por producto, con filtro",
+      "Horario de cartas por días y franjas (desayunos, menú, noche)",
+      "Menú del día desde el TPV",
     ],
   },
   {
@@ -218,7 +219,7 @@ const comparativa = [
     opcion: "Drenpos",
     mesas: "Sí, con editor de mapa de sala y mesas virtuales",
     cocina: "Sí, varias pantallas por familias con consulta cada 3 s",
-    qr: "Sí, QR propio con analítica (carta digital en semanas)",
+    qr: "Sí, QR propio con analítica y carta digital con menú del día",
     stock: "Sí, stock descontado solo y facturación Verifactu",
     precio: "Plan Almacén con TPV [[p:almacen_tpv]]/mes (sin IVA)",
     destacado: true,
@@ -379,7 +380,7 @@ const faqs = [
   },
   {
     q: "¿La carta digital con alérgenos está disponible?",
-    a: "Todavía no. La carta digital con grupos y productos, alérgenos, varias cartas a la vez, personalización del tema y bloques HTML estará disponible en las próximas semanas. Lo que sí está hoy es el QR y su analítica de escaneos: total, únicos por día, por hora y por día de la semana, con desglose por mesa, dispositivo, país y carta servida, todo con panel de gráficas dentro del TPV.",
+    a: "Sí, desde noviembre de 2026. La carta se diseña con plantillas, toma los platos, los precios y los 14 alérgenos de los artículos del TPV y se puede programar por días y franjas. El menú del día se cambia desde el TPV y se publica al momento. El QR mantiene su analítica de escaneos: total, únicos por día, por hora y por día de la semana, con desglose por mesa, dispositivo, país y carta servida. Es de consulta: no se pide ni se paga desde la carta.",
   },
   {
     q: "¿El cliente puede pedir y pagar desde la mesa?",
@@ -403,12 +404,17 @@ const faqs = [
   },
   {
     q: "¿Qué no hace Drenpos en un bar o un restaurante?",
-    a: "Preferimos decirlo claro. Hoy no se integra con plataformas de delivery como Glovo, Uber Eats o Just Eat, no tiene motor de reservas de mesa y no tiene datáfono propio: cobras con el datáfono de tu banco o proveedor y el TPV registra el método de pago. Tampoco hace escandallos por receta. Los pedidos y el pago desde la mesa están en desarrollo, y la carta digital con alérgenos llega en las próximas semanas.",
+    a: "Preferimos decirlo claro. Hoy no se integra con plataformas de delivery como Glovo, Uber Eats o Just Eat, no tiene motor de reservas de mesa y no tiene datáfono propio: cobras con el datáfono de tu banco o proveedor y el TPV registra el método de pago. Tampoco hace escandallos por receta. Los pedidos y el pago desde la mesa están en desarrollo.",
   },
 ];
 
 // Landings relacionadas
 const hermanas = [
+  {
+    url: "/software-carta-digital-qr",
+    title: "Carta digital con QR y menú del día",
+    body: "Cartas según la hora, menú del día desde el TPV y alérgenos, con el mismo QR de la mesa.",
+  },
   {
     url: "/software-almacen-tienda",
     title: "Software de almacén y tienda",
@@ -433,6 +439,7 @@ const hermanas = [
 
 const articulos = [
   { t: "Carta digital con QR en un restaurante: guía completa", s: "carta-digital-qr-restaurante-guia" },
+  { t: "Menú del día con QR: cómo publicarlo cada mañana", s: "menu-del-dia-qr-carta-digital" },
   { t: "Pantalla de cocina (KDS): por qué se pierden comandas en un bar", s: "pantalla-cocina-kds-bares-comandas-perdidas" },
   { t: "Gestión de mesas en un restaurante y mapa de sala", s: "gestion-mesas-restaurante-mapa-sala" },
   { t: "TPV para bares y restaurantes: cómo elegirlo en 2026", s: "tpv-bares-restaurantes-como-elegir-2026" },
@@ -491,7 +498,7 @@ const faqSchema = faqPage(faqs);
 // Fechas visibles (LandingMeta) y del JSON-LD (WebPage.datePublished / dateModified).
 // Publicación = primer commit de la página; actualización = último cambio de contenido.
 const PAGE_PUBLISHED = "2026-09-10";
-const PAGE_UPDATED = "2026-11-25";
+const PAGE_UPDATED = "2026-11-30";
 ---
 
 <Base
