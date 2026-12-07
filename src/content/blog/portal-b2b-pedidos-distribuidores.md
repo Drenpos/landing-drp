@@ -3,7 +3,7 @@ title: "Portal B2B para distribuidores: qué es y qué debe tener"
 meta_title: "Portal B2B para distribuidores: qué es y qué debe tener"
 description: "Qué es un portal B2B de pedidos, en qué se diferencia de una tienda online y qué debe tener un distribuidor: precios por cliente, riesgo y repetición."
 date: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 image: "/images/blog/preparacion-de-pedidos-picking-almacen/section-1.jpg"
 author:
   name: "Alonso Bermejo Pérez"
@@ -48,7 +48,7 @@ faq:
 
 Es una página privada donde los clientes de una empresa, que son otras empresas, entran con su usuario, ven el catálogo con sus propios precios y envían el pedido sin llamar. El pedido no se cobra en el momento: llega a la oficina para que lo revise, lo prepare y lo facture con las condiciones de ese cliente. Sustituye al teléfono, al WhatsApp y al Excel de tarifas, no a la factura.
 
-El problema que resuelve es conocido en cualquier distribuidora. Los pedidos llegan por cinco canales, a deshoras, con referencias a medias («lo de siempre y dos cajas más»), y alguien los teclea el lunes a primera hora mientras el almacén espera.
+En Drenpos es el [portal B2B de pedidos](/software-portal-b2b-pedidos), sin coste en cualquier plan. El problema que resuelve es conocido en cualquier distribuidora. Los pedidos llegan por cinco canales, a deshoras, con referencias a medias («lo de siempre y dos cajas más»), y alguien los teclea el lunes a primera hora mientras el almacén espera.
 
 ## ¿En qué se diferencia de una tienda online?
 
@@ -85,7 +85,7 @@ En Drenpos el portal es el módulo de catálogos digitales: diseñas el catálog
 
 Antes de aceptar puedes cambiar cantidades, precios o líneas, y el cliente ve en «Mis pedidos» qué se modificó. Al aceptar, el pedido sigue el camino de siempre: [preparación con pistola](/software-preparacion-pedidos-picking), albarán y factura.
 
-Lo que no hace: no cobra online, no enseña cantidades de stock, no deja elegir otra dirección de envío y no es una app nativa. Está disponible desde noviembre de 2026, y su precio se cierra con el equipo: todavía no tiene tarifa publicada.
+Lo que no hace: no cobra online, no enseña cantidades de stock, no deja elegir otra dirección de envío y no es una app nativa. Está disponible desde noviembre de 2026 y no tiene coste aparte: va en cualquier plan de Drenpos.
 
 ## Siguiente paso
 

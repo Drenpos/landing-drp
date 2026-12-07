@@ -74,6 +74,10 @@ modules:
         facturacion: false
         almacen: false
         produccion: true
+      - name: "Catálogo digital y portal B2B de pedidos"
+        facturacion: true
+        almacen: true
+        produccion: true
       - name: "Serigrafía y rotulación"
         facturacion: "+[[p:serigrafia]]/mes (solo rotulación)"
         almacen: "+[[p:serigrafia]]/mes"

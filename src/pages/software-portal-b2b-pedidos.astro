@@ -10,13 +10,13 @@ import { breadcrumb, faqPage, softwareApp } from "@/lib/schema";
 //  Portal B2B de pedidos y catálogo digital · landing (30/11/2026)
 //  Intención: "portal B2B pedidos", "catálogo online para clientes",
 //  "catálogo mayorista con precios por cliente", "app de pedidos para
-//  distribuidores". Módulo Catálogos digitales: precio sin decidir, no se
-//  publica cifra. La carta de bar va en /software-carta-digital-qr.
+//  distribuidores". Módulo Catálogos digitales: sin coste en cualquier
+//  plan (decisión del 1/12/2026). La carta de bar va en /software-carta-digital-qr.
 // ════════════════════════════════════════════════════════════════════════
 
 const PATH = "/software-portal-b2b-pedidos";
 const PUBLISHED = "2026-11-30";
-const UPDATED = "2026-11-30";
+const UPDATED = "2026-12-01";
 
 const faqs = [
   {
@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     q: "¿Cuánto cuesta el portal B2B de Drenpos?",
-    a: "El módulo Catálogos digitales se contrata por empresa, no por usuario, y su precio se cierra con el equipo en la demo: todavía no tiene tarifa publicada. Se añade a cualquier plan de Drenpos; para enseñar la disponibilidad hace falta el plan Almacén, de [[p:almacen]] al mes sin IVA.",
+    a: "Nada aparte. El módulo Catálogos digitales no tiene coste: se activa en cualquier plan de Drenpos, sin límite de clientes invitados ni de pedidos. Pagas tu plan, desde [[p:facturacion]] al mes sin IVA; para enseñar la disponibilidad hace falta el plan Almacén, de [[p:almacen]] al mes, y para que pidan tus comerciales, el módulo de Comerciales, de [[p:comerciales]] al mes.",
   },
 ];
 
@@ -62,7 +62,7 @@ const jsonLd = [
     name: "Drenpos · Portal B2B de pedidos y catálogos digitales",
     path: PATH,
     description:
-      "Catálogo digital por enlace y portal B2B de pedidos dentro de Drenpos. Los artículos, fotos, variantes y precios salen del programa de gestión; cada cliente entra con su email, ve su tarifa, su descuento y sus precios por cantidad y pide desde el móvil. El pedido entra pendiente de aceptar, con el riesgo del cliente a la vista. Los comerciales piden por sus clientes con su usuario. Sin pago online y sin cantidades de stock a la vista.",
+      "Catálogo digital por enlace y portal B2B de pedidos dentro de Drenpos. Los artículos, fotos, variantes y precios salen del programa de gestión; cada cliente entra con su email, ve su tarifa, su descuento y sus precios por cantidad y pide desde el móvil. El pedido entra pendiente de aceptar, con el riesgo del cliente a la vista. Los comerciales piden por sus clientes con su usuario. Sin pago online y sin cantidades de stock a la vista. Sin coste: incluido en cualquier plan de Drenpos.",
     featureList: [
       "Diseñador de catálogos con seis plantillas y bloques",
       "Catálogo público por enlace o privado para clientes invitados",
@@ -95,10 +95,10 @@ const jsonLd = [
     h1Destacado="Portal B2B de pedidos:"
     h1Resto="tu catálogo con el precio de cada cliente y los pedidos entrando solos"
     lead="Diseñas el catálogo con los artículos que ya tienes en Drenpos y lo compartes por enlace. Si lo haces privado, cada cliente entra con su email, ve sus precios y pide desde el móvil. Tú aceptas el pedido viendo lo que te debe."
-    estado="Novedad de noviembre de 2026: ya está disponible. Te lo enseñamos con tus artículos en una demo de 20 minutos."
+    estado="Novedad de noviembre de 2026: ya está disponible y no tiene coste aparte. Te lo enseñamos con tus artículos en una demo de 20 minutos."
     published={PUBLISHED}
     updated={UPDATED}
-    checks={["Precios por cliente", "Sin mantener otro catálogo", "Pedido revisado antes de servir"]}
+    checks={["Sin coste en cualquier plan", "Precios por cliente", "Pedido revisado antes de servir"]}
     mock={{
       titulo: "Tarifa 2027",
       subtitulo: "Ejemplo de catálogo para un bar",
@@ -237,7 +237,7 @@ const jsonLd = [
     precio={{
       h2: "¿Cuánto cuesta el portal B2B de pedidos?",
       capsula:
-        "El módulo Catálogos digitales se contrata por empresa, no por usuario ni por cliente invitado, y su precio se cierra con el equipo en la demo: todavía no tiene tarifa publicada. Se añade a cualquier plan. Para enseñar la disponibilidad hace falta el plan Almacén, de [[p:almacen]] al mes sin IVA, y para que pidan los comerciales, el módulo de Comerciales, de [[p:comerciales]] al mes.",
+        "No cuesta nada aparte. El módulo Catálogos digitales va sin coste en cualquier plan de Drenpos, sin límite de clientes invitados ni de pedidos: se activa al contratar o después. Pagas tu plan, desde [[p:facturacion]] al mes sin IVA. Para enseñar la disponibilidad hace falta el plan Almacén, de [[p:almacen]] al mes, y para que pidan tus comerciales, el módulo de Comerciales, de [[p:comerciales]] al mes.",
     }}
     faqTitulo="Portal B2B de pedidos: lo que más nos preguntan"
     faqs={faqs}

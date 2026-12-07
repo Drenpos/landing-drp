@@ -113,6 +113,24 @@
       "data-cc": ""
     },
     {
+      "name": "Portal B2B de pedidos",
+      "url": "/software-portal-b2b-pedidos",
+      "blank": false,
+      "data-cc": ""
+    },
+    {
+      "name": "Carta digital con QR",
+      "url": "/software-carta-digital-qr",
+      "blank": false,
+      "data-cc": ""
+    },
+    {
+      "name": "Software para comerciales",
+      "url": "/software-gestion-comerciales",
+      "blank": false,
+      "data-cc": ""
+    },
+    {
       "name": "Preguntas frecuentes",
       "url": "/faq",
       "blank": false,

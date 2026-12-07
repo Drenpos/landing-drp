@@ -41,8 +41,8 @@ faq:
 > Una carta digital con QR es la carta del local publicada en una página propia a la que el cliente llega con la cámara del móvil. Para que funcione necesita cuatro cosas: los alérgenos de cada plato, grupos claros con fotos, varias cartas según el horario y un QR que no cambie cuando cambia el contenido. Si además registra los escaneos, deja de ser un adorno y empieza a decirte cómo se comporta tu sala.
 
 <div class="my-8 flex justify-center">
-  <a href="/software-bares-restaurantes" class="inline-flex rounded-full px-6 py-3 font-semibold text-white" style="background: var(--bg-menu-lig);">
-    Ver el software para bares y restaurantes de Drenpos
+  <a href="/software-carta-digital-qr" class="inline-flex rounded-full px-6 py-3 font-semibold text-white" style="background: var(--bg-menu-lig);">
+    Ver la carta digital con QR de Drenpos
   </a>
 </div>
 

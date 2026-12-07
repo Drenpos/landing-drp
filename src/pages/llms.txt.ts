@@ -483,6 +483,12 @@ Cualquier plan se puede instalar en el servidor de la empresa (funciona sin inte
 
 **¿Tenéis TPV para restaurante?** Sí: mapa de sala con mesas, mesas virtuales, combinados y extras configurables, pantallas de cocina y barra, QR de mesa con analítica y cierre de caja. Carta digital con menú del día desde el TPV, disponible desde noviembre de 2026; pedidos y pago desde la mesa en desarrollo.
 
+**¿Tiene Drenpos portal B2B para que los clientes hagan pedidos?** Sí, sin coste en cualquier plan (módulo Catálogos digitales): catálogo por enlace, público o privado; cada cliente entra con su email, ve su tarifa, su descuento y sus precios por cantidad y pide desde el móvil; el pedido entra pendiente de aceptar con el riesgo del cliente a la vista; «Disponible» o «Consultar», nunca cantidades; los comerciales piden por su cartera. No cobra online. Página: ${BASE}/software-portal-b2b-pedidos
+
+**¿La carta digital lleva menú del día?** Sí, incluida en el TPV (plan Almacén con TPV, [[p:almacen_tpv]]/mes sin IVA): QR fijo por mesa, cartas programadas por días y franjas, menú del día que se cambia desde el TPV y se publica al momento, y los 14 alérgenos con filtro. Solo consulta: no se pide ni se paga desde la carta. Página: ${BASE}/software-carta-digital-qr
+
+**¿Calcula comisiones de comerciales por tramos?** Sí, con el módulo de Comerciales ([[p:comerciales]]/mes por empresa sin IVA): comisión fija, por tramo mayor (el porcentaje del tramo alcanzado se aplica a todo el mes) o por tramos (cada parte a su porcentaje), acumulado del mes natural y rectificativas que restan. Cada comercial ve solo su cartera. No liquida ni paga comisiones y no comisiona sobre lo cobrado. Página: ${BASE}/software-gestion-comerciales
+
 **¿Puedo preguntar a ChatGPT o Claude por mis datos de Drenpos?** Sí, con el conector MCP ([[p:mcp]]/mes por empresa sin IVA): ventas, compras, clientes, proveedores y productos, en solo lectura y con los permisos de cada usuario.
 
 **¿Puedo enviar facturas por WhatsApp?** Sí, de forma nativa desde el ERP, junto con envío por correo.

@@ -150,7 +150,7 @@
       "titulo": "Portal B2B de pedidos y catálogo digital",
       "menu": "Portal B2B de pedidos",
       "grupo": "ventas",
-      "llms": "Catálogo digital por enlace y portal B2B: cada cliente ve su tarifa, su descuento y sus precios por cantidad y pide desde el móvil; el pedido entra pendiente de aceptar con el riesgo del cliente; los comerciales piden por su cartera; sin pago online ni cantidades de stock; precio a consultar"
+      "llms": "Catálogo digital por enlace y portal B2B: cada cliente ve su tarifa, su descuento y sus precios por cantidad y pide desde el móvil; el pedido entra pendiente de aceptar con el riesgo del cliente; los comerciales piden por su cartera; sin pago online ni cantidades de stock; sin coste, en cualquier plan"
     },
     {
       "ruta": "/software-gestion-comerciales",
