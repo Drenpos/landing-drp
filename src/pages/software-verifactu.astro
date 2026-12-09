@@ -15,16 +15,16 @@ import { breadcrumb, faqPage, oferta, softwareApp } from "@/lib/schema";
 //    - "software verifactu" / "programa de facturación verifactu" (principal)
 //    - "software adaptado a verifactu" / "facturación verifactu pymes"
 //  Hechos verificados que se pueden usar aquí: RD 1007/2023,
-//  Orden HAC/1177/2024, RDL 15/2025 (1 de enero y 1 de julio de 2027:
-//  fecha legal vigente mientras no se publique otra en el BOE), nota de
-//  Hacienda del 5/10/2026 (aplaza la obligación a octubre de 2028 para
-//  todos, sin día concreto; real decreto pendiente de BOE a 7/10/2026),
+//  Orden HAC/1177/2024, RDL 15/2025 (1 de enero y 1 de julio de 2027,
+//  ya sustituidas), nota de Hacienda del 5/10/2026 (anuncio del
+//  aplazamiento), RDL 43/2026 (BOE 25/11/2026: Verifactu obligatorio el
+//  6/10/2028 para todos),
 //  Orden HAC/1028/2026 (BOE 5/10/2026: factura electrónica B2B el
 //  6/10/2027 si facturas más de 8 M€ y el 6/10/2028 el resto),
 //  modalidad Verifactu de Drenpos (huella encadenada, QR con leyenda,
 //  remisión a la AEAT, panel de envíos), sanciones del art. 201 bis LGT.
 //  Contenido largo y normativa: /blog/verifactu-pymes-guia-2026
-//  Aplazamiento a octubre de 2028: /blog/verifactu-aplazado-octubre-2028
+//  Aplazamiento al 6/10/2028: /blog/verifactu-aplazado-octubre-2028
 //  Imágenes: /public/images/blog/verifactu/
 // ════════════════════════════════════════════════════════════════════════
 
@@ -133,7 +133,7 @@ const casos = [
     tag: "Autónomos y profesionales",
     icon: "🧑‍💻",
     title: "Facturar sin pensar en el reglamento",
-    body: "Emites tus facturas, las mandas por correo o por WhatsApp y el registro sale hacia la AEAT solo. Hacienda anunció el 5 de octubre de 2026 que la obligación pasa a octubre de 2028, pendiente de publicación en el BOE. El sistema ya funciona así hoy.",
+    body: "Emites tus facturas, las mandas por correo o por WhatsApp y el registro sale hacia la AEAT solo. La obligación es el 6 de octubre de 2028, según el Real Decreto-ley 43/2026 publicado en el BOE. El sistema ya funciona así hoy.",
   },
   {
     tag: "Comercio con TPV",
@@ -162,7 +162,7 @@ const faqs = [
   },
   {
     q: "¿Desde cuándo es obligatorio Verifactu?",
-    a: "Hacienda anunció el 5 de octubre de 2026 que la obligación se aplaza a octubre de 2028, con la misma fecha para sociedades, autónomos y el resto de obligados. Es el tercer aplazamiento y el real decreto aún tiene que publicarse en el BOE. Hasta que se publique, la fecha legal sigue siendo la del Real Decreto-ley 15/2025: el 1 de enero de 2027 para los contribuyentes del Impuesto sobre Sociedades y el 1 de julio de 2027 para el resto. El motivo es hacerla coincidir con la factura electrónica B2B. Cambia el calendario; los requisitos técnicos del Real Decreto 1007/2023 y de la Orden HAC/1177/2024 siguen igual.",
+    a: "El 6 de octubre de 2028, con la misma fecha para sociedades, autónomos y el resto de obligados. Lo fija el Real Decreto-ley 43/2026, de 24 de noviembre, publicado en el BOE el 25 de noviembre de 2026, tras el anuncio de Hacienda del 5 de octubre. Es el tercer aplazamiento: el Real Decreto-ley 15/2025 marcaba el 1 de enero de 2027 para los contribuyentes del Impuesto sobre Sociedades y el 1 de julio de 2027 para el resto. El motivo es hacerla coincidir con la factura electrónica B2B. Cambia el calendario; los requisitos técnicos del Real Decreto 1007/2023 y de la Orden HAC/1177/2024 siguen igual.",
   },
   {
     q: "¿Qué diferencia hay entre Verifactu y un sistema no verificable?",
@@ -178,7 +178,7 @@ const faqs = [
   },
   {
     q: "¿Sirve para autónomos?",
-    a: "Sí. Un autónomo que emite facturas con un programa informático entra en el reglamento igual que una sociedad. La fecha es octubre de 2028, anunciada por Hacienda el 5 de octubre de 2026 y pendiente de publicación en el BOE; hasta entonces el RDL 15/2025 mantiene el 1 de julio de 2027. El plan Facturación cuesta [[p:facturacion]]/mes sin IVA e incluye la facturación con Verifactu, el envío de las facturas por correo y por WhatsApp y los informes.",
+    a: "Sí. Un autónomo que emite facturas con un programa informático entra en el reglamento igual que una sociedad. La fecha es el 6 de octubre de 2028, según el Real Decreto-ley 43/2026 publicado en el BOE el 25 de noviembre de 2026 (antes, el RDL 15/2025 marcaba el 1 de julio de 2027). El plan Facturación cuesta [[p:facturacion]]/mes sin IVA e incluye la facturación con Verifactu, el envío de las facturas por correo y por WhatsApp y los informes.",
   },
   {
     q: "¿Incluye TPV para tienda o restaurante?",
@@ -268,7 +268,7 @@ const jsonLd = [
 // Fechas visibles (LandingMeta) y del JSON-LD (WebPage.datePublished / dateModified).
 // Publicación = primer commit de la página; actualización = último cambio de contenido.
 const PAGE_PUBLISHED = "2026-09-14";
-const PAGE_UPDATED = "2026-10-22";
+const PAGE_UPDATED = "2026-12-09";
 ---
 
 <Base
@@ -309,7 +309,7 @@ const PAGE_UPDATED = "2026-10-22";
           </span>
 
           <h1 class="mb-5 text-h3 lg:text-h1 font-bold leading-tight">
-            <span class="text-primary">Software de facturación Verifactu</span> para pymes. Ya cumple hoy; obligatorio en octubre de 2028
+            <span class="text-primary">Software de facturación Verifactu</span> para pymes. Ya cumple hoy; obligatorio el 6 de octubre de 2028
           </h1>
           <p class="text-lg mb-4 max-w-xl text-dark/72">
             Drenpos emite tus facturas en <strong>modalidad Verifactu</strong>:
@@ -320,9 +320,9 @@ const PAGE_UPDATED = "2026-10-22";
             configuras nada, y lo ves todo en el panel de envíos.
           </p>
           <p class="text-sm mb-8 max-w-xl text-dark/62">
-            Octubre de 2028 es la fecha que anunció Hacienda el 5 de octubre de
-            2026, pendiente de publicación en el BOE.
-            <a href="/blog/verifactu-aplazado-octubre-2028" class="text-primary underline">Lee qué cambia con el aplazamiento a octubre de 2028</a>.
+            El 6 de octubre de 2028 es la fecha que fija el
+            <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701" rel="noopener" target="_blank" class="text-primary underline">Real Decreto-ley 43/2026 (BOE del 25/11/2026)</a>.
+            <a href="/blog/verifactu-aplazado-octubre-2028" class="text-primary underline">Lee qué cambia con el aplazamiento al 6 de octubre de 2028</a>.
           </p>
 
           <LandingMeta updated={PAGE_UPDATED} published={PAGE_PUBLISHED} class="-mt-4 mb-8" />
@@ -393,8 +393,8 @@ const PAGE_UPDATED = "2026-10-22";
             <div class="absolute -top-5 -right-2 lg:-right-6 rounded-2xl px-4 py-3 flex items-center gap-2.5 max-w-[17rem] border border-dark/7" style="background: white; box-shadow: 0 8px 32px rgba(0,0,0,0.13);" data-aos="fade-up-sm" data-aos-delay="450">
               <div class="w-8 h-8 rounded-xl flex items-center justify-center text-lg flex-shrink-0 bg-warning-light">📅</div>
               <div>
-                <p class="text-xs font-bold text-dark">Octubre de 2028, todos los obligados</p>
-                <p class="text-[10px] leading-snug text-muted">Anunciado por Hacienda el 5/10/2026, pendiente de BOE. Hasta su publicación, el RDL 15/2025 marca el 1/1/2027 (sociedades) y el 1/7/2027 (autónomos).</p>
+                <p class="text-xs font-bold text-dark">6 de octubre de 2028, todos los obligados</p>
+                <p class="text-[10px] leading-snug text-muted">Real Decreto-ley 43/2026, BOE del 25/11/2026. Sustituye al RDL 15/2025, que marcaba el 1/1/2027 (sociedades) y el 1/7/2027 (autónomos).</p>
               </div>
             </div>
           </div>
@@ -795,7 +795,7 @@ const PAGE_UPDATED = "2026-10-22";
           <h2 class="h5 font-bold mb-3">Sigue por aquí</h2>
           <ul class="row g-2 text-sm mb-8">
             <li class="md:col-6">
-              <a href="/blog/verifactu-aplazado-octubre-2028" class="text-primary hover:underline">Verifactu se aplaza a octubre de 2028: nuevas fechas y qué hacer ahora</a>
+              <a href="/blog/verifactu-aplazado-octubre-2028" class="text-primary hover:underline">Verifactu se aplaza al 6 de octubre de 2028: nuevas fechas y qué hacer ahora</a>
             </li>
             <li class="md:col-6">
               <a href="/blog/verifactu-pymes-guia-2026" class="text-primary hover:underline">Guía de Verifactu para pymes: fechas, QR y sanciones</a>

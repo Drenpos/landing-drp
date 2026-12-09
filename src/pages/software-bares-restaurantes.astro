@@ -276,12 +276,12 @@ const preciosMercado = [
 ];
 
 // Verifactu en hostelería: solo lo que dice /software-verifactu, el RDL 15/2025
-// y la nota de Hacienda del 5/10/2026 (octubre de 2028, pendiente de BOE)
+// y el RDL 43/2026 (BOE 25/11/2026: 6 de octubre de 2028 para todos)
 const verifactuHosteleria = [
   {
     icon: "📅",
-    title: "Octubre de 2028, para todos",
-    body: "Sociedad o autónomo, la fecha es la misma: octubre de 2028, anunciada por Hacienda el 5 de octubre de 2026 y pendiente de publicación en el BOE. Hasta entonces el RDL 15/2025 marca el 1 de enero de 2027 para sociedades y el 1 de julio de 2027 para autónomos. Cambia el calendario, no los requisitos.",
+    title: "6 de octubre de 2028, para todos",
+    body: "Sociedad o autónomo, la fecha es la misma: el 6 de octubre de 2028, según el Real Decreto-ley 43/2026 publicado en el BOE el 25 de noviembre de 2026. Sustituye al RDL 15/2025, que marcaba el 1 de enero de 2027 para sociedades y el 1 de julio de 2027 para autónomos. Cambia el calendario, no los requisitos.",
   },
   {
     icon: "🧾",
@@ -392,7 +392,7 @@ const faqs = [
   },
   {
     q: "¿Es obligatorio Verifactu en un bar?",
-    a: "Sí, si el bar factura con un programa informático, y el ticket simplificado de la barra también entra. La fecha pasa a octubre de 2028 para todos, sociedades y autónomos: lo anunció Hacienda el 5 de octubre de 2026 y está pendiente de publicación en el BOE. Mientras no se publique, el Real Decreto-ley 15/2025 mantiene el 1 de enero de 2027 para sociedades y el 1 de julio de 2027 para autónomos. En Drenpos cada ticket que sale del TPV genera su registro de facturación y su QR y se remite a la AEAT desde el propio sistema, sin configuración por tu parte.",
+    a: "Sí, si el bar factura con un programa informático, y el ticket simplificado de la barra también entra. La fecha pasa al 6 de octubre de 2028 para todos, sociedades y autónomos: lo anunció Hacienda el 5 de octubre de 2026 y lo fija el Real Decreto-ley 43/2026, publicado en el BOE el 25 de noviembre de 2026. Antes, el Real Decreto-ley 15/2025 marcaba el 1 de enero de 2027 para sociedades y el 1 de julio de 2027 para autónomos. En Drenpos cada ticket que sale del TPV genera su registro de facturación y su QR y se remite a la AEAT desde el propio sistema, sin configuración por tu parte.",
   },
   {
     q: "¿El software para bares integra el fichaje del personal?",
@@ -459,7 +459,7 @@ const productSchema = {
     name: "Drenpos · Software para bares y restaurantes",
     path: PATH,
     description:
-      "Software para bares y restaurantes con TPV de hostelería: mapa de sala editable, combinados y extras guiados con precio por opción, pantallas de cocina y barra por familias, QR de mesa con analítica de escaneos y cierre de caja y stock descontado. Cada ticket simplificado genera su registro Verifactu y su QR (obligatorio en octubre de 2028 para todos, según anunció Hacienda el 5 de octubre de 2026, pendiente de publicación en el BOE). Incluye fichaje del personal con terminal RFID en la barra que funciona sin conexión, app móvil, calendarios por turno, horas extra día a día y vacaciones. Plan Almacén con TPV [[p:almacen_tpv]]/mes sin IVA con [[n:almacen_usuarios]] usuarios y fichaje para [[n:almacen_fichajes]] personas.",
+      "Software para bares y restaurantes con TPV de hostelería: mapa de sala editable, combinados y extras guiados con precio por opción, pantallas de cocina y barra por familias, QR de mesa con analítica de escaneos y cierre de caja y stock descontado. Cada ticket simplificado genera su registro Verifactu y su QR (obligatorio el 6 de octubre de 2028 para todos, según el Real Decreto-ley 43/2026). Incluye fichaje del personal con terminal RFID en la barra que funciona sin conexión, app móvil, calendarios por turno, horas extra día a día y vacaciones. Plan Almacén con TPV [[p:almacen_tpv]]/mes sin IVA con [[n:almacen_usuarios]] usuarios y fichaje para [[n:almacen_fichajes]] personas.",
     plan: "almacen_tpv",
     offerDescription: "Plan Almacén con TPV: TPV con caja y 2 comanderos, cocina, stock, facturación con Verifactu, [[n:almacen_usuarios]] usuarios y fichaje para [[n:almacen_fichajes]] personas, [[p:almacen_tpv]]/mes sin IVA. Fichaje adicional [[p:fichaje]]/persona/mes.",
     featureList: [
@@ -498,7 +498,7 @@ const faqSchema = faqPage(faqs);
 // Fechas visibles (LandingMeta) y del JSON-LD (WebPage.datePublished / dateModified).
 // Publicación = primer commit de la página; actualización = último cambio de contenido.
 const PAGE_PUBLISHED = "2026-09-10";
-const PAGE_UPDATED = "2026-11-30";
+const PAGE_UPDATED = "2026-12-09";
 ---
 
 <Base
@@ -1022,10 +1022,10 @@ const PAGE_UPDATED = "2026-11-30";
         <h2 class="h3 font-bold mb-4">¿Es obligatorio Verifactu en un bar o un restaurante?</h2>
         <p class="text-lg leading-relaxed mb-0 text-dark/72">
           Sí, si facturas con un programa informático, y el ticket de la barra
-          también cuenta. Lo que cambia es la fecha: Hacienda anunció el 5 de
-          octubre de 2026 que pasa a octubre de 2028, igual para el bar que
-          funciona como sociedad y para el autónomo. Está pendiente de
-          publicación en el BOE. En Drenpos cada ticket simplificado
+          también cuenta. Lo que cambia es la fecha: el Real Decreto-ley
+          43/2026, publicado en el BOE el 25 de noviembre de 2026, la fija el 6
+          de octubre de 2028, igual para el bar que funciona como sociedad y
+          para el autónomo. En Drenpos cada ticket simplificado
           que sale del TPV genera su registro de facturación y su código QR, sin
           que el camarero haga nada distinto.
         </p>
@@ -1050,14 +1050,15 @@ const PAGE_UPDATED = "2026-11-30";
         <p class="text-sm leading-relaxed mb-0 text-dark/72">
           Los requisitos técnicos los fijan el Real Decreto 1007/2023 y la Orden
           HAC/1177/2024. El 5 de octubre de 2026 Hacienda anunció un nuevo
-          aplazamiento a octubre de 2028 para todos, para hacerlo coincidir con
-          la factura electrónica B2B. Hasta que ese real decreto salga en el
-          BOE, la fecha legal es la del
+          aplazamiento para todos, para hacerlo coincidir con la factura
+          electrónica B2B, y el
+          <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701" rel="noopener" target="_blank" class="text-primary underline">Real Decreto-ley 43/2026 (BOE)</a>
+          lo fija el 6 de octubre de 2028. Sustituye a las fechas del
           <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-24446" rel="noopener" target="_blank" class="text-primary underline">Real Decreto-ley 15/2025 (BOE)</a>:
           1 de enero de 2027 para sociedades y 1 de julio de 2027 para
           autónomos. Ningún aplazamiento ha cambiado lo que tiene que hacer el
           programa. Tienes las nuevas fechas en
-          <a href="/blog/verifactu-aplazado-octubre-2028" class="text-primary underline">Verifactu se aplaza a octubre de 2028</a>.
+          <a href="/blog/verifactu-aplazado-octubre-2028" class="text-primary underline">Verifactu se aplaza al 6 de octubre de 2028</a>.
           Lo contamos entero, con qué pasa si sigues con tu programa
           actual, en
           <a href="/software-verifactu" class="text-primary underline">software de facturación Verifactu</a>

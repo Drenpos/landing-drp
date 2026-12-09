@@ -3,7 +3,7 @@ title: "TPV con licencia en tu PC o en la nube: qué incluye cada uno"
 meta_title: "TPV local o en la nube: qué incluye cada uno (2026)"
 description: "TPV con licencia en tu PC o en la nube: qué incluye cada uno en actualizaciones, Verifactu, copias, soporte y fichajes, y cómo lo resuelve Drenpos en local."
 date: 2026-10-20
-updated: 2026-11-25
+updated: 2026-12-09
 image: "/images/blog/tpv-bares-restaurantes-como-elegir-2026/cover.jpg"
 author:
   name: "Alonso Bermejo Pérez"
@@ -32,7 +32,7 @@ faq:
   - question: "¿Por qué el local de la competencia cuesta 165 euros y el de Drenpos no tiene precio en la web?"
     answer: "Porque no es el mismo producto. Una licencia de 165 euros es un instalador de Windows: el fabricante no hace copias de seguridad, no supervisa el equipo y cobra las actualizaciones aparte. El local de Drenpos es el sistema completo en el servidor del cliente con las actualizaciones automáticas, las copias en la nube y la supervisión incluidas. Eso tiene un coste de ingeniería real que depende de cada instalación, así que se presupuesta caso a caso."
   - question: "¿Qué pasa con Verifactu si tengo un TPV con licencia antigua?"
-    answer: "Verifactu obliga a que el programa de facturación cumpla unos requisitos técnicos: desde el 1 de enero de 2027 para sociedades y el 1 de julio de 2027 para autónomos según el Real Decreto-ley 15/2025. Con una licencia perpetua, la adaptación llega como versión nueva, y varios fabricantes la cobran o la condicionan a tener contrato de soporte. En la nube la actualización llega sola y sin coste."
+    answer: "Verifactu obliga a que el programa de facturación cumpla unos requisitos técnicos: desde el 6 de octubre de 2028 para sociedades y autónomos, según el Real Decreto-ley 43/2026 (antes, el Real Decreto-ley 15/2025 marcaba 2027). Con una licencia perpetua, la adaptación llega como versión nueva, y varios fabricantes la cobran o la condicionan a tener contrato de soporte. En la nube la actualización llega sola y sin coste."
   - question: "¿Qué pasa si se corta internet con un TPV en la nube?"
     answer: "Depende del TPV. Algunos siguen cobrando sin conexión y sincronizan después; otros se paran. Es la pregunta que hay que hacer antes de contratar cualquier TPV en la nube, y es la única ventaja real que conserva el local frente a la nube: no depende de la línea."
   - question: "¿Cuánto cuesta el TPV de Drenpos?"
@@ -86,7 +86,7 @@ Y queda lo que ninguna tabla recoge: quién te coge el teléfono un sábado por 
 
 ## Verifactu y las licencias antiguas
 
-Verifactu obliga a que el programa de facturación cumpla unos requisitos técnicos. Según el Real Decreto-ley 15/2025, las sociedades tienen que cumplirlos desde el 1 de enero de 2027 y los autónomos desde el 1 de julio de 2027.
+Verifactu obliga a que el programa de facturación cumpla unos requisitos técnicos. Según el [Real Decreto-ley 43/2026](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701), publicado en el BOE el 25 de noviembre de 2026, sociedades y autónomos tienen que cumplirlos desde el 6 de octubre de 2028. Antes, el Real Decreto-ley 15/2025 marcaba el 1 de enero de 2027 para sociedades y el 1 de julio de 2027 para autónomos.
 
 Con una licencia perpetua, la adaptación te llega como versión nueva, y varios fabricantes la cobran o la condicionan a tener contrato de soporte. Glop habla de actualizaciones opcionales por pago anual o suscripción y SimplyGest vende Verifactu como complemento. En la nube la actualización llega sola y sin coste añadido.
 
