@@ -68,6 +68,8 @@ Esta tabla ayuda a ubicarte:
 
 Si te ves en la primera fila, lee el apartado de más abajo sobre cuándo necesitas un especialista. Si te ves en cualquiera de las otras, sigue.
 
+Si quieres ver cómo se lleva todo esto en un programa, con mostrador, proveedores y propuesta de compra, está en la página del [programa para tiendas de recambios](/software-tienda-recambios).
+
 ## ¿Cómo se codifican las referencias propias y las de proveedor?
 
 Con un código interno por artículo que no dependa del proveedor, y la referencia del fabricante dentro del nombre. Si mañana compras el mismo retén a otro distribuidor, el artículo sigue siendo el mismo y su historial no se parte en dos. El código de barras que trae el proveedor se asocia al artículo para leerlo con pistola. Así una misma pieza no acaba dada de alta tres veces.

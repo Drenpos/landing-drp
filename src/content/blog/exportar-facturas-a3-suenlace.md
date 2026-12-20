@@ -65,6 +65,8 @@ El nombre del fichero es siempre el mismo, SUENLACE.DAT, y lo leen las tres fami
 
 En a3ASESOR la importación está en Utilidades, Importar/Exportar, Enlace contable, según la guía de [CopilotGestoria](https://copilotgestoria.com/tutoriales/exportar-a-a3) consultada el 06/11/2026. La ruta exacta puede cambiar con la versión: tu gestoría la conoce.
 
+Drenpos genera ese fichero desde la facturación, junto al registro Verifactu de cada factura: lo verás en la página de [facturación Verifactu](/software-verifactu).
+
 ## ¿Qué diferencia hay entre el formato 4 y el 5?
 
 El formato 5 añade los campos del SII: el tipo de factura y los datos que la AEAT pide en los libros registro. El formato 4 es el anterior y algunas instalaciones antiguas solo leen ese. Para la empresa no cambia nada; para la gestoría, el 5 evita completar a mano datos del SII después de importar.

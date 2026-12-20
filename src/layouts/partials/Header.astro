@@ -4,12 +4,14 @@ import Logo from "@/components/Logo.astro";
 import UserNav from "@/components/UserNav.astro";
 import config from "@/config/config.json";
 import menu from "@/config/menu.json";
-import { GRUPOS_MENU } from "@/lib/landings";
+import { gruposMenu, type MenuId } from "@/lib/landings";
 import { Icon } from "astro-icon/components";
 
 export interface ChildNavigationLink {
   name: string;
   url: string;
+  /** Enlace externo: se abre en otra pestaña */
+  blank?: boolean;
 }
 
 export interface NavigationGroup {
@@ -26,13 +28,24 @@ export interface NavigationLink {
   children?: ChildNavigationLink[];
   // Mega menú agrupado por columnas; tiene prioridad sobre children
   groups?: NavigationGroup[];
-  // En menu.json: los grupos salen de src/config/landings.json
-  megaMenu?: boolean;
+  // En menu.json: "producto" o "soluciones"; los grupos salen de src/config/landings.json
+  megaMenu?: MenuId;
 }
 
 const main: NavigationLink[] = (menu.main as NavigationLink[]).map((item) =>
-  item.megaMenu ? { ...item, groups: GRUPOS_MENU } : item,
+  item.megaMenu ? { ...item, groups: gruposMenu(item.megaMenu) } : item,
 );
+
+// Columnas y ancho del mega menú en escritorio según el número de grupos (clases literales para Tailwind)
+const COLUMNAS_LG: Record<number, { grid: string; ancho: string }> = {
+  1: { grid: "lg:grid-cols-1", ancho: "lg:w-[22rem]" },
+  2: { grid: "lg:grid-cols-2", ancho: "lg:w-[40rem]" },
+  3: { grid: "lg:grid-cols-3", ancho: "lg:w-[min(900px,96vw)]" },
+  4: { grid: "lg:grid-cols-4", ancho: "lg:w-[min(1100px,96vw)]" },
+  5: { grid: "lg:grid-cols-5", ancho: "lg:w-[min(1180px,96vw)]" },
+};
+const columnasLg = (n: number) => COLUMNAS_LG[n] ?? COLUMNAS_LG[4];
+const CTA_DEMO = { label: "Pedir demo", url: "/contact" };
 const { navigation_button } = config;
 const { pathname } = Astro.url;
 
@@ -121,9 +134,9 @@ const dropdownUrls = (item: NavigationLink): string[] =>
 
                     <div
                       id={`dropdown-${index}`}
-                      class="nav-dropdown-content nav-dropdown-list nav-dropdown-mega hidden p-6 mb-2 lg:mb-0 lg:p-8 lg:transition-[opacity_transform] lg:duration-500 lg:fixed left-1/2 lg:-translate-x-1/2 lg:block lg:invisible lg:opacity-0 lg:scale-95 lg:group-hover:visible lg:group-hover:opacity-100 lg:group-hover:scale-100 lg:group-focus-within:visible lg:group-focus-within:opacity-100 lg:group-focus-within:scale-100 md:max-w-none md:w-[34rem] lg:w-[min(1100px,96vw)]"
+                      class={`nav-dropdown-content nav-dropdown-list nav-dropdown-mega hidden p-6 mb-2 lg:mb-0 lg:p-8 lg:transition-[opacity_transform] lg:duration-500 lg:fixed left-1/2 lg:-translate-x-1/2 lg:block lg:invisible lg:opacity-0 lg:scale-95 lg:group-hover:visible lg:group-hover:opacity-100 lg:group-hover:scale-100 lg:group-focus-within:visible lg:group-focus-within:opacity-100 lg:group-focus-within:scale-100 md:max-w-none md:w-[34rem] ${columnasLg(menu.groups.length).ancho}`}
                     >
-                      <ul class="grid grid-cols-1 gap-y-6 md:grid-cols-2 md:gap-x-10 md:text-left lg:grid-cols-4 lg:gap-x-10">
+                      <ul class={`grid grid-cols-1 gap-y-6 md:grid-cols-2 md:gap-x-10 md:text-left lg:gap-x-10 ${columnasLg(menu.groups.length).grid}`}>
                         {menu.groups.map((group, groupIndex) => (
                           <li class="nav-dropdown-group">
                             <p
@@ -204,6 +217,8 @@ const dropdownUrls = (item: NavigationLink): string[] =>
                         <li class="nav-dropdown-item">
                           <a
                             href={child.url}
+                            target={child.blank ? "_blank" : undefined}
+                            rel={child.blank ? "noopener" : undefined}
                             aria-label={child.name}
                             class={`nav-dropdown-link block ${
                               (pathname === `${child.url}/` ||
@@ -275,6 +290,12 @@ const dropdownUrls = (item: NavigationLink): string[] =>
               </a>
             )
           } -->
+          <a
+            href={CTA_DEMO.url}
+            class="hidden sm:inline-flex items-center rounded-full bg-dark px-4 py-2 text-sm font-medium text-text-light transition hover:opacity-85"
+          >
+            {CTA_DEMO.label}
+          </a>
           <UserNav />
         </div>
       </nav>

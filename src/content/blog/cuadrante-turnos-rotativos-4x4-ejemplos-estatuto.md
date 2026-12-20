@@ -55,6 +55,8 @@ El [artículo 36.3 del Estatuto de los Trabajadores](https://www.boe.es/buscar/a
 
 No es cosa de cuatro empresas. Según el [indicador de trabajo a turnos del INSST](https://www.insst.es/el-observatorio/indicadores-evolutivos/condiciones-de-trabajo/trabajo-a-turnos), con datos de la 6ª Encuesta Europea de Condiciones de Trabajo de 2015, el 23 % de los trabajadores en España trabajaba a turnos, y de ellos el 40,6 % en turnos rotativos. Almacenes con carga nocturna, vigilancia, residencias, hostelería de temporada o una fábrica que no para: todos acaban con un cuadrante.
 
+Si quieres que el cuadrante se genere solo y que los descansos no cuenten como faltas en el fichaje, lo explicamos en la página de [turnos rotativos en Drenpos](/software-turnos-rotativos).
+
 ## ¿Qué reglas no se puede saltar un cuadrante de turnos?
 
 Antes de dibujar la primera tabla conviene tener delante lo que marca la ley para todos. Tu convenio puede mejorar estos mínimos y, donde la ley le deja (como en la jornada diaria), repartir las horas de otra forma.

@@ -68,6 +68,8 @@ Se compone de un dígito de extensión, el prefijo de compañía GS1, un número
 | ¿Quién lo asigna? | La empresa que monta el bulto, con su prefijo GS1 |
 | ¿Cómo se imprime? | En un código de barras GS1-128, con el identificador 00 |
 
+Si quieres generar e imprimir el SSCC desde el propio programa al montar el palet, lo tienes en la página de [gestión de palets y etiqueta SSCC](/software-gestion-palets).
+
 ## ¿Qué es la etiqueta SSCC y para qué sirve?
 
 La etiqueta SSCC es la etiqueta logística que se pega en un palet y lleva impreso su Serial Shipping Container Code de 18 dígitos. Su función es convertir un bulto anónimo en una unidad identificable: en lugar de describir la mercancía con palabras, se escanea un único código y el sistema recupera todo el contenido asociado. Es la base de la trazabilidad logística moderna.

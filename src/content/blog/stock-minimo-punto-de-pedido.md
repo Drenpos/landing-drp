@@ -63,6 +63,8 @@ El stock de seguridad es el colchón para imprevistos: más ventas de las previs
 
 En la tabla, D es la demanda media diaria, L el plazo de entrega en días, σD la desviación típica de la demanda diaria y Z el factor del nivel de servicio.
 
+Si prefieres que el programa te avise al llegar al punto de pedido y te prepare la compra, está en la página del [software de control de stock](/software-control-stock).
+
 ## ¿Qué es el punto de pedido?
 
 El punto de pedido es la cantidad de stock a la que hay que lanzar la compra para que la mercancía llegue antes de quedarse sin género. Se calcula sumando lo que se vende mientras el proveedor sirve (demanda media diaria por plazo de entrega) y el stock de seguridad. Si un artículo vende 10 unidades al día, el proveedor tarda 5 días y el colchón es de 20, el punto de pedido es 70.

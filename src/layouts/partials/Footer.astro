@@ -3,13 +3,15 @@ import ArrowBtn from "@/components/ArrowBtn.astro";
 import Logo from "@/components/Logo.astro";
 import config from "@/config/config.json";
 import menu from "@/config/menu.json";
+import { gruposMenu } from "@/lib/landings";
 import social from "@/config/social.json";
 import { markdownify } from "@/lib/utils/textConverter";
 import CookieConsent from "@/components/cookies/CookieConsent.astro";
 import ImageMod from "@/components/ImageMod.astro";
 
 
-const { footer_rec_links, footer_company_links, footer_legal_links } = menu;
+const { footer_product_links, footer_rec_links, footer_company_links, footer_legal_links } = menu;
+const footer_solution_links = gruposMenu("soluciones").flatMap((g) => g.children);
 
 // Function to replace {year} this from string to year
 function replaceYear(text: string) {
@@ -22,7 +24,7 @@ function replaceYear(text: string) {
 <footer class="bg-dark section-sm pb-11">
   <div class="container" data-aos="fade-up-sm">
     <div class="row gy-5 md:gy-6">
-      <div class="lg:col-6 lg:pe-8">
+      <div class="lg:col-4 lg:pe-8">
         <div class="">
           <Logo src={config.site.logo_footer} />
           {
@@ -81,32 +83,28 @@ function replaceYear(text: string) {
           }
         </div>
       </div>
-      <div class="lg:col-6">
-        <div
-          class="flex flex-col sm:flex-row gap-y-6 md:flex-nowrap flex-wrap justify-between"
-        >
+      <div class="lg:col-8">
+        <div class="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
+          {
+            [
+              { titulo: "Producto", enlaces: footer_product_links },
+              { titulo: "Soluciones", enlaces: footer_solution_links },
+              { titulo: "Recursos", enlaces: footer_rec_links },
+            ].map((col) => (
+              <div>
+                <h3 class="mb-4 pt-2 text-lg font-medium text-text-light md:mb-6">{col.titulo}</h3>
+                <ul class="flex flex-col gap-3">
+                  {col.enlaces.map((item: { name: string; url: string; blank?: boolean }) => (
+                    <li>
+                      <ArrowBtn label={item.name} link={item.url} blank={item.blank} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
           <div>
-            <h3 class="mb-4 pt-2 text-lg font-medium text-text-light md:mb-6">
-              Recursos
-            </h3>
-            <ul class="flex flex-col gap-3">
-              {
-                footer_rec_links.map((item) => (
-                  <li>
-                    <ArrowBtn
-                      label={item.name}
-                      link={item.url}
-                      blank={item.blank}
-                    />
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
-          <div>
-            <h3 class="mb-4 pt-2 text-lg font-medium text-text-light md:mb-6">
-              Empresa
-            </h3>
+            <h3 class="mb-4 pt-2 text-lg font-medium text-text-light md:mb-6">Empresa</h3>
             <ul class="flex flex-col gap-3">
               {
                 footer_company_links.map((item) => (
@@ -115,13 +113,6 @@ function replaceYear(text: string) {
                   </li>
                 ))
               }
-            </ul>
-          </div>
-          <div>
-            <h3 class="mb-4 pt-2 text-lg font-medium text-text-light md:mb-6">
-              Legal
-            </h3>
-            <ul class="flex flex-col gap-3">
               {
                 footer_legal_links.map((item) => (
                   <li>
@@ -131,20 +122,6 @@ function replaceYear(text: string) {
                       blank={item.blank}
                       data_cc={item["data-cc"]}
                     />
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
-          <div>
-            <h3 class="mb-4 pt-2 text-lg font-medium text-text-light md:mb-6">
-              Social Media
-            </h3>
-            <ul class="flex flex-col gap-3">
-              {
-                social.main.map((item) => (
-                  <li>
-                    <ArrowBtn label={item.name} link={item.link} blank={true} />
                   </li>
                 ))
               }

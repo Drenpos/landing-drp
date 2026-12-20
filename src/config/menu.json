@@ -1,24 +1,20 @@
 {
   "main": [
     {
-      "name": "Inicio",
-      "url": "/",
-      "blank": false,
-      "data-cc": ""
-    },
-    {
-      "name": "Funcionalidades",
+      "name": "Producto",
       "url": "/funcionalidades",
       "blank": false,
       "data-cc": "",
       "hasChildren": true,
-      "megaMenu": true
+      "megaMenu": "producto"
     },
     {
-      "name": "Control horario",
-      "url": "/control-horario",
+      "name": "Soluciones",
+      "url": "/soluciones",
       "blank": false,
-      "data-cc": ""
+      "data-cc": "",
+      "hasChildren": true,
+      "megaMenu": "soluciones"
     },
     {
       "name": "Precios",
@@ -27,10 +23,42 @@
       "data-cc": ""
     },
     {
-      "name": "Blog",
+      "name": "Recursos",
       "url": "/blog",
       "blank": false,
-      "data-cc": ""
+      "data-cc": "",
+      "hasChildren": true,
+      "children": [
+        {
+          "name": "Blog y guías",
+          "url": "/blog"
+        },
+        {
+          "name": "Calendarios laborales 2027",
+          "url": "/blog/calendario-laboral-2027-festivos-horas-extra"
+        },
+        {
+          "name": "Comparativas",
+          "url": "/blog/comparativa-software-gestion-pymes-almacen-2026"
+        },
+        {
+          "name": "Centro de ayuda",
+          "url": "https://docs.drenpos.com/",
+          "blank": true
+        },
+        {
+          "name": "Preguntas frecuentes",
+          "url": "/faq"
+        },
+        {
+          "name": "Sobre Drenpos",
+          "url": "/blog/about"
+        },
+        {
+          "name": "Contacto",
+          "url": "/contact"
+        }
+      ]
     }
   ],
   "footer": [],
@@ -107,27 +135,27 @@
   ],
   "footer_rec_links": [
     {
-      "name": "Blog Drenpos",
+      "name": "Blog y guías",
       "url": "/blog",
       "blank": false,
       "data-cc": ""
     },
     {
-      "name": "Portal B2B de pedidos",
-      "url": "/software-portal-b2b-pedidos",
+      "name": "Calendarios laborales 2027",
+      "url": "/blog/calendario-laboral-2027-festivos-horas-extra",
       "blank": false,
       "data-cc": ""
     },
     {
-      "name": "Carta digital con QR",
-      "url": "/software-carta-digital-qr",
+      "name": "Comparativas",
+      "url": "/blog/comparativa-software-gestion-pymes-almacen-2026",
       "blank": false,
       "data-cc": ""
     },
     {
-      "name": "Software para comerciales",
-      "url": "/software-gestion-comerciales",
-      "blank": false,
+      "name": "Centro de ayuda",
+      "url": "https://docs.drenpos.com/",
+      "blank": true,
       "data-cc": ""
     },
     {
@@ -137,8 +165,20 @@
       "data-cc": ""
     },
     {
-      "name": "Módulos del ERP",
+      "name": "Módulos y precios",
       "url": "/modulos",
+      "blank": false,
+      "data-cc": ""
+    },
+    {
+      "name": "Empresas nuevas: 50 % de descuento",
+      "url": "/empresas-nuevas",
+      "blank": false,
+      "data-cc": ""
+    },
+    {
+      "name": "Programa de partners",
+      "url": "/partners",
       "blank": false,
       "data-cc": ""
     },
@@ -165,6 +205,62 @@
     {
       "name": "Contacto",
       "url": "/contact",
+      "blank": false,
+      "data-cc": ""
+    }
+  ],
+  "footer_product_links": [
+    {
+      "name": "Gestión de almacén",
+      "url": "/software-gestion-almacen",
+      "blank": false,
+      "data-cc": ""
+    },
+    {
+      "name": "Control de stock",
+      "url": "/software-control-stock",
+      "blank": false,
+      "data-cc": ""
+    },
+    {
+      "name": "Preparación de pedidos",
+      "url": "/software-preparacion-pedidos-picking",
+      "blank": false,
+      "data-cc": ""
+    },
+    {
+      "name": "Control horario",
+      "url": "/control-horario",
+      "blank": false,
+      "data-cc": ""
+    },
+    {
+      "name": "Facturación Verifactu",
+      "url": "/software-verifactu",
+      "blank": false,
+      "data-cc": ""
+    },
+    {
+      "name": "Producción y fabricación",
+      "url": "/software-produccion-fabricacion",
+      "blank": false,
+      "data-cc": ""
+    },
+    {
+      "name": "Portal B2B de pedidos",
+      "url": "/software-portal-b2b-pedidos",
+      "blank": false,
+      "data-cc": ""
+    },
+    {
+      "name": "Conector IA (MCP)",
+      "url": "/conector-mcp-ia",
+      "blank": false,
+      "data-cc": ""
+    },
+    {
+      "name": "Todas las funcionalidades",
+      "url": "/funcionalidades",
       "blank": false,
       "data-cc": ""
     }

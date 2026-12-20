@@ -58,6 +58,8 @@ Son tres reglas para decidir qué unidad sale primero del almacén cuando hay va
 | FEFO | Lo que caduca antes | Lote y fecha de caducidad | Alimentación, farmacia, cosmética con fecha |
 | LIFO | Lo último que entró | Nada en especial | Mercancía que no caduca y se apila: áridos, leña, materiales a granel |
 
+Un programa de almacén con lotes y caducidades propone el lote que toca sacar en cada salida; lo explicamos en la página de [gestión de almacén](/software-gestion-almacen) y, para producto fresco y congelado, en la de [almacén frigorífico](/software-almacen-frigorifico).
+
 ## ¿Qué es FEFO y cuándo se usa?
 
 FEFO son las siglas de *first expired, first out*: lo primero que caduca es lo primero que sale. Es la regla de salida para cualquier producto con fecha de caducidad o de consumo preferente, como alimentación, bebidas, farmacia y cosmética. Para aplicarla hay que registrar el lote y la caducidad de cada partida al recibirla; sin ese dato, el almacén solo puede trabajar por fecha de entrada, que es FIFO.

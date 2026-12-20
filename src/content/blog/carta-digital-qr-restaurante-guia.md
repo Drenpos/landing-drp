@@ -54,6 +54,8 @@ Esa es la parte que cambia el día a día. Cuando se acaba el pulpo a las dos y 
 
 La carta digital tampoco sustituye a la de papel en todos los locales. En un restaurante de mantel, el papel forma parte de la experiencia y el QR es el complemento para alérgenos, vinos o postres. En una terraza de 30 mesas, el QR se convierte en la carta principal por pura logística.
 
+Cómo funciona la carta digital de Drenpos, con el menú del día desde el TPV y los alérgenos de cada plato, está en la página de [carta digital con QR](/software-carta-digital-qr).
+
 ## ¿Estoy obligado a informar de los alérgenos en la carta?
 
 Sí, y no es una recomendación de buenas prácticas. El [Reglamento (UE) nº 1169/2011 del Parlamento Europeo y del Consejo, sobre la información alimentaria facilitada al consumidor](https://www.boe.es/buscar/doc.php?id=DOUE-L-2011-82311) obliga a informar de las sustancias que causan alergias o intolerancias recogidas en su anexo II, también cuando la comida se sirve sin envasar. En España, el [Real Decreto 126/2015](https://www.boe.es/buscar/act.php?id=BOE-A-2015-2293) concreta cómo se facilita esa información en un bar o un restaurante.

@@ -59,6 +59,8 @@ El control de stock es el conjunto de reglas y registros que te dicen cuánto ha
 
 En la práctica responde a cuatro preguntas que un dueño de pyme se hace cada semana: qué tengo, dónde lo tengo, qué puedo vender sin fallarle a nadie y qué tengo que comprar. Si alguna de las cuatro se contesta "creo que...", el control de stock no está funcionando.
 
+Cómo lo resuelve un programa, con mínimos y máximos por almacén, alertas y propuesta de compra, está en la página del [software de control de stock de Drenpos](/software-control-stock).
+
 ## ¿Qué es una rotura de stock y por qué ocurre?
 
 Una rotura de stock es quedarte sin unidades de un artículo cuando un cliente lo pide, o descubrir que las que había ya estaban vendidas a otro. Casi nunca la provoca el proveedor. Suele nacer dentro: un mínimo sin fijar, un pedido de compra hecho a ojo, un movimiento sin registrar o un stock en pantalla que no coincide con el de la estantería.

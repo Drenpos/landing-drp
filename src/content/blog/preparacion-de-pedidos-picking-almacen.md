@@ -71,6 +71,8 @@ Por eso la preparación no se arregla corriendo más, sino quitando decisiones a
 | Picking | Recogida física de cada línea en su ubicación | Confirmación de línea con lote y ubicación |
 | Expedición | Carga, salida y entrega de la mercancía | Albarán o factura, etiqueta de envío |
 
+Si buscas un programa para hacerlo con PDA, con oleadas y ruta según el plano del almacén, lo explicamos en la página del [sistema de preparación de pedidos de Drenpos](/software-preparacion-pedidos-picking).
+
 ## ¿Qué métodos de picking existen y cuándo usar cada uno?
 
 Hay cuatro métodos de base: por pedido, por lotes, por zonas y por oleadas. Se diferencian en cuántos pedidos recorre a la vez cada preparador y en si el almacén se reparte entre varias personas. Ninguno gana en abstracto: lo deciden el número de pedidos al día, las líneas por pedido, cuántas referencias se repiten entre pedidos y el tamaño de la nave. La mayoría de pymes acaba combinando dos.

@@ -1,16 +1,27 @@
 {
-  "_comentario": "Registro único de páginas públicas. De aquí salen el mega menú de Funcionalidades (Header.astro), la lista 'Páginas principales' de llms.txt y las comprobaciones de scripts/check-landings.mjs. Al crear una landing, añádela aquí.",
+  "_comentario": "Registro único de páginas públicas. De aquí salen los mega menús de Producto y Soluciones (Header.astro), la lista 'Páginas principales' de llms.txt y las comprobaciones de scripts/check-landings.mjs. Cada grupo tiene 'menu' (producto o soluciones). Un grupo de producto toma las páginas con su 'grupo'; uno de soluciones lista sus 'rutas' en orden (una landing puede estar en los dos). Al crear una landing, añádela aquí.",
   "grupos": [
     {
       "id": "almacen",
-      "titulo": "Almacén y stock",
+      "menu": "producto",
+      "titulo": "Almacén y logística",
       "hub": {
         "nombre": "Ver todo sobre almacén",
         "ruta": "/software-gestion-almacen"
       }
     },
     {
+      "id": "ventas",
+      "menu": "producto",
+      "titulo": "Ventas y facturación",
+      "hub": {
+        "nombre": "Ver todas las funcionalidades",
+        "ruta": "/funcionalidades"
+      }
+    },
+    {
       "id": "equipo",
+      "menu": "producto",
       "titulo": "Equipo y fichaje",
       "hub": {
         "nombre": "Ver todo sobre control horario",
@@ -18,20 +29,41 @@
       }
     },
     {
-      "id": "ventas",
-      "titulo": "Ventas, servicios y producción",
+      "id": "servicios",
+      "menu": "producto",
+      "titulo": "Producción y servicios",
       "hub": {
         "nombre": "Ver todas las funcionalidades",
         "ruta": "/funcionalidades"
       }
     },
     {
-      "id": "cumplimiento",
-      "titulo": "Cumplimiento e integraciones",
+      "id": "conecta",
+      "menu": "producto",
+      "titulo": "Integraciones e IA",
       "hub": {
         "nombre": "Todos los módulos y precios",
         "ruta": "/modulos"
       }
+    },
+    {
+      "id": "sectores",
+      "menu": "soluciones",
+      "titulo": "Por tipo de empresa",
+      "hub": {
+        "nombre": "Ver todas las soluciones",
+        "ruta": "/soluciones"
+      },
+      "rutas": [
+        "/software-tienda-recambios",
+        "/software-tienda-ropa",
+        "/software-almacen-tienda",
+        "/software-bares-restaurantes",
+        "/software-produccion-fabricacion",
+        "/software-almacen-frigorifico",
+        "/software-alquiler-huecos-palet",
+        "/software-partes-trabajo-sat"
+      ]
     }
   ],
   "paginas": [
@@ -39,33 +71,53 @@
       "ruta": "/software-gestion-almacen",
       "titulo": "Gestión de almacén (SGA)",
       "grupo": "almacen",
-      "llms": "Multialmacén, ubicaciones QR, plano del almacén por plantas, lotes, picking, palets y trazabilidad"
+      "llms": "Multialmacén, ubicaciones QR, plano del almacén por plantas, lotes, picking, palets y trazabilidad",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/inventario/ficha-de-almacen-ubicaciones",
+        "titulo": "Almacenes y ubicaciones"
+      }
     },
     {
       "ruta": "/software-control-stock",
       "titulo": "Control de stock",
       "grupo": "almacen",
-      "llms": "Mínimos y máximos con alertas, propuesta de compra, lotes y caducidad, pistola o móvil, inventarios y valoración"
+      "llms": "Mínimos y máximos con alertas, propuesta de compra, lotes y caducidad, pistola o móvil, inventarios y valoración",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/inventario/alertas-de-pedidos",
+        "titulo": "Alertas y reposición de stock"
+      }
     },
     {
       "ruta": "/software-preparacion-pedidos-picking",
       "titulo": "Preparación de pedidos y picking",
       "menu": "Preparación de pedidos (picking)",
       "grupo": "almacen",
-      "llms": "Oleadas, asistente móvil con orden de ruta según el plano del almacén y expedición con escaneo"
+      "llms": "Oleadas, asistente móvil con orden de ruta según el plano del almacén y expedición con escaneo",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/inventario/preparacion-de-pedidos",
+        "titulo": "Preparación de pedidos"
+      }
     },
     {
       "ruta": "/software-gestion-palets",
       "titulo": "Gestión de palets y etiqueta SSCC",
       "menu": "Gestión de palets (SSCC)",
       "grupo": "almacen",
-      "llms": "Palet como unidad logística: SSCC GS1, cierre y pesado, movimiento en un escaneo, despaletizado y depósito"
+      "llms": "Palet como unidad logística: SSCC GS1, cierre y pesado, movimiento en un escaneo, despaletizado y depósito",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/inventario/palets",
+        "titulo": "Palets y etiquetas"
+      }
     },
     {
       "ruta": "/software-almacen-frigorifico",
       "titulo": "Almacén frigorífico",
       "grupo": "almacen",
-      "llms": "Frío, congelados, FEFO y operativa en móvil dentro de la cámara"
+      "llms": "Frío, congelados, FEFO y operativa en móvil dentro de la cámara",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/inventario/lotes",
+        "titulo": "Lotes y caducidades"
+      }
     },
     {
       "ruta": "/software-alquiler-huecos-palet",
@@ -78,25 +130,41 @@
       "titulo": "Control Horario",
       "menu": "Control horario",
       "grupo": "equipo",
-      "llms": "Software de control horario, fichaje RFID/QR, hardware propio, vacaciones y permisos, control de entrada y salida, calendarios con festivos, turnos rotativos (#turnos-rotativos), planificación anual con PDF por trabajador (#planificacion-anual) y geolocalización opcional al fichar entrada y salida"
+      "llms": "Software de control horario, fichaje RFID/QR, hardware propio, vacaciones y permisos, control de entrada y salida, calendarios con festivos, turnos rotativos (#turnos-rotativos), planificación anual con PDF por trabajador (#planificacion-anual) y geolocalización opcional al fichar entrada y salida",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/fichajes/primeros-pasos",
+        "titulo": "Primeros pasos con los fichajes"
+      }
     },
     {
       "ruta": "/dispositivo-fichaje",
       "titulo": "Dispositivo de fichaje",
       "grupo": "equipo",
-      "llms": "Terminal de fichaje propio con llavero RFID y QR, modo sin conexión, alimentación a 12 V, ficha técnica, precio y personalización con el logo del cliente"
+      "llms": "Terminal de fichaje propio con llavero RFID y QR, modo sin conexión, alimentación a 12 V, ficha técnica, precio y personalización con el logo del cliente",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/fichajes/dispositivos",
+        "titulo": "Dispositivos de fichaje"
+      }
     },
     {
       "ruta": "/drenpos-tap",
       "titulo": "Drenpos Tap",
       "grupo": "equipo",
-      "llms": "Página de producto del terminal de fichaje Drenpos Tap: vídeos reales, giro de 360°, fichaje en 2 segundos con llavero, tarjeta o QR, modo sin conexión y versión a medida con huella"
+      "llms": "Página de producto del terminal de fichaje Drenpos Tap: vídeos reales, giro de 360°, fichaje en 2 segundos con llavero, tarjeta o QR, modo sin conexión y versión a medida con huella",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/terminal-fichaje",
+        "titulo": "Manual del terminal de fichaje"
+      }
     },
     {
       "ruta": "/software-vacaciones-ausencias",
       "titulo": "Vacaciones y ausencias",
       "grupo": "equipo",
-      "llms": "Software de vacaciones y permisos para pymes: cupos por tipo de ausencia con consolidación mes a mes, aniversario y arrastre, solicitud desde el móvil, aprobación o contrapropuesta de fechas y calendario de equipo; incluido en el fichaje (incluido en el plan; [[p:fichaje]]/usuario/mes cada persona adicional, sin IVA)"
+      "llms": "Software de vacaciones y permisos para pymes: cupos por tipo de ausencia con consolidación mes a mes, aniversario y arrastre, solicitud desde el móvil, aprobación o contrapropuesta de fechas y calendario de equipo; incluido en el fichaje (incluido en el plan; [[p:fichaje]]/usuario/mes cada persona adicional, sin IVA)",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/fichajes/vacaciones-del-equipo",
+        "titulo": "Vacaciones y ausencias del equipo"
+      }
     },
     {
       "ruta": "/control-entrada-salida-empleados",
@@ -108,94 +176,134 @@
       "ruta": "/software-turnos-rotativos",
       "titulo": "Turnos rotativos",
       "grupo": "equipo",
-      "llms": "Calendarios rotativos 4x4, 5/2 y 6/3 con el primer día del ciclo de cada persona; los descansos no cuentan como faltas ni gastan vacaciones; no reparte la plantilla según la demanda"
+      "llms": "Calendarios rotativos 4x4, 5/2 y 6/3 con el primer día del ciclo de cada persona; los descansos no cuentan como faltas ni gastan vacaciones; no reparte la plantilla según la demanda",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/fichajes/planificacion-anual",
+        "titulo": "Planificación anual y turnos"
+      }
     },
     {
       "ruta": "/software-almacen-tienda",
       "titulo": "Almacén y tienda",
       "menu": "Tienda con almacén y TPV",
       "grupo": "ventas",
-      "llms": "Almacén más TPV para retail"
+      "llms": "Almacén más TPV para retail",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/tpv/tpv-tienda",
+        "titulo": "TPV de tienda"
+      }
     },
     {
       "ruta": "/software-tienda-recambios",
       "titulo": "Tienda de recambios y repuestos",
-      "menu": "Tienda de recambios",
-      "grupo": "ventas",
+      "menu": "Tiendas de recambios",
       "llms": "Programa de gestión para tiendas de recambios y repuestos: stock por referencia, mínimos y propuesta de compra, recepción con pistola y venta en mostrador con TPV y Verifactu; sin catálogo de recambios ni búsqueda por matrícula"
     },
     {
       "ruta": "/software-tienda-ropa",
       "titulo": "Tienda de ropa, calzado y complementos",
-      "menu": "Tienda de ropa",
-      "grupo": "ventas",
-      "llms": "Programa para tiendas de ropa, zapaterías y complementos: tallas y colores como variantes de un modelo con stock por variante, rejilla en compras, recepción, recuentos y etiquetas, TPV con un botón por talla, WooCommerce y Faire, importación desde Excel y Verifactu; un artículo con movimientos no se convierte en modelo"
+      "menu": "Tiendas de ropa y calzado",
+      "llms": "Programa para tiendas de ropa, zapaterías y complementos: tallas y colores como variantes de un modelo con stock por variante, rejilla en compras, recepción, recuentos y etiquetas, TPV con un botón por talla, WooCommerce y Faire, importación desde Excel y Verifactu; un artículo con movimientos no se convierte en modelo",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/tpv/selector-de-variante",
+        "titulo": "Venta por talla y color en el TPV"
+      }
     },
     {
       "ruta": "/software-bares-restaurantes",
       "titulo": "Software para bares y restaurantes",
       "menu": "Bares y restaurantes",
-      "grupo": "ventas",
-      "llms": "TPV con mapa de sala y mesas, combinados y extras, pantallas de cocina y barra, QR de mesa con analítica, qué incluye frente a otros TPV, Verifactu en el ticket y fichaje del equipo"
+      "llms": "TPV con mapa de sala y mesas, combinados y extras, pantallas de cocina y barra, QR de mesa con analítica, qué incluye frente a otros TPV, Verifactu en el ticket y fichaje del equipo",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/tpv/tpv-restaurante",
+        "titulo": "TPV de restaurante"
+      }
     },
     {
       "ruta": "/software-carta-digital-qr",
       "titulo": "Carta digital con QR y menú del día",
       "menu": "Carta digital y menú del día",
       "grupo": "ventas",
-      "llms": "Carta digital para bares y restaurantes incluida en el TPV: QR fijo por mesa con estadísticas, cartas programadas por días y franjas, menú del día que se cambia desde el TPV y alérgenos de la ficha del artículo; solo consulta, no se pide ni se paga desde la carta"
+      "llms": "Carta digital para bares y restaurantes incluida en el TPV: QR fijo por mesa con estadísticas, cartas programadas por días y franjas, menú del día que se cambia desde el TPV y alérgenos de la ficha del artículo; solo consulta, no se pide ni se paga desde la carta",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/tpv/carta-digital-del-bar",
+        "titulo": "Carta digital del bar"
+      }
     },
     {
       "ruta": "/software-portal-b2b-pedidos",
       "titulo": "Portal B2B de pedidos y catálogo digital",
       "menu": "Portal B2B de pedidos",
       "grupo": "ventas",
-      "llms": "Catálogo digital por enlace y portal B2B: cada cliente ve su tarifa, su descuento y sus precios por cantidad y pide desde el móvil; el pedido entra pendiente de aceptar con el riesgo del cliente; los comerciales piden por su cartera; sin pago online ni cantidades de stock; sin coste, en cualquier plan"
+      "llms": "Catálogo digital por enlace y portal B2B: cada cliente ve su tarifa, su descuento y sus precios por cantidad y pide desde el móvil; el pedido entra pendiente de aceptar con el riesgo del cliente; los comerciales piden por su cartera; sin pago online ni cantidades de stock; sin coste, en cualquier plan",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/catalogos-digitales/primeros-pasos",
+        "titulo": "Catálogos digitales y portal B2B"
+      }
     },
     {
       "ruta": "/software-gestion-comerciales",
       "titulo": "Software para comerciales: cartera y comisiones",
       "menu": "Comerciales y comisiones",
       "grupo": "ventas",
-      "llms": "Módulo de Comerciales ([[p:comerciales]]/mes por empresa sin IVA): cartera cerrada por comercial en documentos, cobros e informes, comisiones fijas, por tramo mayor o por tramos con acumulado mensual y rectificativas que restan; un comercial por cliente, sin comisión sobre cobrado ni liquidación"
+      "llms": "Módulo de Comerciales ([[p:comerciales]]/mes por empresa sin IVA): cartera cerrada por comercial en documentos, cobros e informes, comisiones fijas, por tramo mayor o por tramos con acumulado mensual y rectificativas que restan; un comercial por cliente, sin comisión sobre cobrado ni liquidación",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/comercial/primeros-pasos",
+        "titulo": "Primeros pasos del módulo comercial"
+      }
     },
     {
       "ruta": "/software-produccion-fabricacion",
       "titulo": "Producción y fabricación",
-      "grupo": "ventas",
-      "llms": "Órdenes de trabajo por fases, recetas con subórdenes, necesidades de material, packs montables, consumo por lectura, imputación de tiempos y coste previsto frente a real"
+      "grupo": "servicios",
+      "llms": "Órdenes de trabajo por fases, recetas con subórdenes, necesidades de material, packs montables, consumo por lectura, imputación de tiempos y coste previsto frente a real",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/produccion/ficha-de-orden-de-produccion",
+        "titulo": "Órdenes de producción"
+      }
     },
     {
       "ruta": "/software-partes-trabajo-sat",
       "titulo": "Partes de trabajo y SAT",
-      "grupo": "ventas",
-      "llms": "Órdenes de servicio con app para el operario (limpieza, mantenimiento, instaladores): horas, material y fotos desde el móvil, albaranes por cliente de una vez, factura Verifactu y remesa SEPA; licencia por persona, precio a consultar; no planifica rutas ni está en App Store o Google Play"
+      "grupo": "servicios",
+      "llms": "Órdenes de servicio con app para el operario (limpieza, mantenimiento, instaladores): horas, material y fotos desde el móvil, albaranes por cliente de una vez, factura Verifactu y remesa SEPA; licencia por persona, precio a consultar; no planifica rutas ni está en App Store o Google Play",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/produccion/ficha-de-orden-de-servicio",
+        "titulo": "Órdenes de servicio"
+      }
     },
     {
       "ruta": "/software-verifactu",
       "titulo": "Software de facturación Verifactu",
       "menu": "Facturación Verifactu",
-      "grupo": "cumplimiento",
-      "llms": "Facturación en modalidad Verifactu con huella encadenada, QR, remisión a la AEAT y panel de envíos, incluida en todos los planes"
+      "grupo": "ventas",
+      "llms": "Facturación en modalidad Verifactu con huella encadenada, QR, remisión a la AEAT y panel de envíos, incluida en todos los planes",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/financiero/verifactu-monitor",
+        "titulo": "Monitor de Verifactu"
+      }
     },
     {
       "ruta": "/documento-control-transporte-deca",
       "titulo": "Documento de control del transporte (DeCA)",
-      "grupo": "cumplimiento",
+      "grupo": "ventas",
       "llms": "DeCA obligatorio desde el 5 de octubre de 2026, generado desde el albarán de venta con PDF, QR de descarga directa y versiones con historial; incluido en el módulo Financiero sin coste extra"
     },
     {
       "ruta": "/conector-mcp-ia",
       "titulo": "Conector MCP con tu IA",
       "menu": "Conector IA (MCP)",
-      "grupo": "cumplimiento",
-      "llms": "Conecta Drenpos con ChatGPT o Claude y pregunta por ventas, clientes y productos con tus permisos"
+      "grupo": "conecta",
+      "llms": "Conecta Drenpos con ChatGPT o Claude y pregunta por ventas, clientes y productos con tus permisos",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/asistentes-ia/asistentes-de-ia",
+        "titulo": "Asistentes de IA"
+      }
     },
     {
       "ruta": "/partners",
       "titulo": "Partners",
       "menu": "Programa de partners",
-      "grupo": "cumplimiento",
       "llms": "programa de partners para gestorías (25 % de por vida), integradores (30 % + implantación) y revendedores de hardware"
     },
     {
@@ -242,6 +350,18 @@
       "ruta": "/blog",
       "titulo": "Blog",
       "llms": "Artículos sobre ERP, gestión empresarial y normativa"
+    },
+    {
+      "ruta": "/soluciones",
+      "titulo": "Soluciones por tipo de empresa",
+      "llms": "Por dónde empezar según el tipo de empresa: tiendas, bares, fabricación, logística y servicios técnicos"
     }
-  ]
+  ],
+  "nombresSector": {
+    "/software-almacen-tienda": "Tiendas con almacén y TPV",
+    "/software-produccion-fabricacion": "Fabricación y obradores",
+    "/software-almacen-frigorifico": "Almacén frigorífico y congelados",
+    "/software-alquiler-huecos-palet": "Logística y depósito (3PL)",
+    "/software-partes-trabajo-sat": "Servicios técnicos y SAT"
+  }
 }

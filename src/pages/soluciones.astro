@@ -1,0 +1,81 @@
+---
+export const prerender = true;
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/partials/PageHeader.astro";
+import CallToAction from "@/partials/CallToAction.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { abs } from "@/lib/site";
+import { breadcrumb } from "@/lib/schema";
+import { gruposMenu } from "@/lib/landings";
+
+// Hub de sectores: las tarjetas salen del grupo "sectores" de
+// src/config/landings.json; aquí solo va lo que necesita cada tipo de empresa.
+const PATH = "/soluciones";
+
+const NECESIDAD: Record<string, string> = {
+  "/software-tienda-recambios": "Miles de referencias, equivalencias de proveedor y mostrador rápido con el stock a la vista.",
+  "/software-tienda-ropa": "Stock por talla y color, un botón por variante en el TPV y traslados entre tiendas.",
+  "/software-almacen-tienda": "Almacén y tienda con el mismo stock: lo que se vende en el mostrador sale del almacén.",
+  "/software-bares-restaurantes": "TPV con salas y mesas, comandas a cocina, carta digital con QR y escandallos.",
+  "/software-produccion-fabricacion": "Órdenes de producción con etapas, consumo de materiales por lote y coste real.",
+  "/software-almacen-frigorifico": "Lotes, caducidades y temperaturas, con salida por lo que caduca antes.",
+  "/software-alquiler-huecos-palet": "Mercancía de clientes en depósito, ocupación por hueco y liquidación mensual.",
+  "/software-partes-trabajo-sat": "Partes de trabajo y órdenes de servicio con material, horas y firma del cliente.",
+};
+
+const sectores = gruposMenu("soluciones").flatMap((g) => g.children);
+
+const jsonLd = breadcrumb([{ name: "Soluciones", path: PATH }]);
+---
+
+<Base
+  title="Soluciones por tipo de empresa"
+  meta_title="Soluciones de Drenpos por tipo de empresa y sector"
+  description="Drenpos para tiendas de recambios y de ropa, bares, almacenes frigoríficos, fabricantes y servicios técnicos: qué módulos usa cada uno y por dónde empezar."
+  canonical={abs(PATH)}
+>
+  <JsonLd data={jsonLd} />
+  <PageHeader
+    title="Soluciones de Drenpos por tipo de empresa"
+    description="El mismo programa se configura distinto en una tienda, un bar o una nave. Elige el tuyo y verás qué módulos usa, qué no hace y cuánto cuesta."
+  />
+
+  <section class="section pt-0">
+    <div class="container">
+      <div class="max-w-3xl mx-auto text-center mb-12" data-aos="fade-up-sm">
+        <h2 class="h4 font-bold mb-4">¿Qué cambia de un tipo de empresa a otro?</h2>
+        <p class="text-lg leading-relaxed text-dark/72 mb-0">
+          Cambia lo que se controla en el día a día. Una tienda de ropa necesita tallas y colores; un
+          almacén frigorífico, lotes y caducidades; un bar, mesas y comandas. Drenpos tiene una base
+          común de artículos, stock, ventas y facturación con Verifactu, y sobre ella se activan solo
+          los módulos de cada sector. Por eso cada página de abajo explica un caso concreto.
+        </p>
+      </div>
+
+      <ul class="row g-4 list-none p-0">
+        {
+          sectores.map((s, i) => (
+            <li class="md:col-6 lg:col-3" data-aos="fade-up-sm" data-aos-delay={(i % 4) * 100}>
+              <a
+                href={s.url}
+                class="group flex h-full flex-col rounded-3xl border border-dark/10 bg-body p-6 transition hover:border-primary/40 hover:shadow-lg"
+              >
+                <h3 class="h6 font-bold mb-2 text-dark group-hover:text-primary">{s.name}</h3>
+                <p class="text-sm text-dark/68 mb-4">{NECESIDAD[s.url]}</p>
+                <span class="mt-auto text-sm font-medium text-primary">Ver la solución →</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="text-center text-dark/65 mt-10 mb-0">
+        ¿Tu empresa no encaja en ninguna? Mira las{" "}
+        <a href="/funcionalidades" class="text-primary underline">funcionalidades por área</a> o
+        cuéntanos tu caso en una demo de 20 minutos.
+      </p>
+    </div>
+  </section>
+
+  <CallToAction />
+</Base>

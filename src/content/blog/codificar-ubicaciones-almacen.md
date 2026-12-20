@@ -52,6 +52,8 @@ Es el sistema de nombres que identifica cada hueco físico del almacén. Un buen
 
 Codificar es pasar a las estanterías lo que hoy solo sabe la persona que lleva más años en la nave. En la guía de [cómo organizar el almacén de una pyme](/blog/como-organizar-almacen-pyme) vimos el primer paso (pasillo, estantería, altura). Aquí bajamos al detalle: formato, etiquetas, errores y cómo encaja con la ubicación fija o caótica.
 
+Las ubicaciones con QR, el plano por plantas y la ruta más corta están explicados en la página de [gestión de almacén de Drenpos](/software-gestion-almacen).
+
 ## ¿Qué niveles debe tener un código de ubicación?
 
 Cinco como máximo: zona, pasillo, estantería (o módulo), altura y hueco. Cada nivel responde a una pregunta del operario según se acerca al sitio: a qué parte de la nave voy, por qué pasillo entro, delante de qué módulo me paro, a qué balda miro y qué posición de esa balda es. Si dos huecos pueden confundirse, falta un nivel. Si un nivel nunca cambia, sobra.

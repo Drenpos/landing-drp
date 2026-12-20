@@ -51,7 +51,12 @@ for (const p of paginas) {
 }
 for (const g of grupos) {
   if (!rutas.has(g.hub.ruta)) fallos.push(`grupo ${g.id}: el hub ${g.hub.ruta} no está registrado`);
-  if (!paginas.some((p) => p.grupo === g.id)) fallos.push(`grupo ${g.id}: sin páginas`);
+  if (g.rutas) {
+    if (!g.rutas.length) fallos.push(`grupo ${g.id}: sin páginas`);
+    for (const r of g.rutas)
+      if (!rutas.has(r)) fallos.push(`grupo ${g.id}: la ruta ${r} no está registrada`);
+  } else if (!paginas.some((p) => p.grupo === g.id)) fallos.push(`grupo ${g.id}: sin páginas`);
+  if (!["producto", "soluciones"].includes(g.menu)) fallos.push(`grupo ${g.id}: menu "${g.menu}" no válido`);
 }
 
 if (fallos.length) {
