@@ -1,0 +1,285 @@
+---
+export const prerender = true;
+import Base from "@/layouts/Base.astro";
+import LandingModulo from "@/partials/LandingModulo.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { abs, AUTOR } from "@/lib/site";
+import { breadcrumb, faqPage, softwareApp } from "@/lib/schema";
+
+// Landing creada en la fase 3 de la reorganización (2026-12-20).
+// Datos verificados contra context/products_modules.md y context/pricing.md.
+const PATH = "/plataforma";
+const PUBLISHED = "2026-12-20";
+const UPDATED = "2026-12-20";
+
+const faqs = [
+  {
+    "q": "¿Puedo limitar lo que ve cada empleado?",
+    "a": "Sí. Los permisos cubren ver, crear, actualizar y eliminar en cada sección. Hay plantillas por rol, como mozo de almacén o responsable, y un usuario puede estar en varios grupos: sus permisos son la suma."
+  },
+  {
+    "q": "¿Tiene verificación en dos pasos?",
+    "a": "Sí. Y si alguien pierde el móvil, quien tenga el permiso puede desactivársela desde su ficha, sin llamar a soporte. Al restablecer el acceso se cierran todas sus sesiones y queda registrado."
+  },
+  {
+    "q": "¿Puedo pasar mis datos desde Excel?",
+    "a": "Sí. Hay plantillas para clientes, proveedores, artículos (también con variantes), almacenes, ubicaciones, stock inicial con lotes, tarifas y usuarios, con vista previa de errores antes de aplicar."
+  },
+  {
+    "q": "¿Hay que instalar algo?",
+    "a": "No. Drenpos funciona en la nube y se usa desde el navegador del ordenador, la tablet o el móvil. Las actualizaciones llegan solas y esperan si hay un documento a medio guardar."
+  },
+  {
+    "q": "¿Dónde se guardan los archivos adjuntos?",
+    "a": "En el espacio de Drenpos, en tu propio Cloudflare R2 o en tu Dropbox. La clave de la nube nunca llega al navegador y cada empresa tiene su espacio separado."
+  },
+  {
+    "q": "¿Cuánto cuesta?",
+    "a": "Va incluida en todos los planes, desde [[p:facturacion]] al mes sin IVA. Cada usuario de más cuesta [[p:usuario]] al mes."
+  }
+];
+
+const datos = {
+  "etiqueta": "Plataforma",
+  "h1Destacado": "La plataforma de Drenpos:",
+  "h1Resto": "cada persona ve lo suyo y nada se para",
+  "lead": "Todos los módulos comparten la misma base: usuarios con permisos por rol, verificación en dos pasos, un panel de inicio a la medida de cada uno, la carga de datos desde Excel y actualizaciones que llegan sin que nadie recargue nada.",
+  "checks": [
+    "Permisos por rol",
+    "Verificación en dos pasos",
+    "En la nube"
+  ],
+  "mock": {
+    "titulo": "Permisos de «Mozo de almacén»",
+    "subtitulo": "Ejemplo con datos inventados",
+    "lineas": [
+      {
+        "l": "Preparación de pedidos",
+        "r": "Ver y crear"
+      },
+      {
+        "l": "Costes y márgenes",
+        "r": "Sin acceso"
+      },
+      {
+        "l": "Fichajes",
+        "r": "Solo los suyos",
+        "nota": "Plantilla por rol aplicada a 8 usuarios"
+      }
+    ],
+    "pie": "Ejemplo ilustrativo con datos inventados."
+  },
+  "definicion": {
+    "h2": "¿Qué es la plataforma de Drenpos?",
+    "capsula": "Es la base sobre la que funcionan todos los módulos: los usuarios, sus permisos y sus licencias, la seguridad del acceso, el panel de inicio, la carga de datos, los archivos y la configuración. Se usa desde el navegador en el ordenador, la tablet o el móvil, sin instalar nada, y cada módulo que se activa aparece con sus permisos y sus widgets.",
+    "tarjetas": [
+      {
+        "title": "Permisos",
+        "body": "Por sección y acción, con grupos y plantillas por rol."
+      },
+      {
+        "title": "Seguridad",
+        "body": "Verificación en dos pasos, sesiones y registro de cambios."
+      },
+      {
+        "title": "A la medida",
+        "body": "Panel de inicio con widgets y menú ordenado por cada usuario."
+      },
+      {
+        "title": "Datos",
+        "body": "Carga desde Excel, archivos en la nube y API."
+      }
+    ]
+  },
+  "pasos": {
+    "h2": "¿Cómo se pone en marcha Drenpos en una empresa?",
+    "capsula": "Se cargan los datos con las plantillas de Excel: clientes, proveedores, artículos, almacenes, stock inicial, tarifas y usuarios. Después se aplican plantillas de permisos por rol, como mozo de almacén o responsable, filtradas por los módulos contratados. Cada usuario entra con una contraseña temporal, pone la suya y monta su panel de inicio. Las actualizaciones llegan solas, sin cortar el trabajo.",
+    "items": [
+      {
+        "title": "Carga desde Excel",
+        "body": "Vista previa con los errores fila a fila antes de aplicar. Al dar de alta usuarios, se descarga una vez el Excel con sus contraseñas temporales."
+      },
+      {
+        "title": "Permisos por rol",
+        "body": "Plantillas listas que nunca quitan lo que ya se tenía. Un usuario puede estar en varios grupos a la vez."
+      },
+      {
+        "title": "Primer acceso",
+        "body": "El usuario pone su contraseña y puede activar la verificación en dos pasos."
+      },
+      {
+        "title": "Su panel",
+        "body": "Widgets que se arrastran y se redimensionan: ventas, stock parado, fichaje, propuesta de compra."
+      }
+    ]
+  },
+  "bloques": {
+    "h2": "¿Qué comparten todos los módulos de Drenpos?",
+    "capsula": "Comparten un sistema de permisos que cubre todo, ver, crear, actualizar y eliminar en cada sección, con un explorador que dice quién tiene un permiso concreto. Comparten también las licencias, que deciden quién usa cada módulo, la seguridad del acceso, los formatos de impresión con tu imagen, los archivos adjuntos en la nube y la forma de actualizarse sin perder lo que se está haciendo.",
+    "items": [
+      {
+        "tag": "Permisos",
+        "title": "Cada uno ve lo suyo",
+        "body": "Quien no ve costes no los ve en ningún sitio, tampoco en la API.",
+        "bullets": [
+          "Permisos personales más los de sus grupos",
+          "Plantillas por rol",
+          "Explorador inverso: quién tiene este permiso",
+          "Buscador en el árbol de permisos"
+        ]
+      },
+      {
+        "tag": "Seguridad",
+        "title": "Acceso controlado",
+        "body": "Sin llamar a soporte cuando alguien pierde el móvil.",
+        "bullets": [
+          "Verificación en dos pasos",
+          "Contraseña temporal con cambio obligado",
+          "Sesiones activas que se pueden cerrar",
+          "Registro de quién cambió qué"
+        ]
+      },
+      {
+        "tag": "Uso diario",
+        "title": "Hecho para trabajar rápido",
+        "body": "Pequeños detalles que ahorran tiempo cada día.",
+        "bullets": [
+          "Panel de inicio con widgets",
+          "Menú ordenado por cada usuario",
+          "Fechas escritas sin abrir el calendario",
+          "Pistola lectora o cámara del móvil"
+        ]
+      },
+      {
+        "tag": "Tu marca",
+        "title": "Con tu imagen",
+        "body": "Para documentos y pantallas.",
+        "bullets": [
+          "Formatos de impresión con tus colores",
+          "Tu logo en la aplicación",
+          "Tema claro u oscuro",
+          "Archivos en la nube junto a cada ficha"
+        ]
+      }
+    ]
+  },
+  "noHace": {
+    "h2": "¿Qué no hace la plataforma?",
+    "capsula": "Los archivos en la nube no son un gestor documental: no hay versiones, firmas ni flujos de aprobación, y Google Drive y OneDrive todavía no están conectados. El historial de avisos vive en el navegador de cada equipo. Los formatos de impresión propios para un cliente concreto son trabajos a medida y se presupuestan aparte. Y no hay app nativa en las tiendas de aplicaciones: se usa desde el navegador.",
+    "items": [
+      "Gestor documental con versiones y firmas",
+      "Google Drive u OneDrive conectados",
+      "Historial de avisos compartido entre equipos",
+      "Formatos de impresión a medida sin presupuesto",
+      "App nativa en App Store o Google Play"
+    ]
+  },
+  "paraQuien": {
+    "h2": "¿A quién le importa la plataforma?",
+    "capsula": "Al gerente que quiere que cada persona vea solo lo que le toca, al responsable de sistemas que necesita controlar accesos y sesiones, y a quien va a cambiar de programa y teme pasar los datos. También a la gestoría o al informático, que encuentran exportaciones a Excel, un fichero para A3 y una API para leer los datos.",
+    "items": [
+      {
+        "icon": "🧑‍💼",
+        "title": "Gerente",
+        "body": "Cada puesto con sus permisos y su panel, sin dar acceso a costes a quien no toca."
+      },
+      {
+        "icon": "🔐",
+        "title": "Sistemas",
+        "body": "Dos pasos, sesiones activas, contraseñas restablecidas con registro."
+      },
+      {
+        "icon": "📥",
+        "title": "Quien migra",
+        "body": "Maestros y stock inicial cargados desde Excel en una tarde."
+      }
+    ]
+  },
+  "precio": {
+    "h2": "¿Cuánto cuesta la plataforma de Drenpos?",
+    "capsula": "La plataforma va incluida en todos los planes: Facturación, de [[p:facturacion]] al mes sin IVA, Almacén, de [[p:almacen]], y Producción, de [[p:produccion]]. Cada plan trae sus usuarios y cada usuario de más cuesta [[p:usuario]] al mes. El módulo de archivos en la nube es gratis; el espacio de Drenpos se contrata aparte por tramos desde 10 GB."
+  },
+  "faqTitulo": "Plataforma Drenpos: lo que más nos preguntan",
+  "hermanasTitulo": "Sobre la misma base",
+  "hermanas": [
+    {
+      "url": "/integraciones/api",
+      "title": "API pública",
+      "body": "Lee tus datos desde tus programas con claves por usuario."
+    },
+    {
+      "url": "/conector-mcp-ia",
+      "title": "Conector MCP",
+      "body": "Tus datos en tu asistente de IA, con tus permisos."
+    },
+    {
+      "url": "/modulos",
+      "title": "Módulos y precios",
+      "body": "Qué se puede activar y cuánto cuesta cada cosa."
+    }
+  ],
+  "articulos": [
+    {
+      "t": "ERP para pymes frente a Excel",
+      "s": "erp-para-pymes-vs-excel"
+    },
+    {
+      "t": "SGA o ERP con almacén: qué necesita una pyme",
+      "s": "sga-o-erp-con-almacen-que-necesita-una-pyme"
+    },
+    {
+      "t": "Comparativa de software de gestión para pymes",
+      "s": "comparativa-software-gestion-pymes-almacen-2026"
+    }
+  ],
+  "migas": [
+    {
+      "name": "Funcionalidades",
+      "path": "/funcionalidades"
+    },
+    {
+      "name": "Plataforma"
+    }
+  ]
+};
+
+const jsonLd = [
+  breadcrumb([
+  {
+    "name": "Funcionalidades",
+    "path": "/funcionalidades"
+  },
+  {
+    "name": "Plataforma",
+    "path": "/plataforma"
+  }
+]),
+  softwareApp({
+  "name": "Drenpos · Plataforma",
+  "path": "/plataforma",
+  "description": "Base común de Drenpos: usuarios con grupos y permisos granulares, plantillas de permisos por rol y explorador inverso; licencias de sistema y de fichaje; restablecer contraseñas y verificación en dos pasos; sesiones activas; panel de inicio con widgets; importación y exportación desde Excel; archivos en la nube; formatos de impresión, logo propio y actualizaciones sin cortes.",
+  "featureList": [
+    "Permisos granulares con plantillas por rol",
+    "Verificación en dos pasos y sesiones activas",
+    "Panel de inicio personalizable",
+    "Importación y exportación desde Excel",
+    "Archivos en la nube junto a cada documento",
+    "Actualizaciones sin cortes"
+  ]
+}),
+  faqPage(faqs),
+];
+---
+
+<Base
+  title="Plataforma Drenpos: usuarios, permisos y seguridad"
+  meta_title="Plataforma Drenpos: usuarios, permisos y seguridad"
+  description="Lo que comparten los módulos de Drenpos: permisos por rol, verificación en dos pasos, panel a medida, carga desde Excel y actualizaciones sin cortes."
+  canonical={abs(PATH)}
+  published_date={PUBLISHED}
+  modified_date={UPDATED}
+  author={AUTOR}
+>
+  <JsonLd data={jsonLd} />
+  <LandingModulo {...datos} faqs={faqs} published={PUBLISHED} updated={UPDATED} interes="todo" />
+</Base>

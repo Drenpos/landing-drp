@@ -112,6 +112,16 @@ Registro: https://contract.drenpos.com/auth
 
 # Novedades (17 de octubre de 2026)
 
+## Páginas nuevas (20 de diciembre de 2026)
+
+- Envíos con agencias de transporte (${BASE}/software-envios-agencias-transporte): Envíos con MRW, CTT Express, UPS y DHL desde el albarán: etiqueta, seguimiento, panel de envíos y reparto propio con hoja de ruta. Sin coste; los portes los cobra cada agencia.
+- Programa de facturación (${BASE}/software-facturacion): Programa de facturación para pymes y autónomos: presupuesto, pedido, albarán y factura con Verifactu, remesas SEPA, Facturae y FACe, OCR de facturas de proveedor y exportación a A3.
+- Integraciones (${BASE}/integraciones): Conectores con WooCommerce, Faire y Holded, agencias de transporte, API pública de solo lectura, conector MCP para asistentes de IA y conectores a medida. Multicanal con Drenpos como única fuente de stock y precios.
+- API pública de Drenpos (${BASE}/integraciones/api): API REST de solo lectura en rest.drenpos.com/v1: contactos, artículos, stock por almacén, facturas de venta y envíos. Claves por usuario con permisos, caducidad e IPs. Básica incluida; Pro [[p:api_pro]] y Empresa [[p:api_empresa]] al mes.
+- Programa para serigrafía y rotulación (${BASE}/software-serigrafia-rotulacion): Calculadora de rotulación por m², perímetro u horas, órdenes de serigrafía textil con tallas, marcajes, nombres y dorsales, reserva y compra de prendas, taller en tableta y entregas parciales. Módulo de [[p:serigrafia]]/mes; incluido en Producción.
+- Programa para distribuidoras y mayoristas (${BASE}/software-distribuidoras): Programa para distribuidoras y mayoristas: formatos de venta por unidad, caja y palet, tarifas por cliente y tramos, portal B2B de pedidos, comerciales con cartera, picking por oleadas, reparto propio y agencias, DeCA y remesas SEPA.
+- Plataforma Drenpos (${BASE}/plataforma): La base común de Drenpos: usuarios, grupos y permisos granulares con plantillas por rol, licencias, verificación en dos pasos, sesiones, panel de inicio personalizable, importación desde Excel, archivos en la nube y actualizaciones sin cortes.
+
 ## Producción: lo que hace hoy el módulo
 
 Capacidades confirmadas en ${BASE}/software-produccion-fabricacion:

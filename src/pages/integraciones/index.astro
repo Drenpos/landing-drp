@@ -1,0 +1,279 @@
+---
+export const prerender = true;
+import Base from "@/layouts/Base.astro";
+import LandingModulo from "@/partials/LandingModulo.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { abs, AUTOR } from "@/lib/site";
+import { breadcrumb, faqPage, softwareApp } from "@/lib/schema";
+
+// Landing creada en la fase 3 de la reorganización (2026-12-20).
+// Datos verificados contra context/products_modules.md y context/pricing.md.
+const PATH = "/integraciones";
+const PUBLISHED = "2026-12-20";
+const UPDATED = "2026-12-20";
+
+const faqs = [
+  {
+    "q": "¿Drenpos se conecta con WooCommerce?",
+    "a": "Sí. Publica en la tienda los artículos marcados, mantiene precio y stock, trae los pedidos como pedidos de venta y, al enviar, marca el pedido como completado con su número de seguimiento. Solo hace falta la clave de la tienda."
+  },
+  {
+    "q": "¿Puedo tener el mismo artículo en varias tiendas?",
+    "a": "Sí. Un artículo puede estar a la vez en WooCommerce, Faire y Holded. Cada tienda publica lo disponible de sus almacenes y un pedido de cualquier canal reserva el stock al entrar, así no se vende dos veces."
+  },
+  {
+    "q": "¿Y si ya uso Holded para facturar?",
+    "a": "Puedes seguir. El conector trae de Holded artículos, contactos y pedidos, y al cerrar el albarán en Drenpos el pedido vuelve a Holded como enviado para facturarlo allí. El stock real lo lleva siempre Drenpos."
+  },
+  {
+    "q": "¿Tiene API?",
+    "a": "Sí, una API pública REST en rest.drenpos.com/v1 con portal para desarrolladores. Hoy es de solo lectura: contactos, artículos, stock, facturas de venta y envíos. La versión Básica va incluida en cualquier plan de pago."
+  },
+  {
+    "q": "¿Se conecta con Shopify o Amazon?",
+    "a": "No hay conector estándar con Shopify, PrestaShop ni Amazon. Si lo necesitas, se estudia como conector a medida, que se presupuesta aparte. La API permite además que otro programa lea los datos de Drenpos."
+  },
+  {
+    "q": "¿Hay que instalar algo?",
+    "a": "No. Los conectores se configuran desde Drenpos con la clave o el token que da cada servicio, y cada uno tiene su monitor con lo que entra, lo que sale y lo que tiene problemas."
+  }
+];
+
+const datos = {
+  "etiqueta": "Integraciones",
+  "h1Destacado": "Integraciones de Drenpos:",
+  "h1Resto": "tu tienda online, tus marketplaces y tus programas, con un solo stock",
+  "lead": "El mismo artículo puede estar en WooCommerce, Faire y Holded a la vez. Los pedidos entran en Drenpos para prepararlos y enviarlos, y cada tienda recibe su seguimiento. El stock y los precios se tocan en un solo sitio.",
+  "checks": [
+    "Una sola fuente de stock",
+    "Monitor con reintentar",
+    "Sin instalar nada"
+  ],
+  "mock": {
+    "titulo": "Monitor de conectores",
+    "subtitulo": "Ejemplo con datos inventados",
+    "lineas": [
+      {
+        "l": "WooCommerce · pedido #3021",
+        "r": "Entrado",
+        "nota": "Reserva el stock al llegar"
+      },
+      {
+        "l": "Faire · tienda de Lyon",
+        "r": "Aceptado",
+        "nota": "3 cajas de 12"
+      },
+      {
+        "l": "Holded · artículo nuevo",
+        "r": "Revisar",
+        "nota": "Impuesto sin enlazar · Reintentar"
+      }
+    ],
+    "pie": "Ejemplo ilustrativo con datos inventados."
+  },
+  "definicion": {
+    "h2": "¿Qué integraciones tiene Drenpos?",
+    "capsula": "Drenpos se conecta con WooCommerce para la tienda online, con Faire para vender al por mayor a tiendas y con Holded para quien lleva allí la contabilidad. Crea envíos con MRW, CTT Express, UPS y DHL, deja leer sus datos con una API pública y responde a tu asistente de IA con el conector MCP. Lo que no existe se construye como conector a medida.",
+    "tarjetas": [
+      {
+        "title": "Tiendas y marketplaces",
+        "body": "WooCommerce y Faire, con catálogo, stock y pedidos."
+      },
+      {
+        "title": "Contabilidad",
+        "body": "Holded para quien ya factura allí, y fichero de enlace para A3."
+      },
+      {
+        "title": "Transporte",
+        "body": "MRW, CTT Express, UPS, DHL y reparto propio."
+      },
+      {
+        "title": "Datos",
+        "body": "API pública de lectura y conector MCP para ChatGPT o Claude."
+      }
+    ]
+  },
+  "pasos": {
+    "h2": "¿Cómo funciona el multicanal en Drenpos?",
+    "capsula": "La regla es siempre la misma: la verdad es Drenpos. Cada tienda publica lo disponible de sus almacenes, que es el stock físico menos lo reservado. Un pedido de cualquier canal reserva su stock al entrar, así no se vende dos veces. Se prepara en la misma oleada que los demás y, al cerrar el albarán, cada tienda recibe el seguimiento de sus propios pedidos.",
+    "items": [
+      {
+        "title": "Publicas desde Drenpos",
+        "body": "Los artículos marcados para cada tienda, con ficha, fotos, precio y formatos como variantes."
+      },
+      {
+        "title": "El pedido entra solo",
+        "body": "Como pedido de venta con su sello de origen y su número en la tienda. El cliente se crea si es nuevo."
+      },
+      {
+        "title": "Se reserva el stock",
+        "body": "Al llegar, incluso si falta enlazar un artículo: queda una reserva provisional que caduca a las 72 horas."
+      },
+      {
+        "title": "Cada canal se entera",
+        "body": "Al cerrar el albarán con su envío, la tienda recibe el número de seguimiento y el pedido pasa a enviado."
+      }
+    ]
+  },
+  "bloques": {
+    "h2": "¿Qué hace cada conector?",
+    "capsula": "Cada conector tiene su monitor, con lo que entra, lo que sale y lo que tiene problemas, y un botón para reintentar en la misma fila. Ninguno pide instalar nada en Drenpos: basta con la clave o el token que da cada servicio. Cada flujo se puede encender o apagar por separado, por ejemplo para traer el catálogo de Holded una vez como migración.",
+    "items": [
+      {
+        "tag": "WooCommerce",
+        "title": "La tienda online con el almacén detrás",
+        "body": "Catálogo, precio y stock salen de Drenpos.",
+        "bullets": [
+          "Publicar o enlazar productos existentes",
+          "Stock disponible de los almacenes elegidos",
+          "Pedidos con cliente, impuestos y forma de pago",
+          "Al enviar, «Completado» con su seguimiento"
+        ]
+      },
+      {
+        "tag": "Faire",
+        "title": "Vender al por mayor a tiendas",
+        "body": "Para marcas que venden en Faire.",
+        "bullets": [
+          "Precio mayorista y PVP recomendado desde tus tarifas",
+          "Aceptar el pedido solo o a mano",
+          "Cancelaciones y faltas de stock en los dos sentidos",
+          "Pedidos nuevos cada 5 minutos: Faire no avisa al momento"
+        ]
+      },
+      {
+        "tag": "Holded",
+        "title": "Tu contabilidad en Holded, tu almacén aquí",
+        "body": "Cada sistema se queda con lo suyo.",
+        "bullets": [
+          "Artículos, contactos y pedidos desde Holded",
+          "Al cerrar el albarán, vuelve a Holded para facturar",
+          "Los packs de Holded pasan a formatos",
+          "El stock real es siempre el de Drenpos"
+        ]
+      },
+      {
+        "tag": "API, IA y a medida",
+        "title": "Tus propios programas",
+        "body": "Para el informático o el proveedor de software.",
+        "bullets": [
+          "API pública REST, hoy de solo lectura",
+          "Conector MCP para tu asistente de IA",
+          "Conectores a medida, como pedidos en Excel por correo",
+          "Agencias de transporte desde el albarán"
+        ]
+      }
+    ]
+  },
+  "noHace": {
+    "h2": "¿Qué no hacen las integraciones?",
+    "capsula": "Las integraciones trabajan con una sola moneda, la de Drenpos. Faire no tiene avisos al momento, así que los pedidos se consultan cada 5 minutos. La API es hoy solo de lectura: crear pedidos, webhooks y OAuth están previstos sin fecha. Un pedido recién llegado tarda unos minutos en reservar. Los conectores a medida se presupuestan aparte como desarrollo con su mantenimiento.",
+    "items": [
+      "Varias monedas en una misma tienda",
+      "Avisos al momento de Faire",
+      "Escribir datos por la API (hoy solo lectura)",
+      "Shopify, PrestaShop o Amazon como conector estándar",
+      "Precios por tramos trasladados a Faire"
+    ]
+  },
+  "paraQuien": {
+    "h2": "¿Para quién son las integraciones?",
+    "capsula": "Para empresas que venden por más de un canal y se cansaron de cuadrar el stock a mano: marcas con tienda online y venta a tiendas, distribuidores con un ERP de su central o pymes que ya facturan en Holded y necesitan un almacén de verdad. También para quien quiere ver sus datos en Power BI o en su asistente de IA.",
+    "items": [
+      {
+        "icon": "🛍️",
+        "title": "Marca con web y Faire",
+        "body": "Las dos tiendas ven el mismo disponible y los pedidos se preparan juntos."
+      },
+      {
+        "icon": "📒",
+        "title": "Pyme en Holded",
+        "body": "Sigue facturando en Holded y lleva lotes, ubicaciones y picking en Drenpos."
+      },
+      {
+        "icon": "🔌",
+        "title": "Empresa con programas propios",
+        "body": "Lee clientes, artículos, stock y envíos con la API."
+      }
+    ]
+  },
+  "precio": {
+    "h2": "¿Cuánto cuestan las integraciones?",
+    "capsula": "Las agencias de transporte no tienen coste aparte. La API pública Básica va incluida en cualquier plan de pago; las versiones Pro y Empresa cuestan [[p:api_pro]] y [[p:api_empresa]] al mes sin IVA. El conector MCP cuesta [[p:mcp]] al mes. El precio de los conectores de WooCommerce, Faire y Holded te lo confirmamos en la demo, igual que el de un conector a medida."
+  },
+  "faqTitulo": "Integraciones: lo que más nos preguntan",
+  "hermanasTitulo": "Integraciones con página propia",
+  "hermanas": [
+    {
+      "url": "/integraciones/api",
+      "title": "API pública",
+      "body": "Claves por usuario, niveles y lo que se puede leer hoy."
+    },
+    {
+      "url": "/conector-mcp-ia",
+      "title": "Conector MCP",
+      "body": "Pregunta a ChatGPT o Claude por tus ventas y tu stock."
+    },
+    {
+      "url": "/software-envios-agencias-transporte",
+      "title": "Envíos con agencias",
+      "body": "MRW, CTT Express, UPS y DHL desde el albarán."
+    }
+  ],
+  "articulos": [
+    {
+      "t": "Drenpos frente a Holded",
+      "s": "drenpos-vs-holded"
+    },
+    {
+      "t": "SGA o ERP con almacén: qué necesita una pyme",
+      "s": "sga-o-erp-con-almacen-que-necesita-una-pyme"
+    },
+    {
+      "t": "Portal B2B de pedidos para distribuidores",
+      "s": "portal-b2b-pedidos-distribuidores"
+    }
+  ],
+  "migas": [
+    {
+      "name": "Integraciones"
+    }
+  ]
+};
+
+const jsonLd = [
+  breadcrumb([
+  {
+    "name": "Integraciones",
+    "path": "/integraciones"
+  }
+]),
+  softwareApp({
+  "name": "Drenpos · Integraciones",
+  "path": "/integraciones",
+  "description": "Integraciones de Drenpos: conectores con WooCommerce, Faire y Holded con Drenpos como única fuente de catálogo, precio y stock; agencias de transporte MRW, CTT Express, UPS y DHL; API pública REST de solo lectura; conector MCP para asistentes de IA y conectores a medida. Cada conector tiene un monitor con lo que entra, lo que sale y lo que tiene problemas, con reintentar en la misma fila.",
+  "featureList": [
+    "Conector WooCommerce",
+    "Conector Faire",
+    "Conector Holded",
+    "Agencias de transporte",
+    "API pública REST",
+    "Conector MCP para asistentes de IA"
+  ]
+}),
+  faqPage(faqs),
+];
+---
+
+<Base
+  title="Integraciones de Drenpos"
+  meta_title="Integraciones: WooCommerce, Faire, Holded y API | Drenpos"
+  description="Conecta Drenpos con WooCommerce, Faire, Holded, agencias de transporte y tu asistente de IA, o lee sus datos con la API. El stock real sale siempre de Drenpos."
+  canonical={abs(PATH)}
+  published_date={PUBLISHED}
+  modified_date={UPDATED}
+  author={AUTOR}
+>
+  <JsonLd data={jsonLd} />
+  <LandingModulo {...datos} faqs={faqs} published={PUBLISHED} updated={UPDATED} interes="todo" />
+</Base>

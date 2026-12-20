@@ -1,0 +1,312 @@
+---
+export const prerender = true;
+import Base from "@/layouts/Base.astro";
+import LandingModulo from "@/partials/LandingModulo.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { abs, AUTOR } from "@/lib/site";
+import { breadcrumb, faqPage, softwareApp } from "@/lib/schema";
+
+// Landing creada en la fase 3 de la reorganización (2026-12-20).
+// Datos verificados contra context/products_modules.md y context/pricing.md.
+const PATH = "/integraciones/api";
+const PUBLISHED = "2026-12-20";
+const UPDATED = "2026-12-20";
+
+const faqs = [
+  {
+    "q": "¿Drenpos tiene API?",
+    "a": "Sí. Una API REST pública en https://rest.drenpos.com/v1, con portal para desarrolladores, referencia interactiva y ejemplos en curl, JavaScript, Python y PHP. Se lanzó en noviembre de 2026 y hoy es de solo lectura."
+  },
+  {
+    "q": "¿Qué datos se pueden leer?",
+    "a": "La empresa y los permisos de la clave, clientes y proveedores, artículos, el stock de un artículo por almacén, el detalle de una factura de venta y los envíos con su seguimiento y su etiqueta, tanto de agencia como de reparto propio."
+  },
+  {
+    "q": "¿Se pueden crear pedidos por la API?",
+    "a": "Todavía no. Crear pedidos y otras escrituras, los webhooks y OAuth están en las siguientes fases, sin fecha cerrada. Para traer pedidos de una tienda online existen los conectores de WooCommerce y Faire."
+  },
+  {
+    "q": "¿Es segura?",
+    "a": "Cada clave pertenece a un usuario y lleva sus permisos, admite caducidad e IPs permitidas y se revoca al momento. La empresa sale de la clave, así que nunca se pueden pedir datos de otra empresa. Drenpos solo guarda una huella cifrada de la clave."
+  },
+  {
+    "q": "¿Qué pasa si me paso de llamadas?",
+    "a": "La API responde «espera» y el resto del sistema sigue funcionando. No hay cobros por exceso: al llegar al tope del mes se para hasta el mes siguiente o hasta que subes de nivel."
+  },
+  {
+    "q": "¿Cuánto cuesta?",
+    "a": "La Básica va incluida en cualquier plan de pago. Pro cuesta [[p:api_pro]] al mes sin IVA y Empresa [[p:api_empresa]]; hoy los activa el equipo a mano."
+  }
+];
+
+const datos = {
+  "etiqueta": "API pública",
+  "h1Destacado": "API pública de Drenpos:",
+  "h1Resto": "tus datos en tu web, tu app o tu Power BI",
+  "lead": "Una API REST para que tu informático o tu proveedor de software lean clientes, artículos, stock, facturas y envíos desde sus programas. Cada clave lleva los permisos de su usuario y nunca puede ver datos de otra empresa.",
+  "checks": [
+    "Básica incluida",
+    "Claves por usuario",
+    "Solo lectura, por ahora"
+  ],
+  "mock": {
+    "titulo": "GET /v1/stock",
+    "subtitulo": "Ejemplo con datos inventados",
+    "lineas": [
+      {
+        "l": "Almacén central",
+        "r": "128 ud",
+        "nota": "Artículo 00451 · Silla de paseo"
+      },
+      {
+        "l": "Tienda Centro",
+        "r": "6 ud"
+      },
+      {
+        "l": "Clave «web-tienda»",
+        "r": "200 OK",
+        "nota": "Permiso: solo artículos y stock"
+      }
+    ],
+    "pie": "Ejemplo ilustrativo con datos inventados."
+  },
+  "definicion": {
+    "h2": "¿Qué es la API pública de Drenpos?",
+    "capsula": "Es una puerta de acceso para que otros programas lean los datos de Drenpos sin exportar ficheros. Funciona con peticiones HTTP a una dirección única, rest.drenpos.com/v1, y devuelve los datos en JSON. Sirve para que una tienda online enseñe el stock, una app muestre el estado de un envío o un Power BI cruce las ventas sin teclear nada.",
+    "tarjetas": [
+      {
+        "title": "Contactos",
+        "body": "Clientes y proveedores, con búsqueda y ficha."
+      },
+      {
+        "title": "Artículos y stock",
+        "body": "Listado, ficha y existencias por almacén."
+      },
+      {
+        "title": "Facturas",
+        "body": "El detalle de una factura de venta por su número interno."
+      },
+      {
+        "title": "Envíos",
+        "body": "Listado, bultos, seguimiento y etiqueta, de agencia o propios."
+      }
+    ]
+  },
+  "pasos": {
+    "h2": "¿Cómo se empieza a usar la API?",
+    "capsula": "Primero se activa el módulo, porque ninguna empresa tiene la API abierta sin haberlo decidido. Después, quien tenga el permiso «Gestionar claves de API» crea una clave en Integraciones › API, elige sus permisos y, si quiere, su caducidad y las IPs desde las que se puede usar. La clave se enseña una sola vez y se usa en cada petición.",
+    "items": [
+      {
+        "title": "Activa la API",
+        "body": "La Básica va incluida en cualquier plan de pago, pero hay que activarla. Pro y Empresa los activa el equipo."
+      },
+      {
+        "title": "Crea una clave",
+        "body": "En Integraciones › API. Lleva los permisos de su usuario más los de la propia clave, por ejemplo, solo contactos."
+      },
+      {
+        "title": "Limítala",
+        "body": "Caducidad, IPs permitidas y revocación al momento. Se ve el último uso de cada clave."
+      },
+      {
+        "title": "Haz la primera llamada",
+        "body": "El portal para desarrolladores trae la referencia interactiva, guías y ejemplos en curl, JavaScript, Python y PHP."
+      }
+    ]
+  },
+  "bloques": {
+    "h2": "¿Cómo protege la API los datos de tu empresa?",
+    "capsula": "La empresa sale de la clave y de nada más: si una petición intenta indicar otra empresa, se rechaza. Cada clave lleva los permisos de su usuario, así quien no ve costes tampoco los ve por la API. Drenpos solo guarda una huella cifrada de la clave, que ni el equipo de Drenpos puede leer. Hay límites de uso por clave y por empresa y registro de cada llamada.",
+    "items": [
+      {
+        "tag": "Seguridad",
+        "title": "Claves que no se pueden robar del servidor",
+        "body": "La clave se enseña una vez y no se guarda en claro.",
+        "bullets": [
+          "Permisos del usuario más los de la clave",
+          "Caducidad e IPs permitidas",
+          "Revocación al momento",
+          "Registro de cada llamada"
+        ]
+      },
+      {
+        "tag": "Límites",
+        "title": "Un programa mal hecho no tumba nada",
+        "body": "Límites por minuto y al mes, por clave y por empresa.",
+        "bullets": [
+          "Al pasarse, la API responde «espera»",
+          "Sin cobros por exceso",
+          "Al llegar al tope del mes, se para hasta el siguiente",
+          "O hasta subir de nivel"
+        ]
+      },
+      {
+        "tag": "Formato",
+        "title": "Fácil de programar",
+        "body": "Pensada para cualquier lenguaje que haga peticiones HTTP.",
+        "bullets": [
+          "Errores claros y siempre con el mismo formato",
+          "Paginación segura",
+          "Importes como texto para no perder céntimos",
+          "Sin SDK propio: no hace falta"
+        ]
+      }
+    ]
+  },
+  "noHace": {
+    "h2": "¿Qué no hace todavía la API?",
+    "capsula": "Hoy la API solo lee. No crea pedidos ni modifica datos, no manda avisos automáticos cuando algo cambia y no tiene inicio de sesión para apps de terceros. No hay listado de facturas: se consulta una factura concreta por su número interno. Tampoco avisa por correo al acercarse al tope del mes, y en el despliegue local de Drenpos no está disponible por ahora.",
+    "items": [
+      "Crear pedidos o modificar datos",
+      "Webhooks con avisos automáticos",
+      "OAuth para apps de terceros",
+      "Listado de facturas",
+      "Aviso por correo al acercarse al tope",
+      "Uso en el despliegue local de Drenpos"
+    ]
+  },
+  "paraQuien": {
+    "h2": "¿Para quién es la API pública?",
+    "capsula": "Para la empresa que ya tiene sus propios programas y quiere que lean de Drenpos sin exportar ficheros cada día: una web propia, una app de clientes, un Power BI, un Excel automatizado o el sistema de su central. La usa su informático o su proveedor de software, con cualquier lenguaje que haga peticiones HTTP.",
+    "items": [
+      {
+        "icon": "🌐",
+        "title": "Web o app propia",
+        "body": "Enseña el stock de cada artículo o dónde está el pedido del cliente."
+      },
+      {
+        "icon": "📊",
+        "title": "Power BI o Excel",
+        "body": "Cruza clientes, artículos y stock sin descargar ficheros."
+      },
+      {
+        "icon": "🏢",
+        "title": "Central o franquicia",
+        "body": "El sistema de la central lee el stock de cada almacén."
+      }
+    ]
+  },
+  "precio": {
+    "h2": "¿Cuánto cuesta la API pública de Drenpos?",
+    "capsula": "La API Básica no tiene coste: va incluida en cualquier plan de pago, con 10.000 llamadas al mes y tres claves. La versión Pro cuesta [[p:api_pro]] al mes sin IVA, con 100.000 llamadas y diez claves, y la Empresa [[p:api_empresa]] al mes, con un millón de llamadas y cincuenta claves. No hay cobros por exceso: al llegar al tope, se para."
+  },
+  "faqTitulo": "API pública: lo que más nos preguntan",
+  "hermanasTitulo": "Otras formas de conectar Drenpos",
+  "hermanas": [
+    {
+      "url": "/integraciones",
+      "title": "Integraciones",
+      "body": "WooCommerce, Faire, Holded y agencias de transporte."
+    },
+    {
+      "url": "/conector-mcp-ia",
+      "title": "Conector MCP",
+      "body": "Los datos del negocio en ChatGPT o Claude, sin programar."
+    },
+    {
+      "url": "/plataforma",
+      "title": "Plataforma",
+      "body": "Usuarios, permisos, seguridad y actualizaciones."
+    }
+  ],
+  "articulos": [
+    {
+      "t": "SGA o ERP con almacén: qué necesita una pyme",
+      "s": "sga-o-erp-con-almacen-que-necesita-una-pyme"
+    },
+    {
+      "t": "Desarrollo de software a medida",
+      "s": "desarrollo-de-software"
+    },
+    {
+      "t": "ERP para pymes frente a Excel",
+      "s": "erp-para-pymes-vs-excel"
+    }
+  ],
+  "estado": "Hoy es de solo lectura. Crear pedidos, los avisos automáticos (webhooks) y OAuth están en las siguientes fases, sin fecha cerrada.",
+  "tabla": {
+    "h2": "¿Qué diferencia hay entre los niveles de la API?",
+    "capsula": "Cambian las llamadas permitidas y el número de claves. Los tres niveles leen los mismos datos. La Básica va incluida en cualquier plan de pago y sirve para la mayoría de conexiones de una pyme. Pro y Empresa son para programas que consultan mucho, como una tienda online con mucho tráfico o un cuadro de mando que se refresca cada pocos minutos.",
+    "cabecera": [
+      "Nivel",
+      "Precio al mes sin IVA",
+      "Llamadas por minuto (clave / empresa)",
+      "Llamadas al mes",
+      "Claves"
+    ],
+    "filas": [
+      [
+        "Básica",
+        "Incluida",
+        "60 / 120",
+        "10.000",
+        "3"
+      ],
+      [
+        "Pro",
+        "[[p:api_pro]]",
+        "300 / 600",
+        "100.000",
+        "10"
+      ],
+      [
+        "Empresa",
+        "[[p:api_empresa]]",
+        "1.000 / 2.000",
+        "1.000.000",
+        "50"
+      ]
+    ],
+    "nota": "Pro y Empresa los activa hoy el equipo a mano; todavía no se compran desde el portal de contratación."
+  },
+  "migas": [
+    {
+      "name": "Integraciones",
+      "path": "/integraciones"
+    },
+    {
+      "name": "API pública"
+    }
+  ]
+};
+
+const jsonLd = [
+  breadcrumb([
+  {
+    "name": "Integraciones",
+    "path": "/integraciones"
+  },
+  {
+    "name": "API pública",
+    "path": "/integraciones/api"
+  }
+]),
+  softwareApp({
+  "name": "Drenpos · API pública",
+  "path": "/integraciones/api",
+  "description": "API pública REST de Drenpos en https://rest.drenpos.com/v1, de solo lectura: empresa y clave, contactos, artículos, stock por almacén, facturas de venta y envíos con seguimiento y etiqueta. Claves por usuario con los permisos de su usuario, caducidad, IPs permitidas, revocación y límites por clave y por empresa. Niveles Básica (incluida), Pro y Empresa.",
+  "featureList": [
+    "Contactos, artículos y stock por almacén",
+    "Facturas de venta por número interno",
+    "Envíos con seguimiento y etiqueta",
+    "Claves por usuario con sus permisos",
+    "Caducidad, IPs permitidas y revocación",
+    "Portal con ejemplos en curl, JavaScript, Python y PHP"
+  ]
+}),
+  faqPage(faqs),
+];
+---
+
+<Base
+  title="API pública de Drenpos"
+  meta_title="API pública de Drenpos: lee tus datos desde tus programas"
+  description="API REST de Drenpos para leer clientes, artículos, stock, facturas y envíos desde tu web, tu app o Power BI. Claves por usuario con permisos. Básica incluida."
+  canonical={abs(PATH)}
+  published_date={PUBLISHED}
+  modified_date={UPDATED}
+  author={AUTOR}
+>
+  <JsonLd data={jsonLd} />
+  <LandingModulo {...datos} faqs={faqs} published={PUBLISHED} updated={UPDATED} interes="todo" />
+</Base>

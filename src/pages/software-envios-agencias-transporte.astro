@@ -1,0 +1,291 @@
+---
+export const prerender = true;
+import Base from "@/layouts/Base.astro";
+import LandingModulo from "@/partials/LandingModulo.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { abs, AUTOR } from "@/lib/site";
+import { breadcrumb, faqPage, softwareApp } from "@/lib/schema";
+
+// Landing creada en la fase 3 de la reorganización (2026-12-20).
+// Datos verificados contra context/products_modules.md y context/pricing.md.
+const PATH = "/software-envios-agencias-transporte";
+const PUBLISHED = "2026-12-20";
+const UPDATED = "2026-12-20";
+
+const faqs = [
+  {
+    "q": "¿Con qué agencias de transporte trabaja Drenpos?",
+    "a": "Con MRW, CTT Express, UPS y DHL (Express y eCommerce). MRW y CTT Express están en producción con clientes reales; UPS y DHL están desarrolladas y su arranque se hace con el equipo cuando el cliente tiene credenciales. Además, el reparto con flota propia funciona igual que una agencia, sin credenciales."
+  },
+  {
+    "q": "¿Necesito contrato con la agencia?",
+    "a": "Sí. Drenpos usa tu cuenta con cada agencia: se conecta con las credenciales que te dan ellos y los portes los factura la agencia según tu contrato. Drenpos no cobra nada por el envío."
+  },
+  {
+    "q": "¿Puedo imprimir en una impresora térmica?",
+    "a": "Sí. Con MRW y CTT la etiqueta se descarga en ZPL para impresoras térmicas tipo Zebra, además del PDF. No hay envío directo a la impresora: se imprime desde el navegador o se manda el fichero ZPL."
+  },
+  {
+    "q": "¿Y si la agencia rechaza el envío?",
+    "a": "Queda en la cola «Necesitan revisión» del panel de envíos con el motivo. El botón «Corregir y reintentar» abre el envío para arreglar el dato y volver a generar la etiqueta. Antes de llamar a la agencia, Drenpos ya avisa de lo más habitual: teléfono que falta, código postal o peso."
+  },
+  {
+    "q": "¿Sirve para enviar a Canarias?",
+    "a": "Sí. Con MRW, para Canarias, Ceuta, Melilla, Andorra y Gibraltar el programa pide el NIF del destinatario, el tipo de mercancía y el valor declarado, y no deja crear el envío si falta algo. Con CTT se ofrece el servicio de Canarias o Baleares según el destino."
+  },
+  {
+    "q": "¿Cuánto cuesta?",
+    "a": "El módulo no tiene coste aparte. Pagas tu plan de Drenpos, desde [[p:facturacion]] al mes sin IVA, y los portes a tu agencia. Para preparar pedidos con pistola hace falta el plan Almacén, de [[p:almacen]] al mes."
+  }
+];
+
+const datos = {
+  "etiqueta": "Agencias de transporte",
+  "h1Destacado": "Envíos con agencia",
+  "h1Resto": "desde el albarán: etiqueta, seguimiento y reparto propio",
+  "lead": "El pedido se prepara, el albarán sale con peso y bultos calculados y el envío se crea en la pestaña «Envío» con la agencia de ese cliente. La etiqueta se imprime en el momento y el seguimiento vuelve solo.",
+  "checks": [
+    "MRW, CTT Express, UPS y DHL",
+    "Sin coste aparte",
+    "También reparto propio"
+  ],
+  "mock": {
+    "titulo": "Envíos de hoy",
+    "subtitulo": "Ejemplo con datos inventados",
+    "lineas": [
+      {
+        "l": "ALB-1042 · Sevilla",
+        "r": "CTT · En reparto",
+        "nota": "2 bultos · 14,5 kg"
+      },
+      {
+        "l": "ALB-1043 · Tenerife",
+        "r": "MRW · Admitido",
+        "nota": "NIF y valor declarado comprobados"
+      },
+      {
+        "l": "ALB-1044 · Lisboa",
+        "r": "Revisar",
+        "nota": "Falta el móvil del destinatario"
+      }
+    ],
+    "pie": "Ejemplo ilustrativo con datos inventados."
+  },
+  "definicion": {
+    "h2": "¿Qué es un programa de envíos con agencias?",
+    "capsula": "Es la parte del programa de gestión que crea el envío con la agencia de transporte sin entrar en su web. En Drenpos sale del albarán de venta: origen, destino, bultos, peso y volumen ya vienen puestos, se elige el servicio y se imprime la etiqueta. El número de seguimiento queda en el propio albarán y el estado se actualiza solo, así nadie vuelve a teclear la dirección del cliente.",
+    "tarjetas": [
+      {
+        "title": "Desde el albarán",
+        "body": "Pestaña «Envío» con origen, destino, bultos, peso y volumen calculados."
+      },
+      {
+        "title": "Cuatro agencias",
+        "body": "MRW, CTT Express, UPS y DHL, cada una con sus credenciales."
+      },
+      {
+        "title": "Panel de envíos",
+        "body": "Todo lo que ha salido, con filtros y la cola de lo que hay que revisar."
+      },
+      {
+        "title": "Reparto propio",
+        "body": "Furgoneta propia con hoja de ruta, etiqueta por bulto y hoja de entrega."
+      }
+    ]
+  },
+  "pasos": {
+    "h2": "¿Cómo se crea un envío en Drenpos?",
+    "capsula": "En cuatro pasos. Se conecta la cuenta de la agencia con las credenciales que da la propia agencia y se prueba la conexión. Al preparar el pedido, el albarán calcula bultos, peso y volumen con las medidas de los artículos. En la pestaña «Envío» se elige el servicio y se crea el envío. La etiqueta sale en PDF o ZPL y el seguimiento se actualiza solo en el panel.",
+    "items": [
+      {
+        "title": "Conecta tu cuenta",
+        "body": "Desde Integraciones › Agencias de transporte, con las credenciales de tu contrato y un botón de prueba. La agencia por defecto cuelga del transportista del cliente."
+      },
+      {
+        "title": "Prepara el pedido",
+        "body": "Con la pistola o el móvil. El albarán ya trae peso, bultos y volumen calculados desde las medidas de cada artículo, y se pueden corregir."
+      },
+      {
+        "title": "Crea el envío",
+        "body": "Servicio, reembolso, valor declarado y observaciones. Antes de llamar a la agencia, Drenpos avisa de lo que va a fallar: teléfono que falta, destino sin cobertura o código postal mal puesto."
+      },
+      {
+        "title": "Imprime y sigue",
+        "body": "Etiqueta en PDF o en ZPL para impresora térmica. El estado vuelve solo y los envíos con problemas salen en la cola «Necesitan revisión»."
+      }
+    ]
+  },
+  "bloques": {
+    "h2": "¿Qué hace cada agencia en Drenpos?",
+    "capsula": "Cada agencia tiene su integración con lo que su servicio permite. MRW y CTT Express están en producción con clientes reales y son las más completas: servicios contratados, entrega en punto, reembolso, avisos al destinatario y etiqueta térmica. UPS y DHL están desarrolladas y su arranque se confirma con cada cliente cuando hay credenciales. El reparto con flota propia funciona igual, sin credenciales y con los estados marcados a mano.",
+    "items": [
+      {
+        "tag": "MRW",
+        "title": "Nacional y con aduana de Canarias",
+        "body": "Todos los servicios que tenga contratados el abonado.",
+        "bullets": [
+          "Entrega en sábado, a las 8:30 o en franja horaria",
+          "Entrega en punto MRW con buscador",
+          "Canarias, Ceuta, Melilla, Andorra y Gibraltar: pide NIF y valor declarado antes de crear el envío",
+          "Modificar y anular desde el albarán",
+          "Etiqueta en PDF o ZPL"
+        ]
+      },
+      {
+        "tag": "CTT Express",
+        "title": "Sobre su API nueva",
+        "body": "Solo ofrece los servicios que CTT admite para ese destino y esos bultos.",
+        "bullets": [
+          "Calendario de recogida con los festivos de CTT",
+          "Entrega en punto CTT y contra reembolso",
+          "Envíos internacionales con datos de aduana",
+          "Gestionar un envío en camino: cambiar dirección o fecha",
+          "Prueba de entrega firmada en PDF"
+        ]
+      },
+      {
+        "tag": "UPS y DHL",
+        "title": "Para exportar",
+        "body": "Desarrolladas; el arranque se hace acompañado por el equipo.",
+        "bullets": [
+          "DHL Express y DHL eCommerce",
+          "Con UPS, factura comercial de exportación sin papel",
+          "Adjuntar PDF al envío con UPS",
+          "Mismo panel y misma pestaña que el resto"
+        ]
+      },
+      {
+        "tag": "Reparto propio",
+        "title": "Tus furgonetas, sin credenciales",
+        "body": "Se activa en un paso y se trabaja como con una agencia.",
+        "bullets": [
+          "Conductor y vehículo del albarán",
+          "Etiqueta Drenpos por bulto («bulto 2 de 5»)",
+          "Hoja de ruta, carta de porte y hoja de entrega",
+          "Estados a mano: En reparto, Entregado o Incidencia",
+          "El DeCA sale del mismo albarán"
+        ]
+      }
+    ]
+  },
+  "noHace": {
+    "h2": "¿Qué no hace el módulo de envíos?",
+    "capsula": "No planifica rutas de reparto con varias paradas ni sigue las furgonetas por GPS. No hay app para el conductor: en reparto propio los estados se marcan a mano. No hace cierre diario ni manifiesto de agencia. Las gestiones con el envío en camino y la prueba de entrega existen hoy con CTT; con las demás se hacen en su web. Tampoco imprime directo a la impresora.",
+    "items": [
+      "Rutas con varias paradas ni GPS de furgonetas",
+      "App de reparto para el conductor",
+      "Cierre diario o manifiesto de agencia",
+      "Gestionar un envío en camino fuera de CTT",
+      "Seguimiento automático de MRW si MRW no activa su servicio de tracking en la cuenta",
+      "Anular desde la API en DHL eCommerce"
+    ]
+  },
+  "paraQuien": {
+    "h2": "¿Para quién es el módulo de envíos?",
+    "capsula": "Para empresas que preparan pedidos y los mandan cada día: tiendas online, distribuidores, mayoristas y marcas que venden a tiendas. También para quien reparte con sus furgonetas en su provincia y manda lo lejano con agencia, porque los dos casos se llevan en el mismo panel y salen del mismo albarán.",
+    "items": [
+      {
+        "icon": "🛒",
+        "title": "Tienda online",
+        "body": "Pedidos de WooCommerce o Faire que se preparan con pistola y salen con la etiqueta de la agencia."
+      },
+      {
+        "icon": "🚚",
+        "title": "Distribuidor",
+        "body": "Reparto propio en la provincia y CTT o MRW para Baleares, Canarias o Portugal."
+      },
+      {
+        "icon": "📦",
+        "title": "Marca que exporta",
+        "body": "UPS o DHL con la factura comercial de exportación generada desde el envío."
+      }
+    ]
+  },
+  "precio": {
+    "h2": "¿Cuánto cuesta enviar con agencias desde Drenpos?",
+    "capsula": "El módulo de agencias de transporte no tiene coste aparte y trae todas las agencias incluidas. Los portes los cobra cada agencia según tu contrato con ella. Para preparar pedidos con pistola y calcular pesos hace falta el plan Almacén, de [[p:almacen]] al mes sin IVA; con el plan Facturación, de [[p:facturacion]], también se crea el envío desde el albarán."
+  },
+  "faqTitulo": "Envíos con agencias: lo que más nos preguntan",
+  "hermanasTitulo": "Antes y después del envío",
+  "hermanas": [
+    {
+      "url": "/software-preparacion-pedidos-picking",
+      "title": "Preparación de pedidos",
+      "body": "Picking con PDA y oleadas antes de crear el envío."
+    },
+    {
+      "url": "/documento-control-transporte-deca",
+      "title": "DeCA desde el albarán",
+      "body": "El documento de control del transporte, en el mismo albarán."
+    },
+    {
+      "url": "/integraciones",
+      "title": "Integraciones",
+      "body": "Pedidos de WooCommerce, Faire y Holded que salen con su seguimiento."
+    }
+  ],
+  "articulos": [
+    {
+      "t": "Preparación de pedidos en el almacén",
+      "s": "preparacion-de-pedidos-picking-almacen"
+    },
+    {
+      "t": "Cómo generar el DeCA desde el albarán",
+      "s": "como-generar-deca-desde-albaran"
+    },
+    {
+      "t": "Distribuidor de bebidas: cajas, palets y formatos",
+      "s": "software-distribuidor-bebidas-cajas-palets-formatos"
+    }
+  ],
+  "migas": [
+    {
+      "name": "Funcionalidades",
+      "path": "/funcionalidades"
+    },
+    {
+      "name": "Envíos con agencias"
+    }
+  ]
+};
+
+const jsonLd = [
+  breadcrumb([
+  {
+    "name": "Funcionalidades",
+    "path": "/funcionalidades"
+  },
+  {
+    "name": "Envíos con agencias",
+    "path": "/software-envios-agencias-transporte"
+  }
+]),
+  softwareApp({
+  "name": "Drenpos · Envíos con agencias de transporte",
+  "path": "/software-envios-agencias-transporte",
+  "description": "Módulo de agencias de transporte de Drenpos: el envío se crea desde el albarán de venta o desde la preparación, con origen, destino, bultos, peso y volumen ya calculados. Etiqueta en PDF o ZPL, seguimiento, panel de envíos con cola de revisión y acciones masivas, y reparto propio con hoja de ruta, carta de porte y hoja de entrega. Agencias: MRW, CTT Express, UPS y DHL. Sin coste aparte; los portes los cobra cada agencia.",
+  "featureList": [
+    "Envío desde el albarán o la preparación",
+    "MRW, CTT Express, UPS y DHL",
+    "Etiqueta en PDF o ZPL para impresora térmica",
+    "Panel de envíos con cola «Necesitan revisión»",
+    "Reparto propio con hoja de ruta y hoja de entrega",
+    "Seguimiento automático y estados en español"
+  ]
+}),
+  faqPage(faqs),
+];
+---
+
+<Base
+  title="Envíos con agencias de transporte · Drenpos"
+  meta_title="Programa de envíos con MRW, CTT, UPS y DHL | Drenpos"
+  description="Crea el envío con MRW, CTT Express, UPS o DHL desde el albarán: etiqueta, seguimiento y panel de envíos, también para tu reparto propio. Sin coste extra."
+  canonical={abs(PATH)}
+  published_date={PUBLISHED}
+  modified_date={UPDATED}
+  author={AUTOR}
+>
+  <JsonLd data={jsonLd} />
+  <LandingModulo {...datos} faqs={faqs} published={PUBLISHED} updated={UPDATED} interes="almacen" />
+</Base>

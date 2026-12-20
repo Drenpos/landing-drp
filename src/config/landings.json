@@ -55,6 +55,7 @@
         "ruta": "/soluciones"
       },
       "rutas": [
+        "/software-distribuidoras",
         "/software-tienda-recambios",
         "/software-tienda-ropa",
         "/software-almacen-tienda",
@@ -62,7 +63,8 @@
         "/software-produccion-fabricacion",
         "/software-almacen-frigorifico",
         "/software-alquiler-huecos-palet",
-        "/software-partes-trabajo-sat"
+        "/software-partes-trabajo-sat",
+        "/software-serigrafia-rotulacion"
       ]
     }
   ],
@@ -355,6 +357,81 @@
       "ruta": "/soluciones",
       "titulo": "Soluciones por tipo de empresa",
       "llms": "Por dónde empezar según el tipo de empresa: tiendas, bares, fabricación, logística y servicios técnicos"
+    },
+    {
+      "ruta": "/software-envios-agencias-transporte",
+      "titulo": "Envíos con agencias de transporte",
+      "menu": "Envíos y agencias",
+      "grupo": "almacen",
+      "llms": "Envíos con MRW, CTT Express, UPS y DHL desde el albarán: etiqueta, seguimiento, panel de envíos y reparto propio con hoja de ruta. Sin coste; los portes los cobra cada agencia",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/integraciones/envio-con-agencia",
+        "titulo": "Envío con agencia desde el albarán"
+      }
+    },
+    {
+      "ruta": "/software-facturacion",
+      "titulo": "Programa de facturación",
+      "menu": "Facturación y cobros",
+      "grupo": "ventas",
+      "llms": "Programa de facturación para pymes y autónomos: presupuesto, pedido, albarán y factura con Verifactu, remesas SEPA, Facturae y FACe, OCR de facturas de proveedor y exportación a A3",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/financiero/facturas-de-venta",
+        "titulo": "Facturas de venta"
+      }
+    },
+    {
+      "ruta": "/integraciones",
+      "titulo": "Integraciones",
+      "menu": "Integraciones",
+      "grupo": "conecta",
+      "llms": "Conectores con WooCommerce, Faire y Holded, agencias de transporte, API pública de solo lectura, conector MCP para asistentes de IA y conectores a medida. Multicanal con Drenpos como única fuente de stock y precios",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/integraciones/primeros-pasos",
+        "titulo": "Primeros pasos con las integraciones"
+      }
+    },
+    {
+      "ruta": "/integraciones/api",
+      "titulo": "API pública de Drenpos",
+      "menu": "API pública",
+      "grupo": "conecta",
+      "llms": "API REST de solo lectura en rest.drenpos.com/v1: contactos, artículos, stock por almacén, facturas de venta y envíos. Claves por usuario con permisos, caducidad e IPs. Básica incluida; Pro [[p:api_pro]] y Empresa [[p:api_empresa]] al mes",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/integraciones/api-publica",
+        "titulo": "API pública"
+      }
+    },
+    {
+      "ruta": "/software-serigrafia-rotulacion",
+      "titulo": "Programa para serigrafía y rotulación",
+      "menu": "Serigrafía y rotulación",
+      "grupo": "servicios",
+      "llms": "Calculadora de rotulación por m², perímetro u horas, órdenes de serigrafía textil con tallas, marcajes, nombres y dorsales, reserva y compra de prendas, taller en tableta y entregas parciales. Módulo de [[p:serigrafia]]/mes; incluido en Producción",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/serigrafia-rotulacion/primeros-pasos",
+        "titulo": "Primeros pasos con serigrafía y rotulación"
+      }
+    },
+    {
+      "ruta": "/software-distribuidoras",
+      "titulo": "Programa para distribuidoras y mayoristas",
+      "llms": "Programa para distribuidoras y mayoristas: formatos de venta por unidad, caja y palet, tarifas por cliente y tramos, portal B2B de pedidos, comerciales con cartera, picking por oleadas, reparto propio y agencias, DeCA y remesas SEPA",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/inventario/preparacion-de-pedidos",
+        "titulo": "Preparación de pedidos"
+      }
+    },
+    {
+      "ruta": "/plataforma",
+      "titulo": "Plataforma Drenpos",
+      "menu": "Plataforma y seguridad",
+      "grupo": "conecta",
+      "llms": "La base común de Drenpos: usuarios, grupos y permisos granulares con plantillas por rol, licencias, verificación en dos pasos, sesiones, panel de inicio personalizable, importación desde Excel, archivos en la nube y actualizaciones sin cortes",
+      "ayuda": {
+        "url": "https://docs.drenpos.com/docs/configuracion-y-usuarios/permisos",
+        "titulo": "Usuarios y permisos"
+      }
     }
   ],
   "nombresSector": {
@@ -362,6 +439,8 @@
     "/software-produccion-fabricacion": "Fabricación y obradores",
     "/software-almacen-frigorifico": "Almacén frigorífico y congelados",
     "/software-alquiler-huecos-palet": "Logística y depósito (3PL)",
-    "/software-partes-trabajo-sat": "Servicios técnicos y SAT"
+    "/software-partes-trabajo-sat": "Servicios técnicos y SAT",
+    "/software-distribuidoras": "Distribuidoras y mayoristas",
+    "/software-serigrafia-rotulacion": "Serigrafía y rotulación"
   }
 }

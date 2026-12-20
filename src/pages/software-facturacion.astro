@@ -1,0 +1,287 @@
+---
+export const prerender = true;
+import Base from "@/layouts/Base.astro";
+import LandingModulo from "@/partials/LandingModulo.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { abs, AUTOR } from "@/lib/site";
+import { breadcrumb, faqPage, softwareApp } from "@/lib/schema";
+
+// Landing creada en la fase 3 de la reorganización (2026-12-20).
+// Datos verificados contra context/products_modules.md y context/pricing.md.
+const PATH = "/software-facturacion";
+const PUBLISHED = "2026-12-20";
+const UPDATED = "2026-12-20";
+
+const faqs = [
+  {
+    "q": "¿El programa de facturación cumple con Verifactu?",
+    "a": "Sí. Cada factura sale con su huella encadenada y el código QR que se comprueba en la web de la AEAT, sin configurar nada. La obligación de Verifactu se aplaza al 6 de octubre de 2028, pero el programa ya lo hace hoy."
+  },
+  {
+    "q": "¿Puedo hacer una factura con varios albaranes?",
+    "a": "Sí. Se seleccionan los albaranes del cliente y se copian a una sola factura. La factura guarda qué albaranes incluye y desde el árbol de referencias se llega a cada uno."
+  },
+  {
+    "q": "¿Hace remesas SEPA?",
+    "a": "Sí. La remesa enseña qué facturas están listas para cobrar y por qué no lo están las demás (falta IBAN, falta mandato, mandato caducado o falta el ID de acreedor de la empresa), con enlace para arreglarlo. Genera el XML para subirlo al banco."
+  },
+  {
+    "q": "¿Sirve para facturar a la Administración?",
+    "a": "Sí. Genera la Facturae en la versión 3.2.x, comprueba el esquema oficial antes de crearla y la sube a FACe desde el programa, con los códigos DIR3 del organismo. Vale para empresas y para autónomos."
+  },
+  {
+    "q": "¿Mi gestoría puede seguir con su programa?",
+    "a": "Sí. Drenpos no lleva la contabilidad: entrega un paquete con las facturas y un Excel resumen, y exporta las facturas al fichero SUENLACE.DAT que importan a3ASESOR, a3ERP y a3innuva. Solo exporta facturas, no cobros ni pagos."
+  },
+  {
+    "q": "¿Cuánto cuesta?",
+    "a": "El plan Facturación cuesta [[p:facturacion]] al mes sin IVA, sin permanencia. Si además necesitas controlar stock, el plan Almacén cuesta [[p:almacen]] al mes e incluye todo lo de Facturación."
+  }
+];
+
+const datos = {
+  "etiqueta": "Facturación y cobros",
+  "h1Destacado": "Programa de facturación",
+  "h1Resto": "con Verifactu, cobros SEPA y la gestoría al día",
+  "lead": "Del presupuesto a la factura sin volver a teclear: cada documento arrastra al siguiente. Cobras por remesa SEPA, recibes las facturas de proveedor leídas desde el correo y a final de mes le das a la gestoría su fichero para A3.",
+  "checks": [
+    "Verifactu incluido",
+    "Remesas SEPA",
+    "Exportación a A3"
+  ],
+  "mock": {
+    "titulo": "Factura F26-0412",
+    "subtitulo": "Ejemplo con datos inventados",
+    "lineas": [
+      {
+        "l": "Desde ALB-0388 y ALB-0391",
+        "r": "1.240,00 €",
+        "nota": "Base imponible"
+      },
+      {
+        "l": "IVA 21 %",
+        "r": "260,40 €"
+      },
+      {
+        "l": "Total · remesa SEPA",
+        "r": "1.500,40 €",
+        "nota": "Lista para cobrar · QR Verifactu"
+      }
+    ],
+    "pie": "Ejemplo ilustrativo con datos inventados."
+  },
+  "definicion": {
+    "h2": "¿Qué es un programa de facturación?",
+    "capsula": "Es el programa que emite presupuestos, albaranes y facturas con su numeración, sus impuestos y su registro fiscal, y lleva lo que queda por cobrar. En Drenpos es el módulo Financiero: cada documento arrastra al siguiente, varias entregas se juntan en una factura, cada factura sale con su registro Verifactu y los cobros domiciliados se mandan al banco en una remesa SEPA.",
+    "tarjetas": [
+      {
+        "title": "Documentos enlazados",
+        "body": "Oferta, pedido, albarán y factura, con el árbol de referencias."
+      },
+      {
+        "title": "Verifactu",
+        "body": "Cada factura con su huella encadenada y el QR que se comprueba en la AEAT."
+      },
+      {
+        "title": "Cobros",
+        "body": "Remesas SEPA que dicen qué factura está lista y qué le falta a las demás."
+      },
+      {
+        "title": "Gestoría",
+        "body": "Fichero para A3, paquete con las facturas y modelo 347."
+      }
+    ]
+  },
+  "pasos": {
+    "h2": "¿Cómo se factura en Drenpos?",
+    "capsula": "Se parte de una oferta o de un pedido y se copia al siguiente documento con un clic: el pedido pasa a albarán y uno o varios albaranes pasan a una sola factura, que guarda qué albaranes incluye. La factura sale con su registro Verifactu y se envía por correo o WhatsApp. Si se cobra domiciliada, entra en la remesa SEPA del mes y se sube el XML al banco.",
+    "items": [
+      {
+        "title": "Presupuesto o pedido",
+        "body": "Líneas por código de barras o a mano, descuento por línea y global, gastos y suplidos sin descuento y unidades de medida (unidades o cajas)."
+      },
+      {
+        "title": "Albarán",
+        "body": "Con su transportista, peso y DeCA si lleva mercancía por carretera con un transportista contratado."
+      },
+      {
+        "title": "Factura",
+        "body": "Copiar de uno o varios albaranes. Normal, simplificada o rectificativa, con series que se renuevan cada 1 de enero."
+      },
+      {
+        "title": "Cobro",
+        "body": "En efectivo, tarjeta o mixto al momento, o en la remesa SEPA con primer cobro o recurrente decidido por el mandato."
+      }
+    ]
+  },
+  "bloques": {
+    "h2": "¿Qué incluye la facturación de Drenpos?",
+    "capsula": "Incluye el circuito de ventas y de compras completo, la tesorería, la factura electrónica para la Administración y lo que necesita la gestoría. Las facturas de proveedor no hace falta teclearlas: se leen de una foto, de un PDF o directamente del buzón de correo, y una persona las revisa antes de registrarlas. Todo va en el plan Facturación, el más sencillo de Drenpos.",
+    "items": [
+      {
+        "tag": "Ventas",
+        "title": "Del presupuesto a la factura",
+        "body": "La información viaja entre documentos sin teclearla dos veces.",
+        "bullets": [
+          "Varios albaranes en una factura",
+          "Documentos recurrentes programados",
+          "Envío por correo o WhatsApp",
+          "Tarifas por cliente, por tramos y sobre coste"
+        ]
+      },
+      {
+        "tag": "Compras",
+        "title": "Facturas de proveedor leídas solas",
+        "body": "OCR desde foto, PDF o el correo de administración.",
+        "bullets": [
+          "Buzón de Outlook o IMAP leído cada pocos minutos",
+          "Comprueba que líneas, IVA y totales cuadran",
+          "Crea el proveedor si no existe",
+          "Siempre pasa por revisión: avisa, no bloquea"
+        ]
+      },
+      {
+        "tag": "Cobros",
+        "title": "Remesas SEPA sin sorpresas",
+        "body": "Cada factura dice si está lista o por qué no.",
+        "bullets": [
+          "Falta IBAN, falta mandato o mandato caducado",
+          "FRST o RCUR según el mandato",
+          "Fecha de cobro elegible",
+          "XML listo para el banco"
+        ]
+      },
+      {
+        "tag": "Fiscal",
+        "title": "Administración y gestoría",
+        "body": "Lo que piden Hacienda, las administraciones y tu asesor.",
+        "bullets": [
+          "Verifactu con QR",
+          "Facturae 3.2.x y envío a FACe",
+          "Modelo 347 y paquete para la gestoría",
+          "Fichero SUENLACE.DAT para A3"
+        ]
+      }
+    ]
+  },
+  "noHace": {
+    "h2": "¿Qué no hace el programa de facturación?",
+    "capsula": "Drenpos no es un programa de contabilidad: no lleva el libro diario ni presenta impuestos. Entrega a la gestoría las facturas en un paquete y en el formato de enlace contable de A3, que solo incluye facturas, no cobros, pagos ni vencimientos. El OCR no registra nada sin que una persona lo revise, y no lee el texto del cuerpo del correo ni ficheros Excel o XML.",
+    "items": [
+      "Contabilidad, libro diario ni presentación de impuestos",
+      "Exportar cobros, pagos o vencimientos a A3",
+      "Enlace contable con ContaSol o Sage",
+      "DUA, criterio de caja ni IGIC o IPSI en la exportación a A3",
+      "Registrar facturas de proveedor sin revisión"
+    ]
+  },
+  "paraQuien": {
+    "h2": "¿Para quién es este programa de facturación?",
+    "capsula": "Para autónomos y pequeñas empresas que facturan cada mes y quieren dejar Excel o un programa antiguo sin perder el control de lo que cobran. Sirve igual a quien vende servicios que a quien entrega mercancía con albarán, y crece con almacén, TPV o producción cuando hace falta, sin cambiar de programa.",
+    "items": [
+      {
+        "icon": "🧾",
+        "title": "Autónomo o micropyme",
+        "body": "Presupuestos, facturas con Verifactu y la gestoría resuelta, con dos usuarios incluidos."
+      },
+      {
+        "icon": "🏭",
+        "title": "Mayorista con domiciliaciones",
+        "body": "Facturas de todos los albaranes del mes y una remesa SEPA al banco."
+      },
+      {
+        "icon": "🏛️",
+        "title": "Proveedor de la Administración",
+        "body": "Facturae validada y subida a FACe sin salir del programa."
+      }
+    ]
+  },
+  "precio": {
+    "h2": "¿Cuánto cuesta el programa de facturación de Drenpos?",
+    "capsula": "El plan Facturación cuesta [[p:facturacion]] al mes sin IVA, con dos usuarios y tres personas que fichan. Incluye Verifactu, remesas SEPA, Facturae, el DeCA desde el albarán, la exportación a A3 y un cupo mensual de lectura de facturas de proveedor. Pagando el año hay un [[n:anual_descuento]] % de descuento y no hay permanencia."
+  },
+  "faqTitulo": "Programa de facturación: lo que más nos preguntan",
+  "hermanasTitulo": "La factura, junto al resto del negocio",
+  "hermanas": [
+    {
+      "url": "/software-verifactu",
+      "title": "Verifactu",
+      "body": "Qué exige la norma, plazos y cómo lo resuelve Drenpos."
+    },
+    {
+      "url": "/documento-control-transporte-deca",
+      "title": "DeCA",
+      "body": "El documento de control del transporte desde el albarán."
+    },
+    {
+      "url": "/software-portal-b2b-pedidos",
+      "title": "Portal B2B de pedidos",
+      "body": "Los clientes piden solos y el pedido acaba en factura."
+    }
+  ],
+  "articulos": [
+    {
+      "t": "Remesas SEPA para cobros domiciliados",
+      "s": "remesas-sepa-cobros-domiciliados-pyme"
+    },
+    {
+      "t": "Exportar facturas a A3 con SUENLACE",
+      "s": "exportar-facturas-a3-suenlace"
+    },
+    {
+      "t": "Enviar facturas por WhatsApp",
+      "s": "enviar-facturas-por-whatsapp-automaticamente"
+    }
+  ],
+  "migas": [
+    {
+      "name": "Funcionalidades",
+      "path": "/funcionalidades"
+    },
+    {
+      "name": "Programa de facturación"
+    }
+  ]
+};
+
+const jsonLd = [
+  breadcrumb([
+  {
+    "name": "Funcionalidades",
+    "path": "/funcionalidades"
+  },
+  {
+    "name": "Programa de facturación",
+    "path": "/software-facturacion"
+  }
+]),
+  softwareApp({
+  "name": "Drenpos · Programa de facturación",
+  "path": "/software-facturacion",
+  "description": "Módulo Financiero de Drenpos: oferta, pedido, albarán y factura con la información arrastrada entre documentos, facturas rectificativas y simplificadas, Verifactu con QR, remesas SEPA, Facturae y FACe, OCR de facturas de proveedor también desde el correo, envío por correo y WhatsApp, modelo 347, paquete para la gestoría y exportación a A3 (SUENLACE.DAT).",
+  "featureList": [
+    "Oferta, pedido, albarán y factura enlazados",
+    "Verifactu con QR en cada factura",
+    "Remesas SEPA que dicen qué factura está lista",
+    "Facturae 3.2.x y envío a FACe",
+    "OCR de facturas de proveedor, también desde el correo",
+    "Exportación a A3 y paquete para la gestoría"
+  ],
+  "plan": "facturacion"
+}),
+  faqPage(faqs),
+];
+---
+
+<Base
+  title="Programa de facturación · Drenpos"
+  meta_title="Programa de facturación para pymes y autónomos | Drenpos"
+  description="Programa de facturación en la nube: presupuestos, albaranes y facturas con Verifactu, remesas SEPA, Facturae, OCR de proveedores y exportación a A3."
+  canonical={abs(PATH)}
+  published_date={PUBLISHED}
+  modified_date={UPDATED}
+  author={AUTOR}
+>
+  <JsonLd data={jsonLd} />
+  <LandingModulo {...datos} faqs={faqs} published={PUBLISHED} updated={UPDATED} interes="verifactu" />
+</Base>

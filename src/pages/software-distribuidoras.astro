@@ -1,0 +1,288 @@
+---
+export const prerender = true;
+import Base from "@/layouts/Base.astro";
+import LandingModulo from "@/partials/LandingModulo.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { abs, AUTOR } from "@/lib/site";
+import { breadcrumb, faqPage, softwareApp } from "@/lib/schema";
+
+// Landing creada en la fase 3 de la reorganización (2026-12-20).
+// Datos verificados contra context/products_modules.md y context/pricing.md.
+const PATH = "/software-distribuidoras";
+const PUBLISHED = "2026-12-20";
+const UPDATED = "2026-12-20";
+
+const faqs = [
+  {
+    "q": "¿Puedo vender por cajas y descontar unidades?",
+    "a": "Sí. El artículo tiene sus formatos (unidad, caja, palet) y se vende en cualquiera de ellos. El stock se descuenta en unidades reales, con su lote y su ubicación."
+  },
+  {
+    "q": "¿Cada cliente puede tener su precio?",
+    "a": "Sí. Tarifas en cascada, tarifa asignada a cada cliente, descuentos y precios por tramos de cantidad. También hay tarifas que calculan el precio desde el coste de compra y se actualizan solas."
+  },
+  {
+    "q": "¿Mis clientes pueden hacer el pedido solos?",
+    "a": "Sí, con el portal B2B: cada cliente entra con su email, ve sus precios y pide desde el móvil. El pedido entra pendiente de aceptar, con lo que te debe a la vista. No tiene coste aparte."
+  },
+  {
+    "q": "¿Sirve si reparto con mis furgonetas?",
+    "a": "Sí. El reparto propio se trabaja como una agencia: el albarán lleva conductor y vehículo, y salen la hoja de ruta, la etiqueta por bulto y la hoja de entrega para firmar. No planifica rutas con varias paradas."
+  },
+  {
+    "q": "¿Necesito el DeCA?",
+    "a": "Si contratas un transportista para mover tu mercancía por carretera, sí. Drenpos lo genera desde el albarán con su QR, sin coste extra. Con vehículos propios no aplica."
+  },
+  {
+    "q": "¿Cuánto cuesta?",
+    "a": "El plan Almacén cuesta [[p:almacen]] al mes sin IVA. Los comerciales se añaden por [[p:comerciales]] al mes; el portal B2B y las agencias no tienen coste aparte."
+  }
+];
+
+const datos = {
+  "etiqueta": "Distribuidoras y mayoristas",
+  "h1Destacado": "Programa para distribuidoras:",
+  "h1Resto": "del pedido del cliente al reparto, con el precio de cada uno",
+  "lead": "Vendes por unidad, caja o palet y cada cliente tiene su tarifa. El pedido llega del comercial, del portal o del teléfono, se prepara por oleadas con la PDA, sale en tu furgoneta o con agencia y se cobra en la remesa del mes.",
+  "checks": [
+    "Formatos por caja y palet",
+    "Precio de cada cliente",
+    "Reparto propio y agencias"
+  ],
+  "mock": {
+    "titulo": "Pedidos para mañana",
+    "subtitulo": "Ejemplo con datos inventados",
+    "lineas": [
+      {
+        "l": "Bar La Plaza · 6 cajas",
+        "r": "Reparto propio",
+        "nota": "Ruta 2 · Furgoneta 1"
+      },
+      {
+        "l": "Supermercado Norte · 2 palets",
+        "r": "Preparando",
+        "nota": "Oleada de 4 pedidos"
+      },
+      {
+        "l": "Tienda en Palma · 3 cajas",
+        "r": "CTT Baleares",
+        "nota": "Desde el portal B2B"
+      }
+    ],
+    "pie": "Ejemplo ilustrativo con datos inventados."
+  },
+  "definicion": {
+    "h2": "¿Qué necesita un programa para distribuidoras?",
+    "capsula": "Un programa para distribuidoras tiene que vender en los formatos del almacén, unidad, caja o palet, con el precio pactado con cada cliente, y preparar muchos pedidos al día sin errores. En Drenpos los formatos y las tarifas van en el artículo y en la ficha del cliente, los pedidos se preparan escaneando y el reparto y el cobro salen de los mismos documentos.",
+    "tarjetas": [
+      {
+        "title": "Formatos",
+        "body": "Unidad, caja, palet: se vende en uno y se descuenta en unidades reales."
+      },
+      {
+        "title": "Precios",
+        "body": "Tarifa por cliente, descuentos, tramos por cantidad y tarifas sobre coste."
+      },
+      {
+        "title": "Pedidos",
+        "body": "Del comercial, del portal B2B o por teléfono, todos al mismo sitio."
+      },
+      {
+        "title": "Reparto y cobro",
+        "body": "Hoja de ruta, agencias, DeCA y remesa SEPA."
+      }
+    ]
+  },
+  "pasos": {
+    "h2": "¿Cómo trabaja una distribuidora con Drenpos?",
+    "capsula": "Los pedidos entran del comercial, del portal B2B o de la oficina, y cada uno reserva su stock. Por la mañana se preparan por oleadas con la PDA, siguiendo la ruta más corta del plano del almacén. El albarán sale con peso y bultos calculados, el DeCA si hace falta y el envío propio o de agencia. A final de mes, las facturas de los albaranes van a la remesa SEPA.",
+    "items": [
+      {
+        "title": "Entran los pedidos",
+        "body": "El comercial pide por su cartera, el cliente pide en el portal con sus precios y la oficina mete los del teléfono."
+      },
+      {
+        "title": "Preparación por oleadas",
+        "body": "La PDA dice a qué ubicación ir y en qué caja va cada unidad, hasta 6 pedidos a la vez."
+      },
+      {
+        "title": "Salida",
+        "body": "Albarán con peso y bultos, palet con su SSCC si va paletizado, hoja de ruta para la furgoneta o etiqueta de agencia."
+      },
+      {
+        "title": "Cobro",
+        "body": "Factura de todos los albaranes del cliente y remesa SEPA que dice qué factura está lista para cobrar."
+      }
+    ]
+  },
+  "bloques": {
+    "h2": "¿Qué incluye Drenpos para una distribuidora?",
+    "capsula": "Incluye el almacén completo, con lotes, caducidades, ubicaciones y palets, las tarifas de cada cliente y la propuesta de compra para reponer a tiempo. Encima se añaden los módulos que cada distribuidora necesite: comerciales con su cartera y sus comisiones, el portal B2B para que los clientes pidan solos y las agencias de transporte para lo que sale lejos.",
+    "items": [
+      {
+        "tag": "Venta",
+        "title": "El precio de cada cliente",
+        "body": "Sin listas en Excel ni precios de memoria.",
+        "bullets": [
+          "Tarifas en cascada y por cliente",
+          "Precios por tramos de cantidad",
+          "Tarifas sobre coste que siguen a la compra",
+          "Venta en unidades o en cajas de 12"
+        ]
+      },
+      {
+        "tag": "Pedidos",
+        "title": "Tres canales, un solo listado",
+        "body": "Comercial, portal B2B y oficina.",
+        "bullets": [
+          "Portal B2B con «Repetir pedido»",
+          "Cada comercial ve solo su cartera",
+          "Pedidos en espera hasta liberarlos",
+          "Riesgo del cliente al aceptar"
+        ]
+      },
+      {
+        "tag": "Almacén",
+        "title": "Preparar sin equivocarse",
+        "body": "Escaneando, con la ruta del plano.",
+        "bullets": [
+          "Oleadas de 2, 4 o 6 pedidos",
+          "Lotes, caducidad y FEFO",
+          "Palets con etiqueta SSCC",
+          "Propuesta de compra por almacén y proveedor"
+        ]
+      },
+      {
+        "tag": "Reparto",
+        "title": "Furgoneta propia o agencia",
+        "body": "Del mismo albarán.",
+        "bullets": [
+          "Hoja de ruta y hoja de entrega firmada",
+          "MRW, CTT Express, UPS y DHL",
+          "DeCA con su QR",
+          "Remesas SEPA a final de mes"
+        ]
+      }
+    ]
+  },
+  "noHace": {
+    "h2": "¿Qué no hace Drenpos en una distribuidora?",
+    "capsula": "No planifica rutas de reparto con varias paradas ni sigue las furgonetas por GPS, y no hay app de reparto para el conductor: los estados del reparto propio se marcan a mano o con el acta firmada en la tablet. El portal B2B no cobra online. Tampoco es un programa de contabilidad: entrega las facturas a la gestoría en un paquete o en el fichero de A3.",
+    "items": [
+      "Rutas de reparto con varias paradas ni GPS",
+      "App de reparto para el conductor",
+      "Pago online en el portal B2B",
+      "Contabilidad ni presentación de impuestos",
+      "Liquidar o pagar comisiones a los comerciales"
+    ]
+  },
+  "paraQuien": {
+    "h2": "¿Para qué distribuidoras es Drenpos?",
+    "capsula": "Para distribuidoras y mayoristas pequeños y medianos que reparten a bares, tiendas y talleres: bebidas, alimentación, droguería, material de oficina, recambios o suministro industrial. Sirve igual si reparten con sus furgonetas en la provincia, si mandan todo por agencia o si combinan las dos cosas, y si tienen comerciales en la calle o no.",
+    "items": [
+      {
+        "icon": "🍺",
+        "title": "Distribuidor de bebidas",
+        "body": "Cajas, barriles y palets, con envases y reparto propio a hostelería."
+      },
+      {
+        "icon": "🥫",
+        "title": "Alimentación",
+        "body": "Lotes y caducidades con FEFO y trazabilidad de cada entrega."
+      },
+      {
+        "icon": "🔩",
+        "title": "Suministro industrial",
+        "body": "Miles de referencias, tarifas por cliente y comerciales con cartera."
+      }
+    ]
+  },
+  "precio": {
+    "h2": "¿Cuánto cuesta Drenpos para una distribuidora?",
+    "capsula": "La base es el plan Almacén, de [[p:almacen]] al mes sin IVA, con tres usuarios e inventario completo: lotes, ubicaciones, picking y palets. El módulo de Comerciales cuesta [[p:comerciales]] al mes. El portal B2B y las agencias de transporte no tienen coste aparte. Pagando el año hay un [[n:anual_descuento]] % de descuento y no hay permanencia."
+  },
+  "faqTitulo": "Programa para distribuidoras: lo que más nos preguntan",
+  "hermanasTitulo": "Las piezas de una distribuidora, una a una",
+  "hermanas": [
+    {
+      "url": "/software-portal-b2b-pedidos",
+      "title": "Portal B2B de pedidos",
+      "body": "Tus clientes piden solos con sus precios."
+    },
+    {
+      "url": "/software-gestion-comerciales",
+      "title": "Comerciales",
+      "body": "Cartera cerrada y comisiones por tramos."
+    },
+    {
+      "url": "/software-envios-agencias-transporte",
+      "title": "Envíos con agencias",
+      "body": "Reparto propio y agencias desde el albarán."
+    }
+  ],
+  "articulos": [
+    {
+      "t": "Distribuidor de bebidas: cajas, palets y formatos",
+      "s": "software-distribuidor-bebidas-cajas-palets-formatos"
+    },
+    {
+      "t": "Portal B2B de pedidos para distribuidores",
+      "s": "portal-b2b-pedidos-distribuidores"
+    },
+    {
+      "t": "Comisiones de comerciales por tramos",
+      "s": "comisiones-comerciales-por-tramos-como-calcular"
+    }
+  ],
+  "migas": [
+    {
+      "name": "Soluciones",
+      "path": "/soluciones"
+    },
+    {
+      "name": "Distribuidoras y mayoristas"
+    }
+  ]
+};
+
+const jsonLd = [
+  breadcrumb([
+  {
+    "name": "Soluciones",
+    "path": "/soluciones"
+  },
+  {
+    "name": "Distribuidoras y mayoristas",
+    "path": "/software-distribuidoras"
+  }
+]),
+  softwareApp({
+  "name": "Drenpos · Programa para distribuidoras",
+  "path": "/software-distribuidoras",
+  "description": "Drenpos para distribuidoras y mayoristas: formatos de venta por unidad, caja y palet, tarifas por cliente, por tramos y sobre coste, portal B2B de pedidos, comerciales con cartera y comisiones, preparación con PDA por oleadas, palets SSCC, reparto propio con hoja de ruta y agencias, DeCA desde el albarán, propuesta de compra y remesas SEPA.",
+  "featureList": [
+    "Formatos por unidad, caja y palet",
+    "Tarifas por cliente, por tramos y sobre coste",
+    "Portal B2B de pedidos",
+    "Comerciales con cartera y comisiones",
+    "Picking por oleadas con PDA",
+    "Reparto propio, agencias y DeCA"
+  ],
+  "plan": "almacen"
+}),
+  faqPage(faqs),
+];
+---
+
+<Base
+  title="Programa para distribuidoras y mayoristas · Drenpos"
+  meta_title="Programa para distribuidoras y mayoristas | Drenpos"
+  description="Programa para distribuidoras: venta por unidad, caja o palet, precio de cada cliente, portal B2B de pedidos, picking por oleadas, reparto y cobro por SEPA."
+  canonical={abs(PATH)}
+  published_date={PUBLISHED}
+  modified_date={UPDATED}
+  author={AUTOR}
+>
+  <JsonLd data={jsonLd} />
+  <LandingModulo {...datos} faqs={faqs} published={PUBLISHED} updated={UPDATED} interes="almacen" />
+</Base>

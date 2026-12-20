@@ -1,0 +1,288 @@
+---
+export const prerender = true;
+import Base from "@/layouts/Base.astro";
+import LandingModulo from "@/partials/LandingModulo.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { abs, AUTOR } from "@/lib/site";
+import { breadcrumb, faqPage, softwareApp } from "@/lib/schema";
+
+// Landing creada en la fase 3 de la reorganización (2026-12-20).
+// Datos verificados contra context/products_modules.md y context/pricing.md.
+const PATH = "/software-serigrafia-rotulacion";
+const PUBLISHED = "2026-12-20";
+const UPDATED = "2026-12-20";
+
+const faqs = [
+  {
+    "q": "¿Necesito el plan Producción?",
+    "a": "No. Serigrafía y rotulación es un módulo propio que se contrata aparte. Quien ya tiene el plan Producción lo tiene incluido."
+  },
+  {
+    "q": "¿La orden descuenta stock?",
+    "a": "Las prendas se reservan al crear la orden y salen del almacén con el albarán. Si falta género, el programa pide al proveedor solo lo que falta y, al llegar, lo reserva solo."
+  },
+  {
+    "q": "¿Puedo entregar un pedido en varias veces?",
+    "a": "Sí. El albarán de lo hecho se hace por talla y cada albarán lleva sus prendas y su parte de serigrafía, pantallas y portes. Al final se factura todo con «Copiar de»."
+  },
+  {
+    "q": "¿Y si el cliente cambia el pedido a mitad?",
+    "a": "Se editan las prendas o los marcajes y los servicios se recalculan a precio pactado, sin cobrar dos veces lo entregado ni dejar nada sin cobrar. Si algo no cuadra, avisa con «Servicios sin ajustar»."
+  },
+  {
+    "q": "¿Calcula el vinilo a partir del dibujo del coche?",
+    "a": "Todavía no. Hoy se meten las medidas de cada pieza (laterales, trasera, capó) y la calculadora aplica la merma. El cálculo desde el dibujo está previsto como fase aparte."
+  },
+  {
+    "q": "¿Cuánto tardo en empezar?",
+    "a": "El primer día, «Configurar en 1 clic» crea las técnicas, los servicios de ejemplo y los ajustes básicos. Después solo hay que poner tus precios en la tarifa."
+  }
+];
+
+const datos = {
+  "etiqueta": "Serigrafía y rotulación",
+  "h1Destacado": "Programa para serigrafía y rotulación:",
+  "h1Resto": "presupuestos en segundos y pedidos que se cobran enteros",
+  "lead": "Calcula un rótulo por metros, perímetro u horas siempre con el mismo criterio. Lleva cada pedido de camisetas con tallas, nombres y dorsales: pide al proveedor solo lo que falta y cobra lo hecho aunque entregues por partes.",
+  "checks": [
+    "No exige el plan Producción",
+    "Taller en tableta",
+    "Entregas parciales por talla"
+  ],
+  "mock": {
+    "titulo": "Rótulo cajón 3 × 0,8 m",
+    "subtitulo": "Ejemplo con datos inventados",
+    "lineas": [
+      {
+        "l": "Vinilo impreso y laminado",
+        "r": "2,76 m²",
+        "nota": "Con un 15 % de merma"
+      },
+      {
+        "l": "Montaje en fachada",
+        "r": "2 personas × 3 h"
+      },
+      {
+        "l": "Desplazamiento",
+        "r": "24 km",
+        "nota": "Pasa a presupuesto con el cálculo del día"
+      }
+    ],
+    "pie": "Ejemplo ilustrativo con datos inventados."
+  },
+  "definicion": {
+    "h2": "¿Qué es un programa para serigrafía y rotulación?",
+    "capsula": "Es un programa de gestión pensado para talleres que personalizan prendas o fabrican rótulos. En Drenpos tiene dos partes: una calculadora que presupuesta rótulos, lonas y vinilos con el mismo criterio siempre, y una orden de serigrafía que lleva las prendas por talla y color, los marcajes de cada zona y los nombres y dorsales, desde la compra al proveedor hasta el albarán.",
+    "tarjetas": [
+      {
+        "title": "Calculadora de rotulación",
+        "body": "Por m², perímetro, lado largo, horas, unidad o km."
+      },
+      {
+        "title": "Orden de serigrafía",
+        "body": "Rejilla de tallas y colores y marcajes por zona."
+      },
+      {
+        "title": "Taller en tableta",
+        "body": "Cola por fecha de entrega y tiempos por operario."
+      },
+      {
+        "title": "Cobro sin rehacer",
+        "body": "Albarán de lo hecho y cambios a mitad de pedido."
+      }
+    ]
+  },
+  "pasos": {
+    "h2": "¿Cómo va un pedido de camisetas en Drenpos?",
+    "capsula": "La oficina mete las prendas en la rejilla de tallas y colores, añade los marcajes de cada zona y pega la lista de nombres y dorsales. El programa reserva lo que hay en el almacén y pide al proveedor solo lo que falta. En el taller se trabaja desde la tableta y, al terminar, el albarán de lo hecho cobra cada entrega con su parte.",
+    "items": [
+      {
+        "title": "Prendas y marcajes",
+        "body": "Alta en tres pasos o en modo rápido. Técnica, tintas, medidas, puntadas y diseño adjunto en cada zona."
+      },
+      {
+        "title": "Reserva y compra",
+        "body": "Reserva lo que hay y saca un pedido de compra por proveedor con lo que falta. Al llegar, se reserva solo."
+      },
+      {
+        "title": "Taller",
+        "body": "Botones Empezar, Pausa y Terminar por marcaje, hechas por talla, nombres para tachar y prendas estropeadas."
+      },
+      {
+        "title": "Entrega y factura",
+        "body": "Albarán de lo hecho por talla con su parte de serigrafía, pantallas y portes. La factura sale con «Copiar de»."
+      }
+    ]
+  },
+  "bloques": {
+    "h2": "¿Qué incluye el módulo de serigrafía y rotulación?",
+    "capsula": "Incluye la calculadora de rotulación con plantillas, la orden de serigrafía con precio textil sugerido por técnica, la pantalla de taller y el cobro de entregas parciales. Los materiales y servicios son artículos normales con su precio de tarifa, así que los tramos por volumen y el precio de cada cliente funcionan como en el resto de Drenpos. Un presupuesto aceptado semanas después mantiene su precio.",
+    "items": [
+      {
+        "tag": "Rotulación",
+        "title": "El mismo precio siempre",
+        "body": "Una o varias piezas con ancho, alto y cantidad.",
+        "bullets": [
+          "Merma, tramos por m² y mínimo para piezas pequeñas",
+          "Montaje por horas y personas o por tipo de trabajo",
+          "Plantillas y aviso «¿Te falta algo?»",
+          "A pedido, a pedido abierto o a presupuesto"
+        ]
+      },
+      {
+        "tag": "Textil",
+        "title": "Del proveedor al albarán",
+        "body": "Se vende la prenda lisa más el servicio de marcaje.",
+        "bullets": [
+          "Marcajes por zona con hasta 6 tintas",
+          "Nombres y dorsales desde Excel o WhatsApp",
+          "Precio sugerido por técnica: serigrafía, DTF, bordado y vinilo",
+          "Repetir el pedido del año pasado"
+        ]
+      },
+      {
+        "tag": "Taller",
+        "title": "Sin partes de papel",
+        "body": "En tableta o móvil, con cola por fecha de entrega.",
+        "bullets": [
+          "Tiempo de cada fase y de cada operario",
+          "Fase de preparación antes de serigrafía y bordado",
+          "Prendas estropeadas como merma",
+          "Sin conexión, los botones se bloquean y nada se pierde"
+        ]
+      },
+      {
+        "tag": "Cobro",
+        "title": "Nada sin cobrar, nada dos veces",
+        "body": "Entregas parciales y cambios a mitad.",
+        "bullets": [
+          "Albarán de lo hecho por talla",
+          "Servicios recalculados a precio pactado",
+          "Anular lo pendiente sin perder lo hecho",
+          "Aviso de servicios sin ajustar"
+        ]
+      }
+    ]
+  },
+  "noHace": {
+    "h2": "¿Qué no hace el módulo de serigrafía y rotulación?",
+    "capsula": "No calcula el aprovechamiento del rollo ni de la plancha: aplica una merma en porcentaje. Todavía no calcula el vinilo desde el dibujo del vehículo. No gestiona las pantallas físicas ni el stock de tintas, no tiene configurador de imprenta por procesos y no conecta con RIP, plotters ni bordadoras. La aprobación del diseño la registra la oficina: no hay portal para el cliente.",
+    "items": [
+      "Anidado y aprovechamiento de rollo o plancha",
+      "Cálculo de vinilo desde el dibujo del vehículo",
+      "Gestión de pantallas físicas y stock de tintas",
+      "Configurador de imprenta por papel, pliegos y acabados",
+      "Conexión con RIP, plotters o bordadoras",
+      "Aprobación del diseño online por el cliente"
+    ]
+  },
+  "paraQuien": {
+    "h2": "¿Para qué talleres es este programa?",
+    "capsula": "Para talleres pequeños, de tres a cinco personas, de serigrafía, DTF, bordado o vinilo textil, para rotulistas que hacen rótulos, lonas y vinilado de vehículos, y para tiendas de ropa laboral y equipaciones deportivas que personalizan sus prendas para empresas y clubes. También para imprentas pequeñas que cargan sus tarifas como artículos con tramos.",
+    "items": [
+      {
+        "icon": "👕",
+        "title": "Taller textil",
+        "body": "Pedidos de clubes y empresas con tallas, nombres y dorsales."
+      },
+      {
+        "icon": "🪧",
+        "title": "Rotulista",
+        "body": "Rótulos, lonas y vinilos presupuestados en segundos y con montaje."
+      },
+      {
+        "icon": "🦺",
+        "title": "Ropa laboral",
+        "body": "Repetir el pedido del año pasado de cada empresa sin volver a cobrar pantallas."
+      }
+    ]
+  },
+  "precio": {
+    "h2": "¿Cuánto cuesta el programa para serigrafía y rotulación?",
+    "capsula": "El módulo cuesta [[p:serigrafia]] al mes sin IVA por empresa y va incluido en el plan Producción. Con el plan Facturación, de [[p:facturacion]], se usa la parte de rotulación. Para la parte textil, que reserva prendas y pide al proveedor, hace falta el inventario: plan Almacén, de [[p:almacen]] al mes, o Producción. No exige contratar Producción."
+  },
+  "faqTitulo": "Serigrafía y rotulación: lo que más nos preguntan",
+  "hermanasTitulo": "El taller, junto al resto del negocio",
+  "hermanas": [
+    {
+      "url": "/software-tienda-ropa",
+      "title": "Tallas y colores",
+      "body": "Variantes de prenda con su stock y su código de barras."
+    },
+    {
+      "url": "/software-produccion-fabricacion",
+      "title": "Producción",
+      "body": "Órdenes de fabricación con etapas y coste real."
+    },
+    {
+      "url": "/software-facturacion",
+      "title": "Facturación",
+      "body": "Presupuestos, albaranes y facturas con Verifactu."
+    }
+  ],
+  "articulos": [
+    {
+      "t": "Tallas y colores en el stock de una tienda de ropa",
+      "s": "tallas-colores-stock-tienda-ropa"
+    },
+    {
+      "t": "Órdenes de fabricación en una pyme sin Excel",
+      "s": "ordenes-de-fabricacion-pyme-sin-excel"
+    },
+    {
+      "t": "ERP para pymes frente a Excel",
+      "s": "erp-para-pymes-vs-excel"
+    }
+  ],
+  "estado": "Disponible desde noviembre de 2026. Con «Configurar en 1 clic» se crean el primer día las técnicas y los servicios de ejemplo.",
+  "migas": [
+    {
+      "name": "Soluciones",
+      "path": "/soluciones"
+    },
+    {
+      "name": "Serigrafía y rotulación"
+    }
+  ]
+};
+
+const jsonLd = [
+  breadcrumb([
+  {
+    "name": "Soluciones",
+    "path": "/soluciones"
+  },
+  {
+    "name": "Serigrafía y rotulación",
+    "path": "/software-serigrafia-rotulacion"
+  }
+]),
+  softwareApp({
+  "name": "Drenpos · Serigrafía y rotulación",
+  "path": "/software-serigrafia-rotulacion",
+  "description": "Módulo de Drenpos para talleres de serigrafía, DTF, bordado, vinilo, rotulación e imprenta pequeña: calculadora de rotulación por m², perímetro, horas o unidad con merma y tramos; órdenes de serigrafía con rejilla de tallas y colores, marcajes por zona y nombres y dorsales pegados desde Excel; reserva y compra de prendas; taller en tableta con tiempos por operario; albarán de lo hecho con entregas parciales por talla.",
+  "featureList": [
+    "Calculadora de rotulación con plantillas",
+    "Órdenes de serigrafía con tallas y colores",
+    "Nombres y dorsales pegados desde Excel o WhatsApp",
+    "Reserva y pedido al proveedor de lo que falta",
+    "Taller en tableta con Empezar, Pausa y Terminar",
+    "Albarán de lo hecho con entregas parciales"
+  ]
+}),
+  faqPage(faqs),
+];
+---
+
+<Base
+  title="Programa para serigrafía y rotulación · Drenpos"
+  meta_title="Programa para serigrafía y rotulación | Drenpos"
+  description="Presupuesta rótulos por m² en segundos y lleva cada pedido de camisetas con tallas, nombres y dorsales del proveedor al albarán. Taller en tableta incluido."
+  canonical={abs(PATH)}
+  published_date={PUBLISHED}
+  modified_date={UPDATED}
+  author={AUTOR}
+>
+  <JsonLd data={jsonLd} />
+  <LandingModulo {...datos} faqs={faqs} published={PUBLISHED} updated={UPDATED} interes="todo" />
+</Base>
