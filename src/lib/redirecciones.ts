@@ -33,6 +33,20 @@ export const REDIRECCIONES_301: Readonly<Record<string, string>> = {
   // Fusión del 17/10/2026: requisitos 2026 dentro de la guía de registro.
   "/blog/registro-horario-2026-nuevos-requisitos-adaptacion":
     "/blog/registro-horario-digital",
+  // Restos de la plantilla original que Google sigue mostrando (dan 404).
+  "/case-studies": "/funcionalidades",
+  "/case-studies/case-study-1": "/funcionalidades",
+  "/case-studies/case-study-2": "/funcionalidades",
+  "/case-studies/case-study-3": "/funcionalidades",
+  "/case-studies/case-study-4": "/funcionalidades",
+  "/case-studies/case-study-5": "/funcionalidades",
+  "/case-studies/case-study-6": "/funcionalidades",
+  "/case-studies/case-study-7": "/funcionalidades",
+  "/case-studies/case-study-8": "/funcionalidades",
+  "/features": "/funcionalidades",
+  "/features/feature-1": "/funcionalidades",
+  "/features/feature-2": "/funcionalidades",
+  "/features/feature-3": "/funcionalidades",
 };
 
 const CANONICO = SITE_URL;

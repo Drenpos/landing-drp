@@ -1,6 +1,8 @@
 ---
 # Our Customers
 title: "Empresas que ya confían en Drenpos"
+# Apagado el 20/12/2026: la web no nombra clientes sin su permiso. true para volver a mostrarlos.
+enable: false
 brands:
   - src: "/images/brands/findiur.png"
     alt: "findiur-logo"

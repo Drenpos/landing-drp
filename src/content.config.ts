@@ -314,6 +314,8 @@ const clientSectionCollection = defineCollection({
   }),
   schema: z.object({
     title: z.string(),
+    // false = no se pintan los logos en ninguna página (regla: sin nombres de clientes)
+    enable: z.boolean().default(true),
     brands: z.array(
       z.object({
         src: z.string(),

@@ -5,7 +5,7 @@ import { getEntry } from "astro:content";
 
 const client = await getEntry("clients", "clients");
 
-if (!client) {
+if (!client || !client.data.enable) {
   return;
 }
 const { title, brands } = client.data;

@@ -8,7 +8,7 @@ const {
 }: { title?: string } = Astro.props;
 
 const client = await getEntry("clients", "clients");
-const brands = client?.data?.brands ?? [];
+const brands = client?.data?.enable ? (client?.data?.brands ?? []) : [];
 
 // El alt de clients.md viene como "findiur-logo": lo pasamos a nombre legible
 // para que cada imagen tenga un alt descriptivo.

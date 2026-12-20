@@ -1,7 +1,7 @@
 ---
 title: "ERP para pymes: cuándo dejar Excel para ganar control"
-meta_title: "ERP vs Excel: ¿Cuándo tu pyme necesita un cambio?"
-description: "Cuándo las hojas de cálculo empiezan a frenar a una pyme y cómo un ERP para pymes elimina la duplicidad de datos y los errores manuales."
+meta_title: "ERP para pymes: cuándo dejar Excel y qué cambia"
+description: "Las señales de que el Excel ya frena a tu pyme, qué cambia al pasar a un ERP y cómo hacer el cambio sin parar el día a día. Con ejemplos de almacén y bar."
 date: 2026-08-11
 updated: 2026-10-23
 image: "/images/blog/erp-para-pymes-vs-excel/cover.jpg"
