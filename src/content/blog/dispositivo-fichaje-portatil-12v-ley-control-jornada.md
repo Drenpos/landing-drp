@@ -4,7 +4,7 @@ meta_title: "Dispositivo de fichaje portátil 12V para obras y furgonetas"
 description: "Terminal de fichaje portátil a 12 V: se enchufa al mechero, ficha con llavero RFID, tarjeta o QR y funciona sin internet. Desde [[p:terminal]] sin IVA."
 date: 2026-08-05
 updated: 2026-11-20
-image: "/images/funcionalidades/control-horario/hardware/terminal-drenpos-og.jpg"
+image: "/images/drenpos-tap/drenpos-tap-og.jpg"
 author:
   name: "Alonso Bermejo Pérez"
   designation: "CEO & Founder"
@@ -90,7 +90,7 @@ La alternativa habitual (que cada empleado fiche [desde su móvil personal](/blo
 
 El dispositivo de fichaje físico de Drenpos está pensado para trabajar donde estés: funciona a **12V y 3A**, por lo que se alimenta desde el mechero de cualquier vehículo, una batería portátil de 12V o un adaptador de corriente estándar. No exige instalación ni obra. Lo dejas en la caseta de obra por la mañana y esa misma tarde ficha el turno del mercadillo.
 
-![Terminal de fichaje Drenpos con pantalla de estado, lector RFID y QR y dos llaveros RFID delante](/images/funcionalidades/control-horario/hardware/terminal-drenpos.webp)
+![Drenpos Tap, el terminal de fichaje con pantalla de estado y lector RFID y QR, con un llavero y una tarjeta delante](/images/drenpos-tap/drenpos-tap-cuadrado.webp)
 
 Sus características:
 

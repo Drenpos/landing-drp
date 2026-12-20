@@ -331,9 +331,9 @@ const productSchema = {
   name: "Terminal de fichaje Drenpos (RFID y QR)",
   url: CANONICAL,
   image: [
-    abs(`${IMG}/terminal-drenpos.jpg`),
-    abs(`${IMG}/terminal-drenpos-og.jpg`),
-    abs(`${IMG}/terminal-drenpos.webp`),
+    abs("/images/drenpos-tap/drenpos-tap-foto.jpg"),
+    abs("/images/drenpos-tap/drenpos-tap-og.jpg"),
+    abs("/images/drenpos-tap/drenpos-tap-cuadrado.webp"),
   ],
   description:
     "Dispositivo de fichaje para empresas con lectura de llavero RFID y código QR, pantalla de estado con nombre y foto del empleado, alimentación a 12 V, placa electrónica propia y carcasa impresa en 3D con el logo del cliente. Identifica al empleado con llavero RFID, tarjeta o QR, sin datos biométricos. Sincroniza cada fichaje con el software de control horario de Drenpos con sellado inalterable y sigue fichando sin internet: guarda los fichajes con su reloj propio y los envía al recuperar la red.",
@@ -380,7 +380,7 @@ const jsonLd = [
   meta_title="Dispositivo de Fichaje RFID y QR para Empresas | Drenpos"
   description="Terminal de fichaje con llavero RFID, tarjeta o QR y tu logo en la carcasa. Ficha sin internet y trae vacaciones y turnos incluidos. Fabricado por Drenpos."
   canonical={CANONICAL}
-  image={`${IMG}/terminal-drenpos-og.jpg`}
+  image="/images/drenpos-tap/drenpos-tap-og.jpg"
   published_date="2026-09-03"
   modified_date="2026-10-22"
   author={AUTOR}
@@ -479,8 +479,8 @@ const jsonLd = [
 
             <div class="rounded-2xl overflow-hidden relative z-10 mx-auto max-w-md border border-dark/8" style="box-shadow: 0 30px 80px rgba(0,0,0,0.18), 0 6px 20px rgba(0,0,0,0.08);">
               <img
-                src={`${IMG}/terminal-drenpos.webp`}
-                alt="Terminal de fichaje Drenpos con pantalla de estado, lector RFID y QR, logo Drenpos en el frontal y dos llaveros RFID"
+                src="/images/drenpos-tap/drenpos-tap-cuadrado.webp"
+                alt="Drenpos Tap, el terminal de fichaje con pantalla de estado y lector RFID y QR, con un llavero y una tarjeta delante"
                 width="1200"
                 height="1200"
                 class="w-full h-auto block"
