@@ -198,6 +198,8 @@ export default defineConfig({
     react(),
     sitemap({
       customPages: allPosts.map((p) => p.url),
+      // Las categorías del blog llevan noindex: fuera del sitemap para no dar señales contradictorias.
+      filter: (page) => !new URL(page).pathname.startsWith("/categories"),
       serialize(item) {
         const last = lastmodForUrl(item.url);
         if (last) item.lastmod = last.toISOString();
