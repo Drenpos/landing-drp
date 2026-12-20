@@ -1,8 +1,9 @@
 ---
 # Banner
 banner:
-  title: "Software de gestión para pymes: almacén, TPV, facturación y control horario"
-  content: "ERP modular en la nube para pymes españolas: almacén con lotes, ubicaciones y palets, preparación de pedidos con PDA, TPV para tienda y hostelería, producción, partes de trabajo, facturación Verifactu y control horario con terminal propio. Activa solo lo que necesitas, sin permanencia y con soporte **humano**."
+  eyebrow: "ERP en la nube para pymes españolas"
+  title: "Software de gestión para pymes con almacén"
+  content: "Almacén con lotes y ubicaciones, pedidos con PDA, TPV, facturación Verifactu y control horario en un mismo programa. Activas solo los módulos que necesitas, sin permanencia y con soporte **humano**."
   main_image:
     src: "/images/ventas.png"
     alt: "Analítica de ventas de Drenpos: ventas netas, ticket medio y embudo de oferta a factura"
@@ -11,8 +12,15 @@ banner:
     alt: "hero_blob"
   buttons:
     - enable: true
-      label: "Regístrate y empieza gratis"
+      label: "Pedir una demo de 20 minutos"
+      link: "/contact"
+    - enable: true
+      label: "Probar 15 días"
       link: "https://contract.drenpos.com"
+  proof:
+    - "Sin permanencia"
+    - "Verifactu incluido en la facturación"
+    - "Soporte de personas, en España"
 
 #solution
 solution_section:

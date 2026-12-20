@@ -10,6 +10,7 @@ const homepageCollection = defineCollection({
   }),
   schema: z.object({
     banner: z.object({
+      eyebrow: z.string().optional(),
       title: z.string(),
       content: z.string(),
       main_image: z.object({
@@ -27,6 +28,7 @@ const homepageCollection = defineCollection({
           link: z.string(),
         }),
       ),
+      proof: z.array(z.string()).default([]),
     }),
     solution_section: z.object({
       enable: z.boolean(),

@@ -5,6 +5,7 @@ import { markdownify } from "@/lib/utils/textConverter";
 import { Icon } from "astro-icon/components";
 import type { CollectionEntry } from "astro:content";
 import { getEntry } from "astro:content";
+import { gruposMenu } from "@/lib/landings";
 
 const homepage = (await getEntry(
   "homepage",
@@ -12,6 +13,8 @@ const homepage = (await getEntry(
 )) as CollectionEntry<"homepage">;
 const { data } = homepage;
 const { banner } = data;
+const sectores = gruposMenu("soluciones").flatMap((g) => g.children);
+const botones = banner.buttons.filter((b) => b.enable);
 ---
 
 <section class="section-sm pb-0 relative z-10 overflow-hidden">
@@ -31,7 +34,18 @@ const { banner } = data;
   <div class="relative">
     <div class="container relative z-10">
       <div class="row justify-center">
-        <div class="lg:col-7 md:col-9 text-center">
+        <div class="lg:col-8 md:col-10 text-center">
+          {
+            banner.eyebrow && (
+              <p
+                data-aos="fade-up-sm"
+                class="mb-5 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium uppercase text-primary"
+              >
+                <span class="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
+                {banner.eyebrow}
+              </p>
+            )
+          }
           <h1
             set:html={markdownify(banner.title)}
             data-aos="fade-up-sm"
@@ -43,9 +57,9 @@ const { banner } = data;
             data-aos="fade-up-sm"
           />
           {
-            banner.buttons.length > 0 && (
+            botones.length > 0 && (
               <ul class="flex flex-wrap justify-center gap-4">
-                {banner.buttons.map(({ label, link }, index) => (
+                {botones.map(({ label, link }, index) => (
                   <li data-aos="fade-up-sm" data-aos-delay={100 + index * 50}>
                     <a
                       class={`${index === 0 ? "btn-dark" : "btn-light"} btn`}
@@ -54,7 +68,6 @@ const { banner } = data;
                       rel="noopener"
                     >
                       {label}
-                      <span class="sr-only">Details</span>
                       <span class="icon-wrapper">
                         <span class="icon">
                           <Icon name="arrowRight" width="19" height="12" />
@@ -69,19 +82,50 @@ const { banner } = data;
               </ul>
             )
           }
+          {
+            banner.proof.length > 0 && (
+              <ul class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-dark/65">
+                {banner.proof.map((p) => (
+                  <li class="flex items-center gap-2">
+                    <span class="flex h-5 w-5 items-center justify-center rounded-full bg-success text-[10px] font-bold text-white" aria-hidden="true">✓</span>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+          <nav aria-label="Soluciones por tipo de empresa" class="mt-10" data-aos="fade-up-sm">
+            <p class="mb-3 text-sm text-dark/55">¿Qué tipo de empresa tienes?</p>
+            <ul class="flex flex-wrap justify-center gap-2">
+              {sectores.map((s) => (
+                <li>
+                  <a href={s.url} class="inline-block rounded-full border border-dark/15 bg-white px-4 py-1.5 text-sm text-dark/80 transition hover:border-primary hover:text-primary">
+                    {s.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
         {
           banner.main_image && (
             <div class="col-12">
-              <ImageMod
-                src={banner.main_image.src}
-                height={718}
-                width={1010}
-                fetchpriority="high"
-                alt={banner.main_image.alt}
-                format="webp"
-                class="mx-auto mt-20"
-              />
+              <figure class="mx-auto mt-16 max-w-5xl overflow-hidden rounded-2xl border border-dark/10 bg-white shadow-2xl">
+                <div class="flex items-center gap-1.5 border-b border-dark/10 bg-body px-4 py-2.5" aria-hidden="true">
+                  <span class="h-2.5 w-2.5 rounded-full bg-dark/15" />
+                  <span class="h-2.5 w-2.5 rounded-full bg-dark/15" />
+                  <span class="h-2.5 w-2.5 rounded-full bg-dark/15" />
+                </div>
+                <ImageMod
+                  src={banner.main_image.src}
+                  height={718}
+                  width={1010}
+                  fetchpriority="high"
+                  alt={banner.main_image.alt}
+                  format="webp"
+                  class="block w-full"
+                />
+              </figure>
             </div>
           )
         }

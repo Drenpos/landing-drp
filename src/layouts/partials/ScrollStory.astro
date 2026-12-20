@@ -1,0 +1,141 @@
+---
+// Historia por pasos: el texto y las imágenes están en el HTML (se leen sin
+// JavaScript). En escritorio, con JS y sin movimiento reducido, la imagen queda
+// fija a la derecha y GSAP ScrollTrigger la cambia según el paso visible.
+interface Paso {
+  etiqueta: string;
+  titulo: string;
+  texto: string;
+  img: string;
+  alt: string;
+  ancho: number;
+  alto: number;
+  enlace: { url: string; texto: string };
+}
+
+interface Props {
+  id: string;
+  antetitulo: string;
+  titulo: string;
+  entradilla: string;
+  pasos: Paso[];
+}
+
+const { id, antetitulo, titulo, entradilla, pasos } = Astro.props;
+---
+
+<section id={id} class="scroll-story section overflow-x-clip" data-scroll-story>
+  <div class="container">
+    <div class="section-title">
+      <div class="col-10 xl:col-8">
+        <p>{antetitulo}</p>
+        <h2>{titulo}</h2>
+        <p>{entradilla}</p>
+      </div>
+    </div>
+
+    <div class="story-grid grid gap-12">
+      <ol class="list-none p-0 m-0 space-y-16">
+        {
+          pasos.map((p, i) => (
+            <li class="story-step" data-step={i}>
+              <span class="mb-3 inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
+                {String(i + 1).padStart(2, "0")} · {p.etiqueta}
+              </span>
+              <h3 class="h4 font-bold mb-3">{p.titulo}</h3>
+              <p class="text-lg leading-relaxed text-dark/72 mb-4">{p.texto}</p>
+              <a href={p.enlace.url} class="font-medium text-primary hover:underline">{p.enlace.texto} →</a>
+              <img
+                src={p.img}
+                alt={p.alt}
+                width={p.ancho}
+                height={p.alto}
+                loading="lazy"
+                decoding="async"
+                class="story-inline mt-6 w-full rounded-2xl border border-dark/10 bg-white shadow-xl"
+              />
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="story-stage hidden" aria-hidden="true">
+        <div class="sticky top-28 aspect-[16/10] w-full">
+          {
+            pasos.map((p, i) => (
+              <img
+                src={p.img}
+                alt=""
+                width={p.ancho}
+                height={p.alto}
+                loading="lazy"
+                decoding="async"
+                data-stage={i}
+                class={`absolute inset-0 m-auto max-h-full max-w-full rounded-2xl border border-dark/10 bg-white object-contain shadow-2xl ${i === 0 ? "opacity-100" : "opacity-0"}`}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 1024px) {
+    .scroll-story.story-js .story-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+    .scroll-story.story-js .story-step {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .scroll-story.story-js .story-inline {
+      display: none;
+    }
+    .scroll-story.story-js .story-stage {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  const ESCRITORIO = "(min-width: 1024px)";
+  const SIN_MOVIMIENTO = "(prefers-reduced-motion: reduce)";
+
+  const activar = async (seccion: HTMLElement) => {
+    const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+      import("gsap"),
+      import("gsap/ScrollTrigger"),
+    ]);
+    gsap.registerPlugin(ScrollTrigger);
+    seccion.classList.add("story-js");
+    const imagenes = [...seccion.querySelectorAll<HTMLElement>("[data-stage]")];
+    const mostrar = (i: number) =>
+      imagenes.forEach((img, k) => gsap.to(img, { autoAlpha: k === i ? 1 : 0, duration: 0.4 }));
+    seccion.querySelectorAll<HTMLElement>(".story-step").forEach((paso, i) => {
+      ScrollTrigger.create({
+        trigger: paso,
+        start: "top center",
+        end: "bottom center",
+        onToggle: (st) => st.isActive && mostrar(i),
+      });
+    });
+    ScrollTrigger.refresh();
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-scroll-story]").forEach((seccion) => {
+    if (!matchMedia(ESCRITORIO).matches || matchMedia(SIN_MOVIMIENTO).matches) return;
+    const vigia = new IntersectionObserver(
+      (entradas) => {
+        if (!entradas.some((e) => e.isIntersecting)) return;
+        vigia.disconnect();
+        activar(seccion);
+      },
+      { rootMargin: "200px" },
+    );
+    vigia.observe(seccion);
+  });
+</script>

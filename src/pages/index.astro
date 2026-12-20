@@ -13,8 +13,53 @@ import FeatureFichaje from "@/partials/FeatureFichaje.astro";
 import FeatureMcp from "@/partials/FeatureMcp.astro";
 import PricingSection from "@/partials/PricingSection.astro";
 import Problems from "@/partials/Problems.astro";
+import ScrollStory from "@/partials/ScrollStory.astro";
 import SolucionesPorTipo from "@/partials/SolucionesPorTipo.astro";
 import Testimonial from "@/partials/Testimonial.astro";
+
+// Un día de trabajo en cuatro pasos; cada uno lleva a su landing.
+const historia = [
+  {
+    etiqueta: "Almacén",
+    titulo: "Cada artículo en su sitio y el almacén dibujado",
+    texto: "Ubicaciones con QR y un plano por plantas con las estanterías. Al recibir mercancía sabes dónde va cada lote, y al buscarla, la ruta más corta para llegar.",
+    img: "/images/home/plano-almacen.webp",
+    alt: "Editor del plano del almacén de Drenpos con estanterías y zonas",
+    ancho: 1400,
+    alto: 772,
+    enlace: { url: "/software-gestion-almacen", texto: "Ver la gestión de almacén" },
+  },
+  {
+    etiqueta: "Pedidos",
+    titulo: "Preparar pedidos escaneando, sin papel",
+    texto: "La PDA le dice al operario a qué ubicación ir y cuánto coger. Escanea la ubicación y el producto, y si falta algo lo marca en el momento. Puede preparar varios pedidos a la vez.",
+    img: "/images/home/picking-pda.webp",
+    alt: "Pantalla de preparación de pedidos en la PDA: ubicación, artículo y unidades a coger",
+    ancho: 578,
+    alto: 604,
+    enlace: { url: "/software-preparacion-pedidos-picking", texto: "Ver la preparación de pedidos" },
+  },
+  {
+    etiqueta: "Ventas",
+    titulo: "Facturas con Verifactu y las cifras a la vista",
+    texto: "Del pedido al albarán y a la factura sin volver a teclear. Cada factura sale con su registro Verifactu, y la analítica te enseña ventas netas, ticket medio y lo que queda por facturar.",
+    img: "/images/home/analitica-ventas.webp",
+    alt: "Analítica de ventas de Drenpos con ventas netas, descuento medio y ticket medio",
+    ancho: 1400,
+    alto: 791,
+    enlace: { url: "/software-verifactu", texto: "Ver la facturación Verifactu" },
+  },
+  {
+    etiqueta: "Equipo",
+    titulo: "El registro de jornada, en el mismo programa",
+    texto: "Tu equipo ficha desde el móvil o con el terminal de llavero, y cada fichaje guarda dónde se hizo. Vacaciones, turnos e informes para la Inspección salen de ahí mismo.",
+    img: "/images/home/fichaje-ubicacion.webp",
+    alt: "Fichaje con la ubicación marcada en el mapa dentro de Drenpos",
+    ancho: 1400,
+    alto: 773,
+    enlace: { url: "/control-horario", texto: "Ver el control horario" },
+  },
+];
 
 const faqs: Pregunta[] = [
   {
@@ -50,9 +95,16 @@ const faqs: Pregunta[] = [
 >
   <JsonLd data={[faqPage(faqs)]} />
   <BannerHero />
-  <Problems />
   <!-- Entradas por sector o problema: sale de src/config/landings.json -->
   <SolucionesPorTipo />
+  <ScrollStory
+    id="un-dia-con-drenpos"
+    antetitulo="Cómo se trabaja"
+    titulo="Un día con Drenpos, del almacén a la factura"
+    entradilla="Lo que entra, se ubica, se prepara, se vende y se factura queda en el mismo sitio. Y el registro de jornada del equipo, también."
+    pasos={historia}
+  />
+  <Problems />
   <!-- Control horario con terminal propio: puerta de entrada de muchos clientes -->
   <FeatureFichaje />
   <!-- Ecosistema un solo sitio para todo -->
