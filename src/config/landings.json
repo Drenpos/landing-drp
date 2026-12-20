@@ -363,7 +363,7 @@
       "titulo": "Envíos con agencias de transporte",
       "menu": "Envíos y agencias",
       "grupo": "almacen",
-      "llms": "Envíos con MRW, CTT Express, UPS y DHL desde el albarán: etiqueta, seguimiento, panel de envíos y reparto propio con hoja de ruta. Sin coste; los portes los cobra cada agencia",
+      "llms": "Envíos con MRW, CTT Express, UPS y DHL desde el albarán: etiqueta, seguimiento, panel de envíos y reparto propio con hoja de ruta. Módulo de [[p:agencias]]/mes sin IVA; los portes los cobra cada agencia",
       "ayuda": {
         "url": "https://docs.drenpos.com/docs/integraciones/envio-con-agencia",
         "titulo": "Envío con agencia desde el albarán"

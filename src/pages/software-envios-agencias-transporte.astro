@@ -19,7 +19,7 @@ const faqs = [
   },
   {
     "q": "¿Necesito contrato con la agencia?",
-    "a": "Sí. Drenpos usa tu cuenta con cada agencia: se conecta con las credenciales que te dan ellos y los portes los factura la agencia según tu contrato. Drenpos no cobra nada por el envío."
+    "a": "Sí. Drenpos usa tu cuenta con cada agencia: se conecta con las credenciales que te dan ellos y los portes los factura la agencia según tu contrato. Drenpos no cobra por envío: el módulo es una cuota fija de [[p:agencias]] al mes sin IVA."
   },
   {
     "q": "¿Puedo imprimir en una impresora térmica?",
@@ -35,7 +35,7 @@ const faqs = [
   },
   {
     "q": "¿Cuánto cuesta?",
-    "a": "El módulo no tiene coste aparte. Pagas tu plan de Drenpos, desde [[p:facturacion]] al mes sin IVA, y los portes a tu agencia. Para preparar pedidos con pistola hace falta el plan Almacén, de [[p:almacen]] al mes."
+    "a": "El módulo de agencias cuesta [[p:agencias]] al mes sin IVA, con todas las agencias y el reparto propio incluidos. Se suma a tu plan de Drenpos, desde [[p:facturacion]] al mes, y los portes se los pagas a tu agencia. Para preparar pedidos con pistola hace falta el plan Almacén, de [[p:almacen]] al mes."
   }
 ];
 
@@ -46,7 +46,7 @@ const datos = {
   "lead": "El pedido se prepara, el albarán sale con peso y bultos calculados y el envío se crea en la pestaña «Envío» con la agencia de ese cliente. La etiqueta se imprime en el momento y el seguimiento vuelve solo.",
   "checks": [
     "MRW, CTT Express, UPS y DHL",
-    "Sin coste aparte",
+    "Todas las agencias en una cuota",
     "También reparto propio"
   ],
   "mock": {
@@ -203,7 +203,7 @@ const datos = {
   },
   "precio": {
     "h2": "¿Cuánto cuesta enviar con agencias desde Drenpos?",
-    "capsula": "El módulo de agencias de transporte no tiene coste aparte y trae todas las agencias incluidas. Los portes los cobra cada agencia según tu contrato con ella. Para preparar pedidos con pistola y calcular pesos hace falta el plan Almacén, de [[p:almacen]] al mes sin IVA; con el plan Facturación, de [[p:facturacion]], también se crea el envío desde el albarán."
+    "capsula": "El módulo de agencias de transporte cuesta [[p:agencias]] al mes sin IVA por empresa y trae todas las agencias y el reparto propio, sin cobrar por envío. Los portes los cobra cada agencia según tu contrato con ella. Para preparar pedidos con pistola hace falta el plan Almacén, de [[p:almacen]] al mes; con el plan Facturación, de [[p:facturacion]], también se crea el envío desde el albarán."
   },
   "faqTitulo": "Envíos con agencias: lo que más nos preguntan",
   "hermanasTitulo": "Antes y después del envío",
@@ -263,7 +263,7 @@ const jsonLd = [
   softwareApp({
   "name": "Drenpos · Envíos con agencias de transporte",
   "path": "/software-envios-agencias-transporte",
-  "description": "Módulo de agencias de transporte de Drenpos: el envío se crea desde el albarán de venta o desde la preparación, con origen, destino, bultos, peso y volumen ya calculados. Etiqueta en PDF o ZPL, seguimiento, panel de envíos con cola de revisión y acciones masivas, y reparto propio con hoja de ruta, carta de porte y hoja de entrega. Agencias: MRW, CTT Express, UPS y DHL. Sin coste aparte; los portes los cobra cada agencia.",
+  "description": "Módulo de agencias de transporte de Drenpos: el envío se crea desde el albarán de venta o desde la preparación, con origen, destino, bultos, peso y volumen ya calculados. Etiqueta en PDF o ZPL, seguimiento, panel de envíos con cola de revisión y acciones masivas, y reparto propio con hoja de ruta, carta de porte y hoja de entrega. Agencias: MRW, CTT Express, UPS y DHL. Módulo con cuota fija mensual; los portes los cobra cada agencia.",
   "featureList": [
     "Envío desde el albarán o la preparación",
     "MRW, CTT Express, UPS y DHL",
@@ -280,7 +280,7 @@ const jsonLd = [
 <Base
   title="Envíos con agencias de transporte · Drenpos"
   meta_title="Programa de envíos con MRW, CTT, UPS y DHL | Drenpos"
-  description="Crea el envío con MRW, CTT Express, UPS o DHL desde el albarán: etiqueta, seguimiento y panel de envíos, también para tu reparto propio. Sin coste extra."
+  description="Crea el envío con MRW, CTT Express, UPS o DHL desde el albarán: etiqueta, seguimiento y panel de envíos, también para tu reparto propio con hoja de ruta."
   canonical={abs(PATH)}
   published_date={PUBLISHED}
   modified_date={UPDATED}

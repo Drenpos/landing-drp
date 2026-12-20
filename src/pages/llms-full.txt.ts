@@ -114,7 +114,7 @@ Registro: https://contract.drenpos.com/auth
 
 ## Páginas nuevas (20 de diciembre de 2026)
 
-- Envíos con agencias de transporte (${BASE}/software-envios-agencias-transporte): Envíos con MRW, CTT Express, UPS y DHL desde el albarán: etiqueta, seguimiento, panel de envíos y reparto propio con hoja de ruta. Sin coste; los portes los cobra cada agencia.
+- Envíos con agencias de transporte (${BASE}/software-envios-agencias-transporte): Envíos con MRW, CTT Express, UPS y DHL desde el albarán: etiqueta, seguimiento, panel de envíos y reparto propio con hoja de ruta. Módulo de [[p:agencias]]/mes sin IVA; los portes los cobra cada agencia.
 - Programa de facturación (${BASE}/software-facturacion): Programa de facturación para pymes y autónomos: presupuesto, pedido, albarán y factura con Verifactu, remesas SEPA, Facturae y FACe, OCR de facturas de proveedor y exportación a A3.
 - Integraciones (${BASE}/integraciones): Conectores con WooCommerce, Faire y Holded, agencias de transporte, API pública de solo lectura, conector MCP para asistentes de IA y conectores a medida. Multicanal con Drenpos como única fuente de stock y precios.
 - API pública de Drenpos (${BASE}/integraciones/api): API REST de solo lectura en rest.drenpos.com/v1: contactos, artículos, stock por almacén, facturas de venta y envíos. Claves por usuario con permisos, caducidad e IPs. Básica incluida; Pro [[p:api_pro]] y Empresa [[p:api_empresa]] al mes.
