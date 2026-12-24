@@ -23,8 +23,8 @@ const hasImg = (p: string) => existsSync(join(process.cwd(), "public", p));
 //  física: ubicaciones, rutas, picking, palets, depósito). Esta es el stock:
 //  mínimos y máximos, alertas, propuesta de compra, lotes y caducidades,
 //  inventarios físicos y valoración.
-//  Captura pendiente: /images/funcionalidades/almacen-tienda/07-control-stock-alertas.png
-//  (1200×800). Se muestra solo si existe (existsSync).
+//  Captura: /images/funcionalidades/almacen-tienda/07-control-stock-alertas.png
+//  (1354×518). Se muestra solo si existe (existsSync).
 // ════════════════════════════════════════════════════════════════════════
 
 const PATH = "/software-control-stock";
@@ -73,7 +73,9 @@ const bloques = [
       "Con el conector de IA ([[p:mcp]]/mes sin IVA) puedes preguntar a ChatGPT o Claude qué artículos están bajo mínimos",
     ],
     img: alertasImg ? ALERTAS_IMG : undefined,
-    alt: "Panel de Drenpos con alertas de artículos bajo mínimos y el widget de propuesta de compra",
+    alt: "Propuesta de compra de Drenpos con los artículos que tienen pedidos sin stock, su cobertura en días y la cantidad que conviene comprar",
+    imgW: 1354,
+    imgH: 518,
   },
   {
     id: "propuesta-compra",
@@ -639,7 +641,7 @@ const PAGE_UPDATED = "2026-11-06";
             <div class="lg:col-6" data-aos="fade-up-sm" data-aos-delay="150">
               {b.img && (
                 <figure class="rounded-2xl overflow-hidden mb-6 border border-dark/8" style="box-shadow: 0 20px 60px rgba(0,0,0,0.14);">
-                  <img src={b.img} alt={b.alt} width="1200" height="800" class="w-full h-auto block" loading="lazy" />
+                  <img src={b.img} alt={b.alt} width={b.imgW} height={b.imgH} class="w-full h-auto block" loading="lazy" />
                 </figure>
               )}
               <div class="rounded-3xl border border-dark/10 bg-body p-7">

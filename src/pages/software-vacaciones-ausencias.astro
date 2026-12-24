@@ -34,7 +34,7 @@ const hasImg = (p: string) => existsSync(join(process.cwd(), "public", p));
 //    06-calendario-laboral.png: existentes.
 //    15-app-vacaciones-saldo.png (pantalla de vacaciones de la app, saldo y
 //    solicitud) y 13-planificacion-anual-equipo.png: opcionales, solo se
-//    pintan si existen en /public (existsSync). Captura 11 pendiente.
+//    pintan si existen en /public (existsSync).
 // ════════════════════════════════════════════════════════════════════════
 
 const PATH = "/software-vacaciones-ausencias";
@@ -160,7 +160,9 @@ const bloques = [
     ],
     nota: "Quién aprueba se decide en la configuración. Si defines una lista de responsables, por usuarios o por grupos, solo ellos deciden; si no defines ninguna, aprueban los administradores.",
     img: appImg ? APP_IMG : undefined,
-    alt: "Pantalla de vacaciones de la app de fichajes de Drenpos con el saldo de días y una solicitud en curso",
+    alt: "Pantalla de vacaciones de la app de fichajes de Drenpos con los días disponibles, los disfrutados y los que están por aprobar",
+    imgW: 706,
+    imgH: 430,
   },
   {
     id: "calendario-equipo",
@@ -177,6 +179,8 @@ const bloques = [
     ],
     img: planImg ? PLAN_IMG : undefined,
     alt: "Planificación anual del equipo en Drenpos con las personas en filas y los días del mes en columnas",
+    imgW: 1354,
+    imgH: 482,
   },
   {
     id: "fichaje-horas-extra",
@@ -645,7 +649,7 @@ const jsonLd = [
             <div class="lg:col-6" data-aos="fade-up-sm" data-aos-delay="150">
               {b.img && (
                 <figure class="rounded-2xl overflow-hidden mb-6 border border-dark/8" style="box-shadow: 0 20px 60px rgba(0,0,0,0.14);">
-                  <img src={b.img} alt={b.alt} width="1280" height="800" class="w-full h-auto block" loading="lazy" />
+                  <img src={b.img} alt={b.alt} width={b.imgW ?? 1876} height={b.imgH ?? 1036} class="w-full h-auto block" loading="lazy" />
                 </figure>
               )}
               <div class="rounded-3xl border border-dark/10 bg-body p-7">

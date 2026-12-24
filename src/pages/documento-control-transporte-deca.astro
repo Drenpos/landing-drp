@@ -24,9 +24,9 @@ const hasImg = (p: string) => existsSync(join(process.cwd(), "public", p));
 //  el porte) que ya emite albaranes en su ERP.
 //  Fuentes: notas de investigación del 28/09/2026 (BOE, transportes.gob.es).
 //  Producto: products_modules.md, sección DeCA del módulo Financiero.
-//  Capturas pendientes (se muestran solas cuando existan en /public):
-//    images/funcionalidades/deca/01-albaran-activar-deca.png (1280×800)
-//    images/funcionalidades/deca/02-pdf-control-qr.png (1280×800)
+//  Capturas (se muestran solas cuando existen en /public):
+//    images/funcionalidades/deca/01-albaran-activar-deca.png (1145×710)
+//    images/funcionalidades/deca/02-pdf-control-qr.png (1280×800, pendiente)
 // ════════════════════════════════════════════════════════════════════════
 
 const PATH = "/documento-control-transporte-deca";
@@ -37,7 +37,7 @@ const IMG_PDF = "/images/funcionalidades/deca/02-pdf-control-qr.png";
 const showAlbaranImg = hasImg(IMG_ALBARAN);
 const showPdfImg = hasImg(IMG_PDF);
 const OG_FALLBACK = "/images/blog/etiqueta-sscc-gs1-palets/cover.jpg";
-const OG_IMG = showPdfImg ? IMG_PDF : OG_FALLBACK;
+const OG_IMG = showPdfImg ? IMG_PDF : showAlbaranImg ? IMG_ALBARAN : OG_FALLBACK;
 
 // Fuentes oficiales
 const ORDEN_URL = "https://www.boe.es/buscar/act.php?id=BOE-A-2013-154";
@@ -474,9 +474,9 @@ const PAGE_UPDATED = "2026-11-06";
               <div class="rounded-2xl overflow-hidden relative z-10 mx-auto border border-dark/8" style="box-shadow: 0 30px 80px rgba(0,0,0,0.18), 0 6px 20px rgba(0,0,0,0.08);">
                 <img
                   src={IMG_ALBARAN}
-                  alt="Albarán de venta en Drenpos con el botón Activar DeCA y los datos del transportista"
-                  width="1280"
-                  height="800"
+                  alt="Albarán de venta en Drenpos con el DeCA activado y los datos del transporte: compañía, vehículo, conductor, remolque y peso"
+                  width="1145"
+                  height="710"
                   class="w-full h-auto block"
                   fetchpriority="high"
                 />
