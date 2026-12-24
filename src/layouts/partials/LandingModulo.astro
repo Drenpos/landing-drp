@@ -28,6 +28,7 @@ interface Props {
   mock: { titulo: string; subtitulo: string; lineas: { l: string; r: string; nota?: string }[]; pie: string };
   definicion: { h2: string; capsula: string; tarjetas: { title: string; body: string }[] };
   pasos: { h2: string; capsula: string; items: { title: string; body: string }[] };
+  captura?: { src: string; alt: string; w: number; h: number };
   bloques: { h2: string; capsula: string; items: { tag: string; title: string; body: string; bullets: string[] }[] };
   tabla?: { h2: string; capsula: string; cabecera: string[]; filas: string[][]; nota?: string };
   noHace: { h2: string; capsula: string; items: string[] };
@@ -171,6 +172,13 @@ const p = Astro.props;
       <h2 class="h3 font-bold mb-4">{p.pasos.h2}</h2>
       <p class="text-lg leading-relaxed mb-0 text-dark/72">{p.pasos.capsula}</p>
     </div>
+    {
+      p.captura && (
+        <figure class="mx-auto mb-12 rounded-2xl overflow-hidden border border-dark/8 bg-white shadow-xl" style={`max-width:${p.captura.w}px`} data-aos="fade-up-sm">
+          <img src={p.captura.src} alt={p.captura.alt} width={p.captura.w} height={p.captura.h} class="w-full h-auto block" loading="lazy" />
+        </figure>
+      )
+    }
     <div class="row justify-center">
       <div class="lg:col-9">
         <ol class="space-y-4 list-none p-0">
