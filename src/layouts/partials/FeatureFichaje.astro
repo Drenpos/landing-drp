@@ -1,7 +1,5 @@
 ---
-// Sección de home: control horario con terminal propio.
-// El fichaje es la puerta de entrada de muchos clientes: tiene que verse en
-// la home sin entrar en Funcionalidades.
+// Sección de home: control horario con terminal propio, el foco principal de la web.
 import { Icon } from "astro-icon/components";
 
 const bullets = [
@@ -16,6 +14,11 @@ const bullets = [
       "Ciclos 4x4, 5/2 o 6/3, mañanas y noches, con los festivos de cada comunidad y el calendario anual de cada trabajador en PDF.",
   },
   {
+    title: "Ubicación solo al fichar",
+    description:
+      "Para equipos en la calle: el móvil guarda dónde se fichó la entrada y la salida, y lo ves en un mapa. No sigue a nadie durante la jornada.",
+  },
+  {
     title: "Vacaciones, permisos y retrasos",
     description:
       "Se piden desde el móvil con el saldo delante, el responsable aprueba y ves quién llega tarde o sale antes.",
@@ -28,7 +31,7 @@ const bullets = [
 ];
 ---
 
-<section class="section pt-0" id="control-horario">
+<section class="section" id="control-horario">
   <div class="container">
     <div class="section-title">
       <div class="col-10 xl:col-8" data-aos="fade-up-sm">
@@ -39,9 +42,9 @@ const bullets = [
           Fichajes con terminal propio, turnos y vacaciones
         </h2>
         <p class="text-lg">
-          El registro de jornada que pide la ley para naves, almacenes,
-          talleres, tiendas y hostelería. Va incluido en todos los planes y,
-          si solo quieres fichar, se contrata suelto como Drenpos Equipo.
+          El registro de jornada que pide la ley, pensado para naves, talleres,
+          tiendas, hostelería y equipos que trabajan fuera. Se contrata solo
+          como Drenpos Equipo o va incluido en cualquier plan de gestión.
         </p>
       </div>
     </div>

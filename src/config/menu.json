@@ -1,7 +1,44 @@
 {
   "main": [
     {
-      "name": "Producto",
+      "name": "Control horario",
+      "url": "/control-horario",
+      "blank": false,
+      "data-cc": "",
+      "hasChildren": true,
+      "children": [
+        {
+          "name": "Control horario y fichaje",
+          "url": "/control-horario"
+        },
+        {
+          "name": "Terminal Drenpos Tap",
+          "url": "/drenpos-tap"
+        },
+        {
+          "name": "Dispositivo de fichaje",
+          "url": "/dispositivo-fichaje"
+        },
+        {
+          "name": "Vacaciones y permisos",
+          "url": "/software-vacaciones-ausencias"
+        },
+        {
+          "name": "Turnos rotativos",
+          "url": "/software-turnos-rotativos"
+        },
+        {
+          "name": "Control de entrada y salida",
+          "url": "/control-entrada-salida-empleados"
+        },
+        {
+          "name": "Precios de solo fichajes",
+          "url": "/pricing#solo-fichajes"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
       "url": "/funcionalidades",
       "blank": false,
       "data-cc": "",
@@ -211,6 +248,12 @@
   ],
   "footer_product_links": [
     {
+      "name": "Control horario",
+      "url": "/control-horario",
+      "blank": false,
+      "data-cc": ""
+    },
+    {
       "name": "Gestión de almacén",
       "url": "/software-gestion-almacen",
       "blank": false,
@@ -225,12 +268,6 @@
     {
       "name": "Preparación de pedidos",
       "url": "/software-preparacion-pedidos-picking",
-      "blank": false,
-      "data-cc": ""
-    },
-    {
-      "name": "Control horario",
-      "url": "/control-horario",
       "blank": false,
       "data-cc": ""
     },

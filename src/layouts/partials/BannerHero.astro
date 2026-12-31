@@ -13,7 +13,8 @@ const homepage = (await getEntry(
 )) as CollectionEntry<"homepage">;
 const { data } = homepage;
 const { banner } = data;
-const sectores = gruposMenu("soluciones").flatMap((g) => g.children);
+// Accesos a las páginas de fichaje: el control horario es la entrada principal de la web.
+const accesos = gruposMenu("producto").find((g) => g.id === "equipo")?.children ?? [];
 const botones = banner.buttons.filter((b) => b.enable);
 ---
 
@@ -94,10 +95,10 @@ const botones = banner.buttons.filter((b) => b.enable);
               </ul>
             )
           }
-          <nav aria-label="Soluciones por tipo de empresa" class="mt-10" data-aos="fade-up-sm">
-            <p class="mb-3 text-sm text-dark/55">¿Qué tipo de empresa tienes?</p>
+          <nav aria-label="Control horario" class="mt-10" data-aos="fade-up-sm">
+            <p class="mb-3 text-sm text-dark/55">¿Qué necesitas resolver?</p>
             <ul class="flex flex-wrap justify-center gap-2">
-              {sectores.map((s) => (
+              {accesos.map((s) => (
                 <li>
                   <a href={s.url} class="inline-block rounded-full border border-dark/15 bg-white px-4 py-1.5 text-sm text-dark/80 transition hover:border-primary hover:text-primary">
                     {s.name}
@@ -118,7 +119,7 @@ const botones = banner.buttons.filter((b) => b.enable);
                 </div>
                 <ImageMod
                   src={banner.main_image.src}
-                  height={718}
+                  height={558}
                   width={1010}
                   fetchpriority="high"
                   alt={banner.main_image.alt}

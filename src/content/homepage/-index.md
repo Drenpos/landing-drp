@@ -1,12 +1,12 @@
 ---
 # Banner
 banner:
-  eyebrow: "ERP en la nube para pymes españolas"
-  title: "Software de gestión para pymes con almacén"
-  content: "Almacén con lotes y ubicaciones, pedidos con PDA, TPV, facturación Verifactu y control horario en un mismo programa. Activas solo los módulos que necesitas, sin permanencia y con soporte **humano**."
+  eyebrow: "Control horario y fichaje para pymes"
+  title: "Control horario completo, con terminal propio"
+  content: "Tu equipo ficha con llavero, desde el móvil o con la ubicación del momento, y tú gestionas vacaciones, turnos e incidencias en el mismo sitio. Sin huella, sin permanencia y con soporte **humano** en España."
   main_image:
-    src: "/images/ventas.png"
-    alt: "Analítica de ventas de Drenpos: ventas netas, ticket medio y embudo de oferta a factura"
+    src: "/images/home/fichaje-ubicacion.webp"
+    alt: "Registro de fichajes de Drenpos con la ubicación de entrada y salida marcada en el mapa"
   background_image:
     src: "/images/hero_background.svg"
     alt: "hero_blob"
@@ -18,8 +18,8 @@ banner:
       label: "Probar 15 días"
       link: "https://contract.drenpos.com"
   proof:
-    - "Sin permanencia"
-    - "Verifactu incluido en la facturación"
+    - "Ficha sin internet"
+    - "Vacaciones y turnos incluidos"
     - "Soporte de personas, en España"
 
 #solution

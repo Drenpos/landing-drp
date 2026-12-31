@@ -17,7 +17,7 @@ import ScrollStory from "@/partials/ScrollStory.astro";
 import SolucionesPorTipo from "@/partials/SolucionesPorTipo.astro";
 import Testimonial from "@/partials/Testimonial.astro";
 
-// Un día de trabajo en cuatro pasos; cada uno lleva a su landing.
+// El resto de Drenpos (20 % del foco): un día de trabajo en tres pasos.
 const historia = [
   {
     etiqueta: "Almacén",
@@ -49,72 +49,62 @@ const historia = [
     alto: 791,
     enlace: { url: "/software-verifactu", texto: "Ver la facturación Verifactu" },
   },
-  {
-    etiqueta: "Equipo",
-    titulo: "El registro de jornada, en el mismo programa",
-    texto: "Tu equipo ficha desde el móvil o con el terminal de llavero, y cada fichaje guarda dónde se hizo. Vacaciones, turnos e informes para la Inspección salen de ahí mismo.",
-    img: "/images/home/fichaje-ubicacion.webp",
-    alt: "Fichaje con la ubicación marcada en el mapa dentro de Drenpos",
-    ancho: 1400,
-    alto: 773,
-    enlace: { url: "/control-horario", texto: "Ver el control horario" },
-  },
 ];
 
 const faqs: Pregunta[] = [
   {
     q: "¿Qué es Drenpos?",
-    a: "Drenpos es un software de gestión en la nube para pymes españolas, hecho por módulos: facturación con Verifactu, almacén con lotes, ubicaciones y palets, TPV para tienda y hostelería, producción, órdenes de servicio y control horario con terminal propio. Se activa solo lo que hace falta y no tiene permanencia.",
+    a: "Drenpos es un software en la nube para pymes españolas. Su núcleo es el control horario: fichaje con terminal propio, móvil o ubicación, vacaciones, turnos e informes para la Inspección. Si la empresa lo necesita, en el mismo programa tiene facturación con Verifactu, almacén, TPV y producción, por módulos y sin permanencia.",
   },
   {
-    q: "¿Cuánto cuesta Drenpos?",
-    a: "El plan Facturación cuesta [[p:facturacion]] al mes sin IVA, Almacén [[p:almacen]] y Producción [[p:produccion]]. Para tienda o bar, Almacén con el TPV: [[p:almacen_tpv]]. Pagando el año hay un [[n:anual_descuento]] % de descuento y no hay permanencia. Solo control horario, con Drenpos Equipo, desde [[p:equipo10]] al mes hasta 10 personas.",
+    q: "¿Cuánto cuesta el control horario?",
+    a: "Solo fichajes, con Drenpos Equipo: [[p:equipo10]] al mes hasta [[n:equipo10_personas]] personas, [[p:equipo25]] hasta [[n:equipo25_personas]] y [[p:equipo50]] hasta [[n:equipo50_personas]], sin IVA. Vacaciones, turnos, incidencias y geolocalización van incluidos. Dentro de un plan de gestión, cada persona que ficha de más cuesta [[p:fichaje]] al mes. El terminal es opcional.",
   },
   {
-    q: "¿Para qué tipo de empresa sirve?",
-    a: "Para distribuidores y almacenes (también frigoríficos y logísticos que guardan mercancía de otros), tiendas de recambios y de ropa, bares y restaurantes, talleres y obradores que fabrican, empresas de servicios con operarios en la calle y cualquier pyme que necesite facturar con Verifactu y registrar la jornada.",
+    q: "¿Es obligatorio fichar en formato digital?",
+    a: "Registrar la jornada es obligatorio desde 2019 para toda empresa con trabajadores. A finales de 2026 el real decreto que exigiría hacerlo en digital sigue sin publicarse, así que el papel todavía es legal. Lo que pide la ley ya es un registro fiable, conservado cuatro años y disponible para la Inspección, y Drenpos lo guarda inalterable con el historial de cada corrección.",
   },
   {
-    q: "¿Puedo usar solo el control horario?",
-    a: "Sí. Drenpos Equipo es el módulo de fichajes completo sin facturación: fichaje desde el móvil o con terminal de llavero, vacaciones, turnos rotativos e informes para la Inspección. Si más adelante quieres facturar o llevar el almacén, pasas a un plan sin perder nada.",
+    q: "¿El terminal ficha sin internet?",
+    a: "Sí. El terminal Drenpos Tap guarda cada fichaje con su hora cuando se cae la conexión y lo sube al volver. Se ficha con llavero, tarjeta o QR, sin huella ni reconocimiento facial, y cada lector puede marcar un concepto distinto, como entrada, comida o viaje.",
   },
   {
-    q: "¿Puedo pasar mis datos desde Excel o desde otro programa?",
-    a: "Sí. Clientes, proveedores, artículos (también con tallas y colores), ubicaciones, stock inicial con lotes, listas de precios y usuarios se cargan con plantillas de Excel. Para catálogos grandes o con histórico, el equipo prepara la migración y te dice antes lo que cuesta.",
+    q: "¿Puedo usar Drenpos también para facturar o llevar el almacén?",
+    a: "Sí. El mismo programa tiene facturación con Verifactu, almacén con lotes y ubicaciones, TPV para tienda y hostelería y producción. Puedes empezar solo con el control horario y pasar a un plan de gestión más adelante sin perder los fichajes ni el histórico.",
   },
   {
-    q: "¿Mi gestoría puede seguir con su programa de contabilidad?",
-    a: "Sí. Drenpos no es un programa de contabilidad: entrega a la gestoría un paquete con las facturas y un Excel resumen, y exporta las facturas al formato de enlace contable de A3, incluido en el plan Facturación. Exporta solo facturas, no cobros ni pagos.",
+    q: "¿Mi gestoría puede seguir con su programa?",
+    a: "Sí. Los informes de horas y ausencias se exportan para la asesoría, y si facturas con Drenpos, la gestoría recibe un paquete con las facturas y un Excel resumen, con exportación al enlace contable de A3. Drenpos no hace nóminas ni contabilidad.",
   },
 ];
 ---
 
 <Base
-  meta_title="Software de gestión para pymes y ERP modular | Drenpos"
-  description="Drenpos, el software de gestión para pymes: inventario, ventas, TPV, facturación Verifactu y control horario. Por módulos, sin permanencia y con soporte humano."
+  meta_title="Control horario y software de gestión para pymes | Drenpos"
+  description="Control horario con terminal propio: fichaje con llavero, móvil o ubicación, vacaciones y turnos. Y si hace falta, facturación, almacén y TPV en el mismo sitio."
 >
   <JsonLd data={[faqPage(faqs)]} />
   <BannerHero />
-  <!-- Entradas por sector o problema: sale de src/config/landings.json -->
-  <SolucionesPorTipo />
+  <!-- Control horario con terminal propio: el foco principal de la web -->
+  <FeatureFichaje />
+  <!-- Prueba social con las empresas que ya nos usan -->
+  <CustomersLogo sectionGap="section" />
+  <!-- El resto de Drenpos: gestión del negocio en el mismo programa -->
   <ScrollStory
     id="un-dia-con-drenpos"
-    antetitulo="Cómo se trabaja"
-    titulo="Un día con Drenpos, del almacén a la factura"
-    entradilla="Lo que entra, se ubica, se prepara, se vende y se factura queda en el mismo sitio. Y el registro de jornada del equipo, también."
+    antetitulo="Además del control horario"
+    titulo="Y si quieres llevar también el negocio"
+    entradilla="El mismo programa factura con Verifactu, controla el almacén y prepara pedidos. Lo activas cuando lo necesites, sin cambiar de herramienta ni perder el histórico de fichajes."
     pasos={historia}
   />
+  <!-- Entradas por sector o problema: sale de src/config/landings.json -->
+  <SolucionesPorTipo />
   <Problems />
-  <!-- Control horario con terminal propio: puerta de entrada de muchos clientes -->
-  <FeatureFichaje />
-  <!-- Ecosistema un solo sitio para todo -->
   <FeatureAllIn />
   <!-- Conector MCP: los datos en el asistente de IA del cliente -->
   <FeatureMcp />
   <FeatureBeforeAfter />
   <CallToAction compact={true} />
-  <!-- Prueba social con las empresas que ya nos usan -->
-  <CustomersLogo sectionGap="section" />
   <PricingSection compact={true} />
   <Testimonial />
   <FaqLista
